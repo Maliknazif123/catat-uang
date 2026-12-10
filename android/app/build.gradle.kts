@@ -19,8 +19,9 @@ if (adaKunciRilis) {
 
 android {
     namespace = "com.catatuang.catat_uang"
-    // Android 16 (API 36): wajib untuk aplikasi baru di Play Store sejak 31 Agustus 2026.
-    compileSdk = 36
+    // compileSdk = versi SDK untuk menyusun kode. Plugin notifikasi butuh 37.
+    // (Aman: tidak mengubah HP mana yang didukung.)
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
@@ -36,6 +37,7 @@ android {
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
+        // targetSdk 36 (Android 16): syarat Play Store sejak 31 Agustus 2026.
         targetSdk = 36
         // Uses the version code from pubspec.yaml. When using split APKs, 1000 * ABI_VERSION
         // is added automatically by Flutter. (https://developer.android.com/studio/build/configure-apk-splits#configure-APK-versions)
