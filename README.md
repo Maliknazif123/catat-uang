@@ -36,10 +36,13 @@ lib/
     theme/               Warna terang/gelap
     widgets/             Komponen tampilan kecil (ikon kategori, dll.)
   features/              Satu folder per fitur
-    beranda/             Ringkasan bulan ini
+    beranda/             Saldo bulan ini & grafik
     transaksi/           Catatan pemasukan & pengeluaran
     kategori/            Kelola kategori
     tagihan/             Tagihan & cicilan
+    pengingat/           Notifikasi H-3, H-1, hari H
+    anggaran/            Anggaran bulanan per kategori
+    cadangan/            Ekspor CSV, backup & restore
     pengaturan/          Tema dan pengaturan lain
 test/                    Tes otomatis
 ```
@@ -58,3 +61,15 @@ dart run build_runner build
 ```
 
 Lalu naikkan `schemaVersion` di `app_database.dart` dan tambahkan langkah migrasi.
+
+## Rilis ke Play Store
+
+Lihat [docs/RILIS.md](docs/RILIS.md) untuk membuat keystore dan build AAB.
+
+## Gambar pratinjau desain
+
+```
+flutter test --run-skipped test/tangkapan --update-goldens
+```
+
+Gambar tersimpan di `test/tangkapan/gambar/`.
