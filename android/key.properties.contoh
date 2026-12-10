@@ -1,0 +1,7 @@
+# Salin file ini menjadi "key.properties" (di folder android yang sama),
+# lalu isi sesuai keystore Anda. JANGAN pernah unggah key.properties ke GitHub.
+storePassword=GANTI_DENGAN_PASSWORD_KEYSTORE
+keyPassword=GANTI_DENGAN_PASSWORD_KEY
+keyAlias=upload
+# Pakai garis miring biasa (/) walaupun di Windows.
+storeFile=C:/Users/Administrator/keystore/catat-uang-upload.jks

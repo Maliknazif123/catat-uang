@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../cadangan/ui/menu_cadangan.dart';
 import '../../kategori/ui/kelola_kategori_page.dart';
 import '../../pengingat/data/pengingat_service.dart';
 import '../data/pengaturan_repository.dart';
@@ -53,11 +54,17 @@ class PengaturanPage extends ConsumerWidget {
                   .simpan(PengaturanRepository.kunciTema, s.first.name),
             ),
           ),
-          const SizedBox(height: 24),
+          const SizedBox(height: 16),
+          const Divider(),
+          const Padding(
+            padding: EdgeInsets.fromLTRB(16, 8, 16, 0),
+            child: Text('Data'),
+          ),
+          const MenuCadangan(),
           const ListTile(
             leading: Icon(Icons.lock_outline),
             title: Text('Data tersimpan di HP ini'),
-            subtitle: Text('Tanpa login dan tanpa server. Fitur backup akan segera hadir.'),
+            subtitle: Text('Tanpa login dan tanpa server. Rajin-rajin buat backup, ya.'),
           ),
         ],
       ),
