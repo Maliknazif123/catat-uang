@@ -10,6 +10,8 @@ class PengaturanRepository {
   final AppDatabase _db;
 
   static const kunciTema = 'tema';
+  static const kunciPengingat = 'pengingat_aktif';
+  static const kunciSembunyikanSaldo = 'sembunyikan_saldo';
   static String kunciKategoriTerakhir(JenisTransaksi j) => 'kategori_terakhir_${j.name}';
 
   Stream<String?> pantau(String kunci) => (_db.select(_db.pengaturan)
@@ -38,3 +40,9 @@ final modeTemaProvider = StreamProvider<ThemeMode>((ref) => ref
           (m) => m.name == nilai,
           orElse: () => ThemeMode.system,
         )));
+
+/// Apakah pengingat tagihan dinyalakan (bawaan: nyala).
+final pengingatAktifProvider = StreamProvider<bool>((ref) => ref
+    .watch(pengaturanRepositoryProvider)
+    .pantau(PengaturanRepository.kunciPengingat)
+    .map((nilai) => nilai != 'false'));

@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../kategori/ui/kelola_kategori_page.dart';
+import '../../pengingat/data/pengingat_service.dart';
 import '../data/pengaturan_repository.dart';
 
 class PengaturanPage extends ConsumerWidget {
@@ -20,6 +21,18 @@ class PengaturanPage extends ConsumerWidget {
             trailing: const Icon(Icons.chevron_right),
             onTap: () => Navigator.of(context)
                 .push(MaterialPageRoute(builder: (_) => const KelolaKategoriPage())),
+          ),
+          SwitchListTile(
+            secondary: const Icon(Icons.notifications_active_outlined),
+            title: const Text('Pengingat tagihan'),
+            subtitle: const Text('Notifikasi H-3, H-1, dan hari H sekitar jam 08.00'),
+            value: ref.watch(pengingatAktifProvider).value ?? true,
+            onChanged: (nyala) async {
+              if (nyala) await ref.read(pengingatServiceProvider).mintaIzin();
+              await ref
+                  .read(pengaturanRepositoryProvider)
+                  .simpan(PengaturanRepository.kunciPengingat, '$nyala');
+            },
           ),
           const Divider(),
           const Padding(

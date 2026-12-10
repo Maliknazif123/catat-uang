@@ -3,6 +3,7 @@
 import 'package:catat_uang/app.dart';
 import 'package:catat_uang/core/database/app_database.dart';
 import 'package:catat_uang/core/providers.dart';
+import 'package:catat_uang/features/pengingat/data/pengingat_service.dart';
 import 'package:drift/drift.dart' show DatabaseConnection;
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -20,7 +21,10 @@ void main() {
 
     await tester.runAsync(() async {
       await tester.pumpWidget(ProviderScope(
-        overrides: [databaseProvider.overrideWithValue(db)],
+        overrides: [
+          databaseProvider.overrideWithValue(db),
+          pengingatServiceProvider.overrideWithValue(PengingatPalsu()),
+        ],
         child: const CatatUangApp(),
       ));
       await Future<void>.delayed(const Duration(milliseconds: 200));
@@ -55,4 +59,13 @@ void main() {
 
     await tester.pumpWidget(const SizedBox());
   });
+}
+
+/// Pengganti layanan notifikasi selama tes (tes tidak berjalan di HP sungguhan).
+class PengingatPalsu extends PengingatService {
+  @override
+  Future<void> jadwalkanUlang(List<TagihanData> tagihan, {required bool aktif}) async {}
+
+  @override
+  Future<bool> mintaIzin() async => true;
 }

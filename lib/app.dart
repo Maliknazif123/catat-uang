@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'core/theme/app_theme.dart';
 import 'features/beranda/ui/beranda_page.dart';
 import 'features/pengaturan/data/pengaturan_repository.dart';
+import 'features/pengingat/data/pengingat_service.dart';
 import 'features/pengaturan/ui/pengaturan_page.dart';
 import 'features/tagihan/ui/tagihan_page.dart';
 import 'features/transaksi/ui/catatan_page.dart';
@@ -31,18 +32,20 @@ class CatatUangApp extends ConsumerWidget {
 }
 
 /// Layar utama dengan menu bawah (Beranda, Catatan, Tagihan, Lainnya).
-class Kerangka extends StatefulWidget {
+class Kerangka extends ConsumerStatefulWidget {
   const Kerangka({super.key});
 
   @override
-  State<Kerangka> createState() => _KerangkaState();
+  ConsumerState<Kerangka> createState() => _KerangkaState();
 }
 
-class _KerangkaState extends State<Kerangka> {
+class _KerangkaState extends ConsumerState<Kerangka> {
   int _halaman = 0;
 
   @override
   Widget build(BuildContext context) {
+    // Menjaga jadwal notifikasi pengingat tetap sesuai daftar tagihan.
+    ref.watch(sinkronPengingatProvider);
     final halaman = [
       BerandaPage(keTagihan: () => setState(() => _halaman = 2)),
       const CatatanPage(),

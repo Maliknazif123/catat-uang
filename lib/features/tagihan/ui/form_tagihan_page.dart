@@ -9,6 +9,8 @@ import '../../../core/database/app_database.dart';
 import '../../../core/format/rupiah.dart';
 import '../../../core/format/tanggal.dart';
 import '../../kategori/data/kategori_repository.dart';
+import '../../pengaturan/data/pengaturan_repository.dart';
+import '../../pengingat/data/pengingat_service.dart';
 import '../data/tagihan_repository.dart';
 import '../domain/jadwal.dart';
 
@@ -101,6 +103,10 @@ class _FormTagihanPageState extends ConsumerState<FormTagihanPage> {
         tenorDibayar: Value(tenorDibayar),
         catatan: Value(_catatan.text.trim()),
       ));
+      // Tagihan pertama: minta izin notifikasi supaya pengingat bisa muncul.
+      if (ref.read(pengingatAktifProvider).value ?? true) {
+        await ref.read(pengingatServiceProvider).mintaIzin();
+      }
     } else {
       await repo.ubah(a.copyWith(
         nama: _nama.text.trim(),
