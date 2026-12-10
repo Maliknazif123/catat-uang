@@ -12,6 +12,7 @@ class PengaturanRepository {
   static const kunciTema = 'tema';
   static const kunciPengingat = 'pengingat_aktif';
   static const kunciSembunyikanSaldo = 'sembunyikan_saldo';
+  static const kunciRingkasanDitutup = 'ringkasan_ditutup';
   static String kunciKategoriTerakhir(JenisTransaksi j) => 'kategori_terakhir_${j.name}';
 
   Stream<String?> pantau(String kunci) => (_db.select(_db.pengaturan)
@@ -52,3 +53,8 @@ final sembunyikanSaldoProvider = StreamProvider<bool>((ref) => ref
     .watch(pengaturanRepositoryProvider)
     .pantau(PengaturanRepository.kunciSembunyikanSaldo)
     .map((nilai) => nilai == 'true'));
+
+/// Bulan ringkasan yang sudah ditutup pengguna (format 2026-11).
+final ringkasanDitutupProvider = StreamProvider<String?>((ref) => ref
+    .watch(pengaturanRepositoryProvider)
+    .pantau(PengaturanRepository.kunciRingkasanDitutup));

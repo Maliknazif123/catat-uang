@@ -26,8 +26,8 @@ class PengaturanPage extends ConsumerWidget {
           ),
           SwitchListTile(
             secondary: const Icon(Icons.notifications_active_outlined),
-            title: const Text('Pengingat tagihan'),
-            subtitle: const Text('Notifikasi H-3, H-1, dan hari H sekitar jam 08.00'),
+            title: const Text('Notifikasi pengingat'),
+            subtitle: const Text('Tagihan (H-3, H-1, hari H) dan ringkasan tiap awal bulan, sekitar jam 08.00'),
             value: ref.watch(pengingatAktifProvider).value ?? true,
             onChanged: (nyala) async {
               if (nyala) await ref.read(pengingatServiceProvider).mintaIzin();

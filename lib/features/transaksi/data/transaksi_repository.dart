@@ -18,18 +18,47 @@ class TransaksiRepository {
   final AppDatabase _db;
 
   /// Awal bulan dan awal bulan berikutnya.
-  static (DateTime, DateTime) rentangBulan(DateTime bulan) =>
-      (DateTime(bulan.year, bulan.month), DateTime(bulan.year, bulan.month + 1));
+  static (DateTime, DateTime) rentangBulan(DateTime bulan) => (
+    DateTime(bulan.year, bulan.month),
+    DateTime(bulan.year, bulan.month + 1),
+  );
 
   /// Catatan dalam satu bulan, terbaru di atas.
   Stream<List<TransaksiData>> pantauBulan(DateTime bulan) {
     final (awal, akhir) = rentangBulan(bulan);
     return (_db.select(_db.transaksi)
-          ..where((t) => t.tanggal.isBiggerOrEqualValue(awal) & t.tanggal.isSmallerThanValue(akhir))
+          ..where(
+            (t) =>
+                t.tanggal.isBiggerOrEqualValue(awal) &
+                t.tanggal.isSmallerThanValue(akhir),
+          )
           ..orderBy([
             (t) => OrderingTerm.desc(t.tanggal),
             (t) => OrderingTerm.desc(t.id),
           ]))
+        .watch();
+  }
+
+  /// Mencari catatan berdasarkan isi catatan atau nama kategori.
+  /// Contoh: "bensin" menemukan catatan "isi bensin" dan kategori "Bensin".
+  Stream<List<TransaksiData>> cari(String kata) {
+    final k = kata.trim();
+    if (k.isEmpty) return Stream.value(const []);
+    final pola = '%${k.replaceAll('%', r'\%').replaceAll('_', r'\_')}%';
+    final kategoriCocok = _db.selectOnly(_db.kategori)
+      ..addColumns([_db.kategori.id])
+      ..where(_db.kategori.nama.like(pola, escapeChar: r'\'));
+    return (_db.select(_db.transaksi)
+          ..where(
+            (t) =>
+                t.catatan.like(pola, escapeChar: r'\') |
+                t.kategoriId.isInQuery(kategoriCocok),
+          )
+          ..orderBy([
+            (t) => OrderingTerm.desc(t.tanggal),
+            (t) => OrderingTerm.desc(t.id),
+          ])
+          ..limit(300))
         .watch();
   }
 
@@ -41,14 +70,18 @@ class TransaksiRepository {
     required DateTime tanggal,
     int? tagihanId,
   }) {
-    return _db.into(_db.transaksi).insert(TransaksiCompanion.insert(
-          jenis: jenis,
-          nominal: nominal,
-          kategoriId: kategoriId,
-          catatan: Value(catatan.trim()),
-          tanggal: tanggal,
-          tagihanId: Value(tagihanId),
-        ));
+    return _db
+        .into(_db.transaksi)
+        .insert(
+          TransaksiCompanion.insert(
+            jenis: jenis,
+            nominal: nominal,
+            kategoriId: kategoriId,
+            catatan: Value(catatan.trim()),
+            tanggal: tanggal,
+            tagihanId: Value(tagihanId),
+          ),
+        );
   }
 
   Future<void> ubah(TransaksiData t) => _db.update(_db.transaksi).replace(t);
@@ -74,10 +107,12 @@ Ringkasan hitungRingkasan(Iterable<TransaksiData> daftar) {
   return Ringkasan(pemasukan: masuk, pengeluaran: keluar);
 }
 
-final transaksiRepositoryProvider =
-    Provider((ref) => TransaksiRepository(ref.watch(databaseProvider)));
+final transaksiRepositoryProvider = Provider(
+  (ref) => TransaksiRepository(ref.watch(databaseProvider)),
+);
 
 /// Catatan per bulan. Contoh: ref.watch(transaksiBulanProvider(DateTime(2026, 12)))
 final transaksiBulanProvider =
-    StreamProvider.family<List<TransaksiData>, DateTime>((ref, bulan) =>
-        ref.watch(transaksiRepositoryProvider).pantauBulan(bulan));
+    StreamProvider.family<List<TransaksiData>, DateTime>(
+      (ref, bulan) => ref.watch(transaksiRepositoryProvider).pantauBulan(bulan),
+    );

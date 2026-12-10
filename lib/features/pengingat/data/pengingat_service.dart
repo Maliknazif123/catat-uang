@@ -9,6 +9,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
+import 'package:intl/intl.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
@@ -64,8 +65,12 @@ class PengingatService {
     final sekarang = DateTime.now();
     final semua = [for (final t in tagihan) ...jadwalUntukTagihan(t, sekarang: sekarang)]
       ..sort((a, b) => a.waktu.compareTo(b.waktu));
+    final ringkasan = jadwalRingkasanBulanan(
+      sekarang: sekarang,
+      namaBulanIni: DateFormat('MMMM', 'id_ID').format(sekarang),
+    );
     // Android membatasi jumlah alarm per aplikasi, jadi ambil yang terdekat saja.
-    for (final j in semua.take(60)) {
+    for (final j in [ringkasan, ...semua.take(60)]) {
       await _plugin.zonedSchedule(
         id: j.id,
         scheduledDate: tz.TZDateTime.from(j.waktu, tz.local),

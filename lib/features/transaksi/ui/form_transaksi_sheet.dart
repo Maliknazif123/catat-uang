@@ -116,6 +116,18 @@ class _FormTransaksiSheetState extends ConsumerState<FormTransaksiSheet> {
     if (id != null && mounted) setState(() => _kategoriId = id);
   }
 
+  void _tambahNominal(int n) {
+    final sekarang = bacaNominal(_nominal.text) ?? 0;
+    final teks = angka(sekarang + n);
+    setState(() {
+      _nominal.value = TextEditingValue(
+        text: teks,
+        selection: TextSelection.collapsed(offset: teks.length),
+      );
+      _pesanError = null;
+    });
+  }
+
   /// Menghapus catatan yang sedang diubah, dengan tombol "Batalkan".
   Future<void> _hapus() async {
     final t = widget.awal!;
@@ -125,10 +137,15 @@ class _FormTransaksiSheetState extends ConsumerState<FormTransaksiSheet> {
     if (mounted) Navigator.of(context).pop();
     messenger
       ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(
-        content: const Text('Catatan dihapus'),
-        action: SnackBarAction(label: 'Batalkan', onPressed: () => repo.kembalikan(t)),
-      ));
+      ..showSnackBar(
+        SnackBar(
+          content: const Text('Catatan dihapus'),
+          action: SnackBarAction(
+            label: 'Batalkan',
+            onPressed: () => repo.kembalikan(t),
+          ),
+        ),
+      );
   }
 
   Future<void> _simpan() async {
@@ -211,7 +228,9 @@ class _FormTransaksiSheetState extends ConsumerState<FormTransaksiSheet> {
                 if (_modeUbah)
                   TextButton.icon(
                     onPressed: _hapus,
-                    style: TextButton.styleFrom(foregroundColor: tema.colorScheme.error),
+                    style: TextButton.styleFrom(
+                      foregroundColor: tema.colorScheme.error,
+                    ),
                     icon: const Icon(Icons.delete_outline),
                     label: const Text('Hapus'),
                   ),
@@ -251,6 +270,24 @@ class _FormTransaksiSheetState extends ConsumerState<FormTransaksiSheet> {
                 if (_pesanError != null) setState(() => _pesanError = null);
               },
               onSubmitted: (_) => _simpan(),
+            ),
+            const SizedBox(height: 8),
+            // Tombol nominal cepat: setiap ketukan MENAMBAH nominal.
+            // Contoh: 50rb lalu 20rb = Rp70.000.
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: [
+                  for (final n in nominalCepat)
+                    Padding(
+                      padding: const EdgeInsets.only(right: 8),
+                      child: ActionChip(
+                        label: Text('+${labelNominalCepat(n)}'),
+                        onPressed: () => _tambahNominal(n),
+                      ),
+                    ),
+                ],
+              ),
             ),
             const SizedBox(height: 16),
             Text('Kategori', style: tema.textTheme.titleSmall),
@@ -352,3 +389,10 @@ Future<void> peringatkanAnggaran(
       ),
     );
 }
+
+/// Pilihan tombol nominal cepat.
+const nominalCepat = [5000, 10000, 20000, 50000, 100000];
+
+/// 10000 -> "10rb", 1000000 -> "1jt"
+String labelNominalCepat(int n) =>
+    n >= 1000000 ? '${n ~/ 1000000}jt' : '${n ~/ 1000}rb';

@@ -47,3 +47,16 @@ List<JadwalPengingat> jadwalUntukTagihan(TagihanData t, {required DateTime sekar
   }
   return hasil;
 }
+
+/// Id notifikasi ringkasan bulanan (jauh dari id tagihan).
+const idNotifikasiRingkasan = 2000000000;
+
+/// Notifikasi "ringkasan bulan lalu sudah siap" tanggal 1 bulan depan jam 08.00.
+JadwalPengingat jadwalRingkasanBulanan({required DateTime sekarang, required String namaBulanIni}) {
+  return JadwalPengingat(
+    id: idNotifikasiRingkasan,
+    waktu: DateTime(sekarang.year, sekarang.month + 1, 1, jamPengingat),
+    judul: 'Ringkasan $namaBulanIni sudah siap 📊',
+    isi: 'Lihat ke mana saja uangmu pergi bulan lalu. Buka Catat Uang.',
+  );
+}

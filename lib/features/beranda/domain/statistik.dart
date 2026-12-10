@@ -41,3 +41,55 @@ List<PengeluaranMingguan> pengeluaranPerMinggu(Iterable<TransaksiData> daftar, D
         ),
   ];
 }
+
+/// Ringkasan satu bulan, dibandingkan dengan bulan sebelumnya.
+class RingkasanBulanan {
+  const RingkasanBulanan({
+    required this.bulan,
+    required this.pemasukan,
+    required this.pengeluaran,
+    required this.kategoriTerbesarId,
+    required this.kategoriTerbesarTotal,
+    required this.pengeluaranSebelumnya,
+  });
+
+  final DateTime bulan;
+  final int pemasukan;
+  final int pengeluaran;
+  final int? kategoriTerbesarId;
+  final int kategoriTerbesarTotal;
+  final int pengeluaranSebelumnya;
+
+  /// Perubahan pengeluaran dibanding bulan sebelumnya, dalam persen.
+  /// Negatif = lebih hemat. Null kalau bulan sebelumnya tidak ada data.
+  int? get perubahanPersen => pengeluaranSebelumnya == 0
+      ? null
+      : ((pengeluaran - pengeluaranSebelumnya) * 100 / pengeluaranSebelumnya).round();
+}
+
+RingkasanBulanan hitungRingkasanBulanan({
+  required DateTime bulan,
+  required Iterable<TransaksiData> transaksiBulan,
+  required Iterable<TransaksiData> transaksiBulanSebelumnya,
+}) {
+  var masuk = 0, keluar = 0, keluarSebelumnya = 0;
+  for (final t in transaksiBulan) {
+    if (t.jenis == JenisTransaksi.pemasukan) {
+      masuk += t.nominal;
+    } else {
+      keluar += t.nominal;
+    }
+  }
+  for (final t in transaksiBulanSebelumnya) {
+    if (t.jenis == JenisTransaksi.pengeluaran) keluarSebelumnya += t.nominal;
+  }
+  final perKategori = pengeluaranPerKategori(transaksiBulan);
+  return RingkasanBulanan(
+    bulan: bulan,
+    pemasukan: masuk,
+    pengeluaran: keluar,
+    kategoriTerbesarId: perKategori.isEmpty ? null : perKategori.first.kategoriId,
+    kategoriTerbesarTotal: perKategori.isEmpty ? 0 : perKategori.first.total,
+    pengeluaranSebelumnya: keluarSebelumnya,
+  );
+}

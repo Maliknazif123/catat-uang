@@ -38,4 +38,21 @@ void main() {
     expect(hasil.last.label, '29-31');
     expect(hasil.last.total, 10000);
   });
+
+  test('ringkasan bulanan dibanding bulan sebelumnya', () {
+    final r = hitungRingkasanBulanan(
+      bulan: DateTime(2027, 2),
+      transaksiBulan: daftar,
+      transaksiBulanSebelumnya: [_t(200000, 1, DateTime(2027, 1, 5))],
+    );
+    expect(r.pengeluaran, 110000);
+    expect(r.pemasukan, 9000000);
+    expect(r.kategoriTerbesarId, 2);
+    expect(r.kategoriTerbesarTotal, 60000);
+    expect(r.perubahanPersen, -45);
+
+    final tanpaPembanding = hitungRingkasanBulanan(
+        bulan: DateTime(2027, 2), transaksiBulan: daftar, transaksiBulanSebelumnya: const []);
+    expect(tanpaPembanding.perubahanPersen, isNull);
+  });
 }

@@ -15,6 +15,7 @@ import '../../tagihan/ui/tagihan_page.dart';
 import '../../transaksi/data/transaksi_repository.dart';
 import '../../transaksi/ui/form_transaksi_sheet.dart';
 import 'grafik.dart';
+import 'kartu_ringkasan_bulan.dart';
 
 class BerandaPage extends ConsumerWidget {
   const BerandaPage({super.key, this.keTagihan, this.keAnggaran});
@@ -51,6 +52,7 @@ class BerandaPage extends ConsumerWidget {
                 style: tema.textTheme.bodyMedium?.copyWith(color: tema.colorScheme.onSurfaceVariant)),
             const SizedBox(height: 16),
             KartuSaldo(ringkasan: hitungRingkasan(transaksi), bulan: bulan),
+            KartuRingkasanBulan(sekarang: sekarang),
             if (peringatan.isNotEmpty) ...[
               const SizedBox(height: 16),
               _Judul('Perhatikan anggaran', aksi: 'Lihat', onAksi: keAnggaran),

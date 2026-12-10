@@ -35,7 +35,11 @@ void main() {
     await tester.tap(find.byTooltip('Tambah catatan').first);
     await tester.pumpAndSettle();
 
-    await tester.enterText(find.byKey(const Key('input-nominal')), '25000');
+    await tester.enterText(find.byKey(const Key('input-nominal')), '5000');
+    expect(find.text('5.000'), findsOneWidget);
+    // Tombol nominal cepat menambah: 5.000 + 20.000 = 25.000
+    await tester.tap(find.text('+20rb'));
+    await tester.pump();
     expect(find.text('25.000'), findsOneWidget);
 
     // Ketukan 2: kategori Makan
@@ -43,6 +47,8 @@ void main() {
     await tester.pump();
 
     // Ketukan 3: Simpan
+    await tester.ensureVisible(find.text('Simpan'));
+    await tester.pumpAndSettle();
     await tester.runAsync(() async {
       await tester.tap(find.text('Simpan'));
       await Future<void>.delayed(const Duration(milliseconds: 300));
