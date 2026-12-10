@@ -1,0 +1,40 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../core/database/app_database.dart';
+import '../../../core/providers.dart';
+
+/// Menyimpan pengaturan kecil seperti tema dan kategori terakhir dipakai.
+class PengaturanRepository {
+  PengaturanRepository(this._db);
+  final AppDatabase _db;
+
+  static const kunciTema = 'tema';
+  static String kunciKategoriTerakhir(JenisTransaksi j) => 'kategori_terakhir_${j.name}';
+
+  Stream<String?> pantau(String kunci) => (_db.select(_db.pengaturan)
+        ..where((p) => p.kunci.equals(kunci)))
+      .watchSingleOrNull()
+      .map((p) => p?.nilai);
+
+  Future<String?> baca(String kunci) async => (await (_db.select(_db.pengaturan)
+            ..where((p) => p.kunci.equals(kunci)))
+          .getSingleOrNull())
+      ?.nilai;
+
+  Future<void> simpan(String kunci, String nilai) => _db
+      .into(_db.pengaturan)
+      .insertOnConflictUpdate(PengaturanCompanion.insert(kunci: kunci, nilai: nilai));
+}
+
+final pengaturanRepositoryProvider =
+    Provider((ref) => PengaturanRepository(ref.watch(databaseProvider)));
+
+/// Mode tema: ikuti sistem, terang, atau gelap.
+final modeTemaProvider = StreamProvider<ThemeMode>((ref) => ref
+    .watch(pengaturanRepositoryProvider)
+    .pantau(PengaturanRepository.kunciTema)
+    .map((nilai) => ThemeMode.values.firstWhere(
+          (m) => m.name == nilai,
+          orElse: () => ThemeMode.system,
+        )));

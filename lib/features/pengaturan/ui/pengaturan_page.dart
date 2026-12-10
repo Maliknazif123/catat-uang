@@ -1,0 +1,53 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../kategori/ui/kelola_kategori_page.dart';
+import '../data/pengaturan_repository.dart';
+
+class PengaturanPage extends ConsumerWidget {
+  const PengaturanPage({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final mode = ref.watch(modeTemaProvider).value ?? ThemeMode.system;
+    return Scaffold(
+      appBar: AppBar(title: const Text('Lainnya')),
+      body: ListView(
+        children: [
+          ListTile(
+            leading: const Icon(Icons.category_outlined),
+            title: const Text('Kelola kategori'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.of(context)
+                .push(MaterialPageRoute(builder: (_) => const KelolaKategoriPage())),
+          ),
+          const Divider(),
+          const Padding(
+            padding: EdgeInsets.fromLTRB(16, 8, 16, 8),
+            child: Text('Tampilan'),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: SegmentedButton<ThemeMode>(
+              segments: const [
+                ButtonSegment(value: ThemeMode.system, label: Text('Otomatis'), icon: Icon(Icons.brightness_auto)),
+                ButtonSegment(value: ThemeMode.light, label: Text('Terang'), icon: Icon(Icons.light_mode)),
+                ButtonSegment(value: ThemeMode.dark, label: Text('Gelap'), icon: Icon(Icons.dark_mode)),
+              ],
+              selected: {mode},
+              onSelectionChanged: (s) => ref
+                  .read(pengaturanRepositoryProvider)
+                  .simpan(PengaturanRepository.kunciTema, s.first.name),
+            ),
+          ),
+          const SizedBox(height: 24),
+          const ListTile(
+            leading: Icon(Icons.lock_outline),
+            title: Text('Data tersimpan di HP ini'),
+            subtitle: Text('Tanpa login dan tanpa server. Fitur backup akan segera hadir.'),
+          ),
+        ],
+      ),
+    );
+  }
+}

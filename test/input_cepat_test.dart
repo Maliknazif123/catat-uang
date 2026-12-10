@@ -1,0 +1,58 @@
+// Tes alur input cepat: tombol + -> ketik nominal -> pilih kategori -> Simpan.
+
+import 'package:catat_uang/app.dart';
+import 'package:catat_uang/core/database/app_database.dart';
+import 'package:catat_uang/core/providers.dart';
+import 'package:drift/drift.dart' show DatabaseConnection;
+import 'package:drift/native.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:material_ui/material_ui.dart';
+
+void main() {
+  setUpAll(() => initializeDateFormatting('id_ID'));
+
+  testWidgets('mencatat pengeluaran dalam 3 ketukan', (tester) async {
+    final db = AppDatabase.untukTes(
+        DatabaseConnection(NativeDatabase.memory(), closeStreamsSynchronously: true));
+    addTearDown(db.close);
+
+    await tester.runAsync(() async {
+      await tester.pumpWidget(ProviderScope(
+        overrides: [databaseProvider.overrideWithValue(db)],
+        child: const CatatUangApp(),
+      ));
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+    });
+    await tester.pumpAndSettle();
+
+    // Ketukan 1: tombol +
+    await tester.tap(find.byTooltip('Tambah catatan').first);
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byKey(const Key('input-nominal')), '25000');
+    expect(find.text('25.000'), findsOneWidget);
+
+    // Ketukan 2: kategori Makan
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Makan'));
+    await tester.pump();
+
+    // Ketukan 3: Simpan
+    await tester.runAsync(() async {
+      await tester.tap(find.text('Simpan'));
+      await Future<void>.delayed(const Duration(milliseconds: 300));
+    });
+    await tester.pumpAndSettle();
+
+    final semua = await tester.runAsync(() => db.select(db.transaksi).get());
+    expect(semua, hasLength(1));
+    expect(semua!.single.nominal, 25000);
+    expect(semua.single.jenis, JenisTransaksi.pengeluaran);
+
+    // Beranda langsung menampilkan pengeluaran baru.
+    expect(find.text('Rp25.000'), findsWidgets);
+
+    await tester.pumpWidget(const SizedBox());
+  });
+}

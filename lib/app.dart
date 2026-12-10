@@ -1,0 +1,66 @@
+// Kerangka aplikasi: tema, bahasa, dan menu bawah.
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'core/theme/app_theme.dart';
+import 'features/beranda/ui/beranda_page.dart';
+import 'features/pengaturan/data/pengaturan_repository.dart';
+import 'features/pengaturan/ui/pengaturan_page.dart';
+import 'features/tagihan/ui/tagihan_page.dart';
+import 'features/transaksi/ui/catatan_page.dart';
+
+class CatatUangApp extends ConsumerWidget {
+  const CatatUangApp({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final mode = ref.watch(modeTemaProvider).value ?? ThemeMode.system;
+    return MaterialApp(
+      title: 'Catat Uang',
+      debugShowCheckedModeBanner: false,
+      theme: temaTerang,
+      darkTheme: temaGelap,
+      themeMode: mode,
+      locale: const Locale('id', 'ID'),
+      supportedLocales: const [Locale('id', 'ID')],
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      home: const Kerangka(),
+    );
+  }
+}
+
+/// Layar utama dengan menu bawah (Beranda, Catatan, Tagihan, Lainnya).
+class Kerangka extends StatefulWidget {
+  const Kerangka({super.key});
+
+  @override
+  State<Kerangka> createState() => _KerangkaState();
+}
+
+class _KerangkaState extends State<Kerangka> {
+  int _halaman = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final halaman = [
+      BerandaPage(keTagihan: () => setState(() => _halaman = 2)),
+      const CatatanPage(),
+      const TagihanPage(),
+      const PengaturanPage(),
+    ];
+    return Scaffold(
+      body: IndexedStack(index: _halaman, children: halaman),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _halaman,
+        onDestinationSelected: (i) => setState(() => _halaman = i),
+        destinations: const [
+          NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: 'Beranda'),
+          NavigationDestination(icon: Icon(Icons.list_alt_outlined), selectedIcon: Icon(Icons.list_alt), label: 'Catatan'),
+          NavigationDestination(icon: Icon(Icons.receipt_long_outlined), selectedIcon: Icon(Icons.receipt_long), label: 'Tagihan'),
+          NavigationDestination(icon: Icon(Icons.more_horiz), label: 'Lainnya'),
+        ],
+      ),
+    );
+  }
+}
