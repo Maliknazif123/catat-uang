@@ -3,8 +3,7 @@
 part of 'app_database.dart';
 
 // ignore_for_file: type=lint
-class $KategoriTable extends Kategori
-    with TableInfo<$KategoriTable, KategoriData> {
+class $KategoriTable extends Kategori with TableInfo<$KategoriTable, KategoriData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -18,9 +17,7 @@ class $KategoriTable extends Kategori
     hasAutoIncrement: true,
     type: DriftSqlType.int,
     requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'PRIMARY KEY AUTOINCREMENT',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'),
   );
   static const VerificationMeta _namaMeta = const VerificationMeta('nama');
   @override
@@ -28,10 +25,7 @@ class $KategoriTable extends Kategori
     'nama',
     aliasedName,
     false,
-    additionalChecks: GeneratedColumn.checkTextLength(
-      minTextLength: 1,
-      maxTextLength: 40,
-    ),
+    additionalChecks: GeneratedColumn.checkTextLength(minTextLength: 1, maxTextLength: 40),
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
@@ -55,14 +49,13 @@ class $KategoriTable extends Kategori
     requiredDuringInsert: true,
   );
   @override
-  late final GeneratedColumnWithTypeConverter<JenisTransaksi, int> jenis =
-      GeneratedColumn<int>(
-        'jenis',
-        aliasedName,
-        false,
-        type: DriftSqlType.int,
-        requiredDuringInsert: true,
-      ).withConverter<JenisTransaksi>($KategoriTable.$converterjenis);
+  late final GeneratedColumnWithTypeConverter<JenisTransaksi, int> jenis = GeneratedColumn<int>(
+    'jenis',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  ).withConverter<JenisTransaksi>($KategoriTable.$converterjenis);
   static const VerificationMeta _bawaanMeta = const VerificationMeta('bawaan');
   @override
   late final GeneratedColumn<bool> bawaan = GeneratedColumn<bool>(
@@ -71,9 +64,7 @@ class $KategoriTable extends Kategori
     false,
     type: DriftSqlType.bool,
     requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'CHECK ("bawaan" IN (0, 1))',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("bawaan" IN (0, 1))'),
     defaultValue: const Constant(false),
   );
   static const VerificationMeta _urutanMeta = const VerificationMeta('urutan');
@@ -87,63 +78,37 @@ class $KategoriTable extends Kategori
     defaultValue: const Constant(0),
   );
   @override
-  List<GeneratedColumn> get $columns => [
-    id,
-    nama,
-    ikon,
-    warna,
-    jenis,
-    bawaan,
-    urutan,
-  ];
+  List<GeneratedColumn> get $columns => [id, nama, ikon, warna, jenis, bawaan, urutan];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
   String get actualTableName => $name;
   static const String $name = 'kategori';
   @override
-  VerificationContext validateIntegrity(
-    Insertable<KategoriData> instance, {
-    bool isInserting = false,
-  }) {
+  VerificationContext validateIntegrity(Insertable<KategoriData> instance, {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     }
     if (data.containsKey('nama')) {
-      context.handle(
-        _namaMeta,
-        nama.isAcceptableOrUnknown(data['nama']!, _namaMeta),
-      );
+      context.handle(_namaMeta, nama.isAcceptableOrUnknown(data['nama']!, _namaMeta));
     } else if (isInserting) {
       context.missing(_namaMeta);
     }
     if (data.containsKey('ikon')) {
-      context.handle(
-        _ikonMeta,
-        ikon.isAcceptableOrUnknown(data['ikon']!, _ikonMeta),
-      );
+      context.handle(_ikonMeta, ikon.isAcceptableOrUnknown(data['ikon']!, _ikonMeta));
     }
     if (data.containsKey('warna')) {
-      context.handle(
-        _warnaMeta,
-        warna.isAcceptableOrUnknown(data['warna']!, _warnaMeta),
-      );
+      context.handle(_warnaMeta, warna.isAcceptableOrUnknown(data['warna']!, _warnaMeta));
     } else if (isInserting) {
       context.missing(_warnaMeta);
     }
     if (data.containsKey('bawaan')) {
-      context.handle(
-        _bawaanMeta,
-        bawaan.isAcceptableOrUnknown(data['bawaan']!, _bawaanMeta),
-      );
+      context.handle(_bawaanMeta, bawaan.isAcceptableOrUnknown(data['bawaan']!, _bawaanMeta));
     }
     if (data.containsKey('urutan')) {
-      context.handle(
-        _urutanMeta,
-        urutan.isAcceptableOrUnknown(data['urutan']!, _urutanMeta),
-      );
+      context.handle(_urutanMeta, urutan.isAcceptableOrUnknown(data['urutan']!, _urutanMeta));
     }
     return context;
   }
@@ -154,36 +119,15 @@ class $KategoriTable extends Kategori
   KategoriData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return KategoriData(
-      id: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}id'],
-      )!,
-      nama: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}nama'],
-      )!,
-      ikon: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}ikon'],
-      )!,
-      warna: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}warna'],
-      )!,
+      id: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      nama: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}nama'])!,
+      ikon: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}ikon'])!,
+      warna: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}warna'])!,
       jenis: $KategoriTable.$converterjenis.fromSql(
-        attachedDatabase.typeMapping.read(
-          DriftSqlType.int,
-          data['${effectivePrefix}jenis'],
-        )!,
+        attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}jenis'])!,
       ),
-      bawaan: attachedDatabase.typeMapping.read(
-        DriftSqlType.bool,
-        data['${effectivePrefix}bawaan'],
-      )!,
-      urutan: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}urutan'],
-      )!,
+      bawaan: attachedDatabase.typeMapping.read(DriftSqlType.bool, data['${effectivePrefix}bawaan'])!,
+      urutan: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}urutan'])!,
     );
   }
 
@@ -192,8 +136,9 @@ class $KategoriTable extends Kategori
     return $KategoriTable(attachedDatabase, alias);
   }
 
-  static JsonTypeConverter2<JenisTransaksi, int, int> $converterjenis =
-      const EnumIndexConverter<JenisTransaksi>(JenisTransaksi.values);
+  static JsonTypeConverter2<JenisTransaksi, int, int> $converterjenis = const EnumIndexConverter<JenisTransaksi>(
+    JenisTransaksi.values,
+  );
 }
 
 class KategoriData extends DataClass implements Insertable<KategoriData> {
@@ -248,19 +193,14 @@ class KategoriData extends DataClass implements Insertable<KategoriData> {
     );
   }
 
-  factory KategoriData.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
+  factory KategoriData.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return KategoriData(
       id: serializer.fromJson<int>(json['id']),
       nama: serializer.fromJson<String>(json['nama']),
       ikon: serializer.fromJson<String>(json['ikon']),
       warna: serializer.fromJson<int>(json['warna']),
-      jenis: $KategoriTable.$converterjenis.fromJson(
-        serializer.fromJson<int>(json['jenis']),
-      ),
+      jenis: $KategoriTable.$converterjenis.fromJson(serializer.fromJson<int>(json['jenis'])),
       bawaan: serializer.fromJson<bool>(json['bawaan']),
       urutan: serializer.fromJson<int>(json['urutan']),
     );
@@ -273,9 +213,7 @@ class KategoriData extends DataClass implements Insertable<KategoriData> {
       'nama': serializer.toJson<String>(nama),
       'ikon': serializer.toJson<String>(ikon),
       'warna': serializer.toJson<int>(warna),
-      'jenis': serializer.toJson<int>(
-        $KategoriTable.$converterjenis.toJson(jenis),
-      ),
+      'jenis': serializer.toJson<int>($KategoriTable.$converterjenis.toJson(jenis)),
       'bawaan': serializer.toJson<bool>(bawaan),
       'urutan': serializer.toJson<int>(urutan),
     };
@@ -423,9 +361,7 @@ class KategoriCompanion extends UpdateCompanion<KategoriData> {
       map['warna'] = Variable<int>(warna.value);
     }
     if (jenis.present) {
-      map['jenis'] = Variable<int>(
-        $KategoriTable.$converterjenis.toSql(jenis.value),
-      );
+      map['jenis'] = Variable<int>($KategoriTable.$converterjenis.toSql(jenis.value));
     }
     if (bawaan.present) {
       map['bawaan'] = Variable<bool>(bawaan.value);
@@ -451,8 +387,7 @@ class KategoriCompanion extends UpdateCompanion<KategoriData> {
   }
 }
 
-class $TransaksiTable extends Transaksi
-    with TableInfo<$TransaksiTable, TransaksiData> {
+class $TransaksiTable extends Transaksi with TableInfo<$TransaksiTable, TransaksiData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -466,22 +401,17 @@ class $TransaksiTable extends Transaksi
     hasAutoIncrement: true,
     type: DriftSqlType.int,
     requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'PRIMARY KEY AUTOINCREMENT',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'),
   );
   @override
-  late final GeneratedColumnWithTypeConverter<JenisTransaksi, int> jenis =
-      GeneratedColumn<int>(
-        'jenis',
-        aliasedName,
-        false,
-        type: DriftSqlType.int,
-        requiredDuringInsert: true,
-      ).withConverter<JenisTransaksi>($TransaksiTable.$converterjenis);
-  static const VerificationMeta _nominalMeta = const VerificationMeta(
-    'nominal',
-  );
+  late final GeneratedColumnWithTypeConverter<JenisTransaksi, int> jenis = GeneratedColumn<int>(
+    'jenis',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  ).withConverter<JenisTransaksi>($TransaksiTable.$converterjenis);
+  static const VerificationMeta _nominalMeta = const VerificationMeta('nominal');
   @override
   late final GeneratedColumn<int> nominal = GeneratedColumn<int>(
     'nominal',
@@ -490,9 +420,7 @@ class $TransaksiTable extends Transaksi
     type: DriftSqlType.int,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _kategoriIdMeta = const VerificationMeta(
-    'kategoriId',
-  );
+  static const VerificationMeta _kategoriIdMeta = const VerificationMeta('kategoriId');
   @override
   late final GeneratedColumn<int> kategoriId = GeneratedColumn<int>(
     'kategori_id',
@@ -500,13 +428,9 @@ class $TransaksiTable extends Transaksi
     false,
     type: DriftSqlType.int,
     requiredDuringInsert: true,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'REFERENCES kategori (id)',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('REFERENCES kategori (id)'),
   );
-  static const VerificationMeta _catatanMeta = const VerificationMeta(
-    'catatan',
-  );
+  static const VerificationMeta _catatanMeta = const VerificationMeta('catatan');
   @override
   late final GeneratedColumn<String> catatan = GeneratedColumn<String>(
     'catatan',
@@ -516,9 +440,7 @@ class $TransaksiTable extends Transaksi
     requiredDuringInsert: false,
     defaultValue: const Constant(''),
   );
-  static const VerificationMeta _tanggalMeta = const VerificationMeta(
-    'tanggal',
-  );
+  static const VerificationMeta _tanggalMeta = const VerificationMeta('tanggal');
   @override
   late final GeneratedColumn<DateTime> tanggal = GeneratedColumn<DateTime>(
     'tanggal',
@@ -527,9 +449,7 @@ class $TransaksiTable extends Transaksi
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _tagihanIdMeta = const VerificationMeta(
-    'tagihanId',
-  );
+  static const VerificationMeta _tagihanIdMeta = const VerificationMeta('tagihanId');
   @override
   late final GeneratedColumn<int> tagihanId = GeneratedColumn<int>(
     'tagihan_id',
@@ -538,9 +458,7 @@ class $TransaksiTable extends Transaksi
     type: DriftSqlType.int,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _dibuatPadaMeta = const VerificationMeta(
-    'dibuatPada',
-  );
+  static const VerificationMeta _dibuatPadaMeta = const VerificationMeta('dibuatPada');
   @override
   late final GeneratedColumn<DateTime> dibuatPada = GeneratedColumn<DateTime>(
     'dibuat_pada',
@@ -551,72 +469,42 @@ class $TransaksiTable extends Transaksi
     defaultValue: currentDateAndTime,
   );
   @override
-  List<GeneratedColumn> get $columns => [
-    id,
-    jenis,
-    nominal,
-    kategoriId,
-    catatan,
-    tanggal,
-    tagihanId,
-    dibuatPada,
-  ];
+  List<GeneratedColumn> get $columns => [id, jenis, nominal, kategoriId, catatan, tanggal, tagihanId, dibuatPada];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
   String get actualTableName => $name;
   static const String $name = 'transaksi';
   @override
-  VerificationContext validateIntegrity(
-    Insertable<TransaksiData> instance, {
-    bool isInserting = false,
-  }) {
+  VerificationContext validateIntegrity(Insertable<TransaksiData> instance, {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     }
     if (data.containsKey('nominal')) {
-      context.handle(
-        _nominalMeta,
-        nominal.isAcceptableOrUnknown(data['nominal']!, _nominalMeta),
-      );
+      context.handle(_nominalMeta, nominal.isAcceptableOrUnknown(data['nominal']!, _nominalMeta));
     } else if (isInserting) {
       context.missing(_nominalMeta);
     }
     if (data.containsKey('kategori_id')) {
-      context.handle(
-        _kategoriIdMeta,
-        kategoriId.isAcceptableOrUnknown(data['kategori_id']!, _kategoriIdMeta),
-      );
+      context.handle(_kategoriIdMeta, kategoriId.isAcceptableOrUnknown(data['kategori_id']!, _kategoriIdMeta));
     } else if (isInserting) {
       context.missing(_kategoriIdMeta);
     }
     if (data.containsKey('catatan')) {
-      context.handle(
-        _catatanMeta,
-        catatan.isAcceptableOrUnknown(data['catatan']!, _catatanMeta),
-      );
+      context.handle(_catatanMeta, catatan.isAcceptableOrUnknown(data['catatan']!, _catatanMeta));
     }
     if (data.containsKey('tanggal')) {
-      context.handle(
-        _tanggalMeta,
-        tanggal.isAcceptableOrUnknown(data['tanggal']!, _tanggalMeta),
-      );
+      context.handle(_tanggalMeta, tanggal.isAcceptableOrUnknown(data['tanggal']!, _tanggalMeta));
     } else if (isInserting) {
       context.missing(_tanggalMeta);
     }
     if (data.containsKey('tagihan_id')) {
-      context.handle(
-        _tagihanIdMeta,
-        tagihanId.isAcceptableOrUnknown(data['tagihan_id']!, _tagihanIdMeta),
-      );
+      context.handle(_tagihanIdMeta, tagihanId.isAcceptableOrUnknown(data['tagihan_id']!, _tagihanIdMeta));
     }
     if (data.containsKey('dibuat_pada')) {
-      context.handle(
-        _dibuatPadaMeta,
-        dibuatPada.isAcceptableOrUnknown(data['dibuat_pada']!, _dibuatPadaMeta),
-      );
+      context.handle(_dibuatPadaMeta, dibuatPada.isAcceptableOrUnknown(data['dibuat_pada']!, _dibuatPadaMeta));
     }
     return context;
   }
@@ -627,40 +515,16 @@ class $TransaksiTable extends Transaksi
   TransaksiData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return TransaksiData(
-      id: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}id'],
-      )!,
+      id: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       jenis: $TransaksiTable.$converterjenis.fromSql(
-        attachedDatabase.typeMapping.read(
-          DriftSqlType.int,
-          data['${effectivePrefix}jenis'],
-        )!,
+        attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}jenis'])!,
       ),
-      nominal: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}nominal'],
-      )!,
-      kategoriId: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}kategori_id'],
-      )!,
-      catatan: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}catatan'],
-      )!,
-      tanggal: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}tanggal'],
-      )!,
-      tagihanId: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}tagihan_id'],
-      ),
-      dibuatPada: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}dibuat_pada'],
-      )!,
+      nominal: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}nominal'])!,
+      kategoriId: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}kategori_id'])!,
+      catatan: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}catatan'])!,
+      tanggal: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}tanggal'])!,
+      tagihanId: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}tagihan_id']),
+      dibuatPada: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}dibuat_pada'])!,
     );
   }
 
@@ -669,8 +533,9 @@ class $TransaksiTable extends Transaksi
     return $TransaksiTable(attachedDatabase, alias);
   }
 
-  static JsonTypeConverter2<JenisTransaksi, int, int> $converterjenis =
-      const EnumIndexConverter<JenisTransaksi>(JenisTransaksi.values);
+  static JsonTypeConverter2<JenisTransaksi, int, int> $converterjenis = const EnumIndexConverter<JenisTransaksi>(
+    JenisTransaksi.values,
+  );
 }
 
 class TransaksiData extends DataClass implements Insertable<TransaksiData> {
@@ -701,9 +566,7 @@ class TransaksiData extends DataClass implements Insertable<TransaksiData> {
     final map = <String, Expression>{};
     map['id'] = Variable<int>(id);
     {
-      map['jenis'] = Variable<int>(
-        $TransaksiTable.$converterjenis.toSql(jenis),
-      );
+      map['jenis'] = Variable<int>($TransaksiTable.$converterjenis.toSql(jenis));
     }
     map['nominal'] = Variable<int>(nominal);
     map['kategori_id'] = Variable<int>(kategoriId);
@@ -724,23 +587,16 @@ class TransaksiData extends DataClass implements Insertable<TransaksiData> {
       kategoriId: Value(kategoriId),
       catatan: Value(catatan),
       tanggal: Value(tanggal),
-      tagihanId: tagihanId == null && nullToAbsent
-          ? const Value.absent()
-          : Value(tagihanId),
+      tagihanId: tagihanId == null && nullToAbsent ? const Value.absent() : Value(tagihanId),
       dibuatPada: Value(dibuatPada),
     );
   }
 
-  factory TransaksiData.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
+  factory TransaksiData.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return TransaksiData(
       id: serializer.fromJson<int>(json['id']),
-      jenis: $TransaksiTable.$converterjenis.fromJson(
-        serializer.fromJson<int>(json['jenis']),
-      ),
+      jenis: $TransaksiTable.$converterjenis.fromJson(serializer.fromJson<int>(json['jenis'])),
       nominal: serializer.fromJson<int>(json['nominal']),
       kategoriId: serializer.fromJson<int>(json['kategoriId']),
       catatan: serializer.fromJson<String>(json['catatan']),
@@ -754,9 +610,7 @@ class TransaksiData extends DataClass implements Insertable<TransaksiData> {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
       'id': serializer.toJson<int>(id),
-      'jenis': serializer.toJson<int>(
-        $TransaksiTable.$converterjenis.toJson(jenis),
-      ),
+      'jenis': serializer.toJson<int>($TransaksiTable.$converterjenis.toJson(jenis)),
       'nominal': serializer.toJson<int>(nominal),
       'kategoriId': serializer.toJson<int>(kategoriId),
       'catatan': serializer.toJson<String>(catatan),
@@ -790,15 +644,11 @@ class TransaksiData extends DataClass implements Insertable<TransaksiData> {
       id: data.id.present ? data.id.value : this.id,
       jenis: data.jenis.present ? data.jenis.value : this.jenis,
       nominal: data.nominal.present ? data.nominal.value : this.nominal,
-      kategoriId: data.kategoriId.present
-          ? data.kategoriId.value
-          : this.kategoriId,
+      kategoriId: data.kategoriId.present ? data.kategoriId.value : this.kategoriId,
       catatan: data.catatan.present ? data.catatan.value : this.catatan,
       tanggal: data.tanggal.present ? data.tanggal.value : this.tanggal,
       tagihanId: data.tagihanId.present ? data.tagihanId.value : this.tagihanId,
-      dibuatPada: data.dibuatPada.present
-          ? data.dibuatPada.value
-          : this.dibuatPada,
+      dibuatPada: data.dibuatPada.present ? data.dibuatPada.value : this.dibuatPada,
     );
   }
 
@@ -818,16 +668,7 @@ class TransaksiData extends DataClass implements Insertable<TransaksiData> {
   }
 
   @override
-  int get hashCode => Object.hash(
-    id,
-    jenis,
-    nominal,
-    kategoriId,
-    catatan,
-    tanggal,
-    tagihanId,
-    dibuatPada,
-  );
+  int get hashCode => Object.hash(id, jenis, nominal, kategoriId, catatan, tanggal, tagihanId, dibuatPada);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -925,9 +766,7 @@ class TransaksiCompanion extends UpdateCompanion<TransaksiData> {
       map['id'] = Variable<int>(id.value);
     }
     if (jenis.present) {
-      map['jenis'] = Variable<int>(
-        $TransaksiTable.$converterjenis.toSql(jenis.value),
-      );
+      map['jenis'] = Variable<int>($TransaksiTable.$converterjenis.toSql(jenis.value));
     }
     if (nominal.present) {
       map['nominal'] = Variable<int>(nominal.value);
@@ -980,9 +819,7 @@ class $TagihanTable extends Tagihan with TableInfo<$TagihanTable, TagihanData> {
     hasAutoIncrement: true,
     type: DriftSqlType.int,
     requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'PRIMARY KEY AUTOINCREMENT',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'),
   );
   static const VerificationMeta _namaMeta = const VerificationMeta('nama');
   @override
@@ -990,16 +827,11 @@ class $TagihanTable extends Tagihan with TableInfo<$TagihanTable, TagihanData> {
     'nama',
     aliasedName,
     false,
-    additionalChecks: GeneratedColumn.checkTextLength(
-      minTextLength: 1,
-      maxTextLength: 60,
-    ),
+    additionalChecks: GeneratedColumn.checkTextLength(minTextLength: 1, maxTextLength: 60),
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _nominalMeta = const VerificationMeta(
-    'nominal',
-  );
+  static const VerificationMeta _nominalMeta = const VerificationMeta('nominal');
   @override
   late final GeneratedColumn<int> nominal = GeneratedColumn<int>(
     'nominal',
@@ -1008,9 +840,7 @@ class $TagihanTable extends Tagihan with TableInfo<$TagihanTable, TagihanData> {
     type: DriftSqlType.int,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _kategoriIdMeta = const VerificationMeta(
-    'kategoriId',
-  );
+  static const VerificationMeta _kategoriIdMeta = const VerificationMeta('kategoriId');
   @override
   late final GeneratedColumn<int> kategoriId = GeneratedColumn<int>(
     'kategori_id',
@@ -1018,13 +848,9 @@ class $TagihanTable extends Tagihan with TableInfo<$TagihanTable, TagihanData> {
     false,
     type: DriftSqlType.int,
     requiredDuringInsert: true,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'REFERENCES kategori (id)',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('REFERENCES kategori (id)'),
   );
-  static const VerificationMeta _jatuhTempoMeta = const VerificationMeta(
-    'jatuhTempo',
-  );
+  static const VerificationMeta _jatuhTempoMeta = const VerificationMeta('jatuhTempo');
   @override
   late final GeneratedColumn<DateTime> jatuhTempo = GeneratedColumn<DateTime>(
     'jatuh_tempo',
@@ -1033,9 +859,7 @@ class $TagihanTable extends Tagihan with TableInfo<$TagihanTable, TagihanData> {
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _hariAcuanMeta = const VerificationMeta(
-    'hariAcuan',
-  );
+  static const VerificationMeta _hariAcuanMeta = const VerificationMeta('hariAcuan');
   @override
   late final GeneratedColumn<int> hariAcuan = GeneratedColumn<int>(
     'hari_acuan',
@@ -1045,17 +869,14 @@ class $TagihanTable extends Tagihan with TableInfo<$TagihanTable, TagihanData> {
     requiredDuringInsert: true,
   );
   @override
-  late final GeneratedColumnWithTypeConverter<Perulangan, int> perulangan =
-      GeneratedColumn<int>(
-        'perulangan',
-        aliasedName,
-        false,
-        type: DriftSqlType.int,
-        requiredDuringInsert: true,
-      ).withConverter<Perulangan>($TagihanTable.$converterperulangan);
-  static const VerificationMeta _tenorTotalMeta = const VerificationMeta(
-    'tenorTotal',
-  );
+  late final GeneratedColumnWithTypeConverter<Perulangan, int> perulangan = GeneratedColumn<int>(
+    'perulangan',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  ).withConverter<Perulangan>($TagihanTable.$converterperulangan);
+  static const VerificationMeta _tenorTotalMeta = const VerificationMeta('tenorTotal');
   @override
   late final GeneratedColumn<int> tenorTotal = GeneratedColumn<int>(
     'tenor_total',
@@ -1064,9 +885,7 @@ class $TagihanTable extends Tagihan with TableInfo<$TagihanTable, TagihanData> {
     type: DriftSqlType.int,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _tenorDibayarMeta = const VerificationMeta(
-    'tenorDibayar',
-  );
+  static const VerificationMeta _tenorDibayarMeta = const VerificationMeta('tenorDibayar');
   @override
   late final GeneratedColumn<int> tenorDibayar = GeneratedColumn<int>(
     'tenor_dibayar',
@@ -1084,14 +903,10 @@ class $TagihanTable extends Tagihan with TableInfo<$TagihanTable, TagihanData> {
     false,
     type: DriftSqlType.bool,
     requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'CHECK ("aktif" IN (0, 1))',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("aktif" IN (0, 1))'),
     defaultValue: const Constant(true),
   );
-  static const VerificationMeta _catatanMeta = const VerificationMeta(
-    'catatan',
-  );
+  static const VerificationMeta _catatanMeta = const VerificationMeta('catatan');
   @override
   late final GeneratedColumn<String> catatan = GeneratedColumn<String>(
     'catatan',
@@ -1121,81 +936,48 @@ class $TagihanTable extends Tagihan with TableInfo<$TagihanTable, TagihanData> {
   String get actualTableName => $name;
   static const String $name = 'tagihan';
   @override
-  VerificationContext validateIntegrity(
-    Insertable<TagihanData> instance, {
-    bool isInserting = false,
-  }) {
+  VerificationContext validateIntegrity(Insertable<TagihanData> instance, {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     }
     if (data.containsKey('nama')) {
-      context.handle(
-        _namaMeta,
-        nama.isAcceptableOrUnknown(data['nama']!, _namaMeta),
-      );
+      context.handle(_namaMeta, nama.isAcceptableOrUnknown(data['nama']!, _namaMeta));
     } else if (isInserting) {
       context.missing(_namaMeta);
     }
     if (data.containsKey('nominal')) {
-      context.handle(
-        _nominalMeta,
-        nominal.isAcceptableOrUnknown(data['nominal']!, _nominalMeta),
-      );
+      context.handle(_nominalMeta, nominal.isAcceptableOrUnknown(data['nominal']!, _nominalMeta));
     } else if (isInserting) {
       context.missing(_nominalMeta);
     }
     if (data.containsKey('kategori_id')) {
-      context.handle(
-        _kategoriIdMeta,
-        kategoriId.isAcceptableOrUnknown(data['kategori_id']!, _kategoriIdMeta),
-      );
+      context.handle(_kategoriIdMeta, kategoriId.isAcceptableOrUnknown(data['kategori_id']!, _kategoriIdMeta));
     } else if (isInserting) {
       context.missing(_kategoriIdMeta);
     }
     if (data.containsKey('jatuh_tempo')) {
-      context.handle(
-        _jatuhTempoMeta,
-        jatuhTempo.isAcceptableOrUnknown(data['jatuh_tempo']!, _jatuhTempoMeta),
-      );
+      context.handle(_jatuhTempoMeta, jatuhTempo.isAcceptableOrUnknown(data['jatuh_tempo']!, _jatuhTempoMeta));
     } else if (isInserting) {
       context.missing(_jatuhTempoMeta);
     }
     if (data.containsKey('hari_acuan')) {
-      context.handle(
-        _hariAcuanMeta,
-        hariAcuan.isAcceptableOrUnknown(data['hari_acuan']!, _hariAcuanMeta),
-      );
+      context.handle(_hariAcuanMeta, hariAcuan.isAcceptableOrUnknown(data['hari_acuan']!, _hariAcuanMeta));
     } else if (isInserting) {
       context.missing(_hariAcuanMeta);
     }
     if (data.containsKey('tenor_total')) {
-      context.handle(
-        _tenorTotalMeta,
-        tenorTotal.isAcceptableOrUnknown(data['tenor_total']!, _tenorTotalMeta),
-      );
+      context.handle(_tenorTotalMeta, tenorTotal.isAcceptableOrUnknown(data['tenor_total']!, _tenorTotalMeta));
     }
     if (data.containsKey('tenor_dibayar')) {
-      context.handle(
-        _tenorDibayarMeta,
-        tenorDibayar.isAcceptableOrUnknown(
-          data['tenor_dibayar']!,
-          _tenorDibayarMeta,
-        ),
-      );
+      context.handle(_tenorDibayarMeta, tenorDibayar.isAcceptableOrUnknown(data['tenor_dibayar']!, _tenorDibayarMeta));
     }
     if (data.containsKey('aktif')) {
-      context.handle(
-        _aktifMeta,
-        aktif.isAcceptableOrUnknown(data['aktif']!, _aktifMeta),
-      );
+      context.handle(_aktifMeta, aktif.isAcceptableOrUnknown(data['aktif']!, _aktifMeta));
     }
     if (data.containsKey('catatan')) {
-      context.handle(
-        _catatanMeta,
-        catatan.isAcceptableOrUnknown(data['catatan']!, _catatanMeta),
-      );
+      context.handle(_catatanMeta, catatan.isAcceptableOrUnknown(data['catatan']!, _catatanMeta));
     }
     return context;
   }
@@ -1206,52 +988,19 @@ class $TagihanTable extends Tagihan with TableInfo<$TagihanTable, TagihanData> {
   TagihanData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return TagihanData(
-      id: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}id'],
-      )!,
-      nama: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}nama'],
-      )!,
-      nominal: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}nominal'],
-      )!,
-      kategoriId: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}kategori_id'],
-      )!,
-      jatuhTempo: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}jatuh_tempo'],
-      )!,
-      hariAcuan: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}hari_acuan'],
-      )!,
+      id: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      nama: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}nama'])!,
+      nominal: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}nominal'])!,
+      kategoriId: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}kategori_id'])!,
+      jatuhTempo: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}jatuh_tempo'])!,
+      hariAcuan: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}hari_acuan'])!,
       perulangan: $TagihanTable.$converterperulangan.fromSql(
-        attachedDatabase.typeMapping.read(
-          DriftSqlType.int,
-          data['${effectivePrefix}perulangan'],
-        )!,
+        attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}perulangan'])!,
       ),
-      tenorTotal: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}tenor_total'],
-      ),
-      tenorDibayar: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}tenor_dibayar'],
-      )!,
-      aktif: attachedDatabase.typeMapping.read(
-        DriftSqlType.bool,
-        data['${effectivePrefix}aktif'],
-      )!,
-      catatan: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}catatan'],
-      )!,
+      tenorTotal: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}tenor_total']),
+      tenorDibayar: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}tenor_dibayar'])!,
+      aktif: attachedDatabase.typeMapping.read(DriftSqlType.bool, data['${effectivePrefix}aktif'])!,
+      catatan: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}catatan'])!,
     );
   }
 
@@ -1260,8 +1009,9 @@ class $TagihanTable extends Tagihan with TableInfo<$TagihanTable, TagihanData> {
     return $TagihanTable(attachedDatabase, alias);
   }
 
-  static JsonTypeConverter2<Perulangan, int, int> $converterperulangan =
-      const EnumIndexConverter<Perulangan>(Perulangan.values);
+  static JsonTypeConverter2<Perulangan, int, int> $converterperulangan = const EnumIndexConverter<Perulangan>(
+    Perulangan.values,
+  );
 }
 
 class TagihanData extends DataClass implements Insertable<TagihanData> {
@@ -1310,9 +1060,7 @@ class TagihanData extends DataClass implements Insertable<TagihanData> {
     map['jatuh_tempo'] = Variable<DateTime>(jatuhTempo);
     map['hari_acuan'] = Variable<int>(hariAcuan);
     {
-      map['perulangan'] = Variable<int>(
-        $TagihanTable.$converterperulangan.toSql(perulangan),
-      );
+      map['perulangan'] = Variable<int>($TagihanTable.$converterperulangan.toSql(perulangan));
     }
     if (!nullToAbsent || tenorTotal != null) {
       map['tenor_total'] = Variable<int>(tenorTotal);
@@ -1332,19 +1080,14 @@ class TagihanData extends DataClass implements Insertable<TagihanData> {
       jatuhTempo: Value(jatuhTempo),
       hariAcuan: Value(hariAcuan),
       perulangan: Value(perulangan),
-      tenorTotal: tenorTotal == null && nullToAbsent
-          ? const Value.absent()
-          : Value(tenorTotal),
+      tenorTotal: tenorTotal == null && nullToAbsent ? const Value.absent() : Value(tenorTotal),
       tenorDibayar: Value(tenorDibayar),
       aktif: Value(aktif),
       catatan: Value(catatan),
     );
   }
 
-  factory TagihanData.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
+  factory TagihanData.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return TagihanData(
       id: serializer.fromJson<int>(json['id']),
@@ -1353,9 +1096,7 @@ class TagihanData extends DataClass implements Insertable<TagihanData> {
       kategoriId: serializer.fromJson<int>(json['kategoriId']),
       jatuhTempo: serializer.fromJson<DateTime>(json['jatuhTempo']),
       hariAcuan: serializer.fromJson<int>(json['hariAcuan']),
-      perulangan: $TagihanTable.$converterperulangan.fromJson(
-        serializer.fromJson<int>(json['perulangan']),
-      ),
+      perulangan: $TagihanTable.$converterperulangan.fromJson(serializer.fromJson<int>(json['perulangan'])),
       tenorTotal: serializer.fromJson<int?>(json['tenorTotal']),
       tenorDibayar: serializer.fromJson<int>(json['tenorDibayar']),
       aktif: serializer.fromJson<bool>(json['aktif']),
@@ -1372,9 +1113,7 @@ class TagihanData extends DataClass implements Insertable<TagihanData> {
       'kategoriId': serializer.toJson<int>(kategoriId),
       'jatuhTempo': serializer.toJson<DateTime>(jatuhTempo),
       'hariAcuan': serializer.toJson<int>(hariAcuan),
-      'perulangan': serializer.toJson<int>(
-        $TagihanTable.$converterperulangan.toJson(perulangan),
-      ),
+      'perulangan': serializer.toJson<int>($TagihanTable.$converterperulangan.toJson(perulangan)),
       'tenorTotal': serializer.toJson<int?>(tenorTotal),
       'tenorDibayar': serializer.toJson<int>(tenorDibayar),
       'aktif': serializer.toJson<bool>(aktif),
@@ -1412,22 +1151,12 @@ class TagihanData extends DataClass implements Insertable<TagihanData> {
       id: data.id.present ? data.id.value : this.id,
       nama: data.nama.present ? data.nama.value : this.nama,
       nominal: data.nominal.present ? data.nominal.value : this.nominal,
-      kategoriId: data.kategoriId.present
-          ? data.kategoriId.value
-          : this.kategoriId,
-      jatuhTempo: data.jatuhTempo.present
-          ? data.jatuhTempo.value
-          : this.jatuhTempo,
+      kategoriId: data.kategoriId.present ? data.kategoriId.value : this.kategoriId,
+      jatuhTempo: data.jatuhTempo.present ? data.jatuhTempo.value : this.jatuhTempo,
       hariAcuan: data.hariAcuan.present ? data.hariAcuan.value : this.hariAcuan,
-      perulangan: data.perulangan.present
-          ? data.perulangan.value
-          : this.perulangan,
-      tenorTotal: data.tenorTotal.present
-          ? data.tenorTotal.value
-          : this.tenorTotal,
-      tenorDibayar: data.tenorDibayar.present
-          ? data.tenorDibayar.value
-          : this.tenorDibayar,
+      perulangan: data.perulangan.present ? data.perulangan.value : this.perulangan,
+      tenorTotal: data.tenorTotal.present ? data.tenorTotal.value : this.tenorTotal,
+      tenorDibayar: data.tenorDibayar.present ? data.tenorDibayar.value : this.tenorDibayar,
       aktif: data.aktif.present ? data.aktif.value : this.aktif,
       catatan: data.catatan.present ? data.catatan.value : this.catatan,
     );
@@ -1603,9 +1332,7 @@ class TagihanCompanion extends UpdateCompanion<TagihanData> {
       map['hari_acuan'] = Variable<int>(hariAcuan.value);
     }
     if (perulangan.present) {
-      map['perulangan'] = Variable<int>(
-        $TagihanTable.$converterperulangan.toSql(perulangan.value),
-      );
+      map['perulangan'] = Variable<int>($TagihanTable.$converterperulangan.toSql(perulangan.value));
     }
     if (tenorTotal.present) {
       map['tenor_total'] = Variable<int>(tenorTotal.value);
@@ -1641,8 +1368,7 @@ class TagihanCompanion extends UpdateCompanion<TagihanData> {
   }
 }
 
-class $PengaturanTable extends Pengaturan
-    with TableInfo<$PengaturanTable, PengaturanData> {
+class $PengaturanTable extends Pengaturan with TableInfo<$PengaturanTable, PengaturanData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -1673,25 +1399,16 @@ class $PengaturanTable extends Pengaturan
   String get actualTableName => $name;
   static const String $name = 'pengaturan';
   @override
-  VerificationContext validateIntegrity(
-    Insertable<PengaturanData> instance, {
-    bool isInserting = false,
-  }) {
+  VerificationContext validateIntegrity(Insertable<PengaturanData> instance, {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('kunci')) {
-      context.handle(
-        _kunciMeta,
-        kunci.isAcceptableOrUnknown(data['kunci']!, _kunciMeta),
-      );
+      context.handle(_kunciMeta, kunci.isAcceptableOrUnknown(data['kunci']!, _kunciMeta));
     } else if (isInserting) {
       context.missing(_kunciMeta);
     }
     if (data.containsKey('nilai')) {
-      context.handle(
-        _nilaiMeta,
-        nilai.isAcceptableOrUnknown(data['nilai']!, _nilaiMeta),
-      );
+      context.handle(_nilaiMeta, nilai.isAcceptableOrUnknown(data['nilai']!, _nilaiMeta));
     } else if (isInserting) {
       context.missing(_nilaiMeta);
     }
@@ -1704,14 +1421,8 @@ class $PengaturanTable extends Pengaturan
   PengaturanData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return PengaturanData(
-      kunci: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}kunci'],
-      )!,
-      nilai: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}nilai'],
-      )!,
+      kunci: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}kunci'])!,
+      nilai: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}nilai'])!,
     );
   }
 
@@ -1737,10 +1448,7 @@ class PengaturanData extends DataClass implements Insertable<PengaturanData> {
     return PengaturanCompanion(kunci: Value(kunci), nilai: Value(nilai));
   }
 
-  factory PengaturanData.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
+  factory PengaturanData.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return PengaturanData(
       kunci: serializer.fromJson<String>(json['kunci']),
@@ -1750,10 +1458,7 @@ class PengaturanData extends DataClass implements Insertable<PengaturanData> {
   @override
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return <String, dynamic>{
-      'kunci': serializer.toJson<String>(kunci),
-      'nilai': serializer.toJson<String>(nilai),
-    };
+    return <String, dynamic>{'kunci': serializer.toJson<String>(kunci), 'nilai': serializer.toJson<String>(nilai)};
   }
 
   PengaturanData copyWith({String? kunci, String? nilai}) =>
@@ -1778,10 +1483,7 @@ class PengaturanData extends DataClass implements Insertable<PengaturanData> {
   int get hashCode => Object.hash(kunci, nilai);
   @override
   bool operator ==(Object other) =>
-      identical(this, other) ||
-      (other is PengaturanData &&
-          other.kunci == this.kunci &&
-          other.nilai == this.nilai);
+      identical(this, other) || (other is PengaturanData && other.kunci == this.kunci && other.nilai == this.nilai);
 }
 
 class PengaturanCompanion extends UpdateCompanion<PengaturanData> {
@@ -1793,12 +1495,9 @@ class PengaturanCompanion extends UpdateCompanion<PengaturanData> {
     this.nilai = const Value.absent(),
     this.rowid = const Value.absent(),
   });
-  PengaturanCompanion.insert({
-    required String kunci,
-    required String nilai,
-    this.rowid = const Value.absent(),
-  }) : kunci = Value(kunci),
-       nilai = Value(nilai);
+  PengaturanCompanion.insert({required String kunci, required String nilai, this.rowid = const Value.absent()})
+    : kunci = Value(kunci),
+      nilai = Value(nilai);
   static Insertable<PengaturanData> custom({
     Expression<String>? kunci,
     Expression<String>? nilai,
@@ -1811,16 +1510,8 @@ class PengaturanCompanion extends UpdateCompanion<PengaturanData> {
     });
   }
 
-  PengaturanCompanion copyWith({
-    Value<String>? kunci,
-    Value<String>? nilai,
-    Value<int>? rowid,
-  }) {
-    return PengaturanCompanion(
-      kunci: kunci ?? this.kunci,
-      nilai: nilai ?? this.nilai,
-      rowid: rowid ?? this.rowid,
-    );
+  PengaturanCompanion copyWith({Value<String>? kunci, Value<String>? nilai, Value<int>? rowid}) {
+    return PengaturanCompanion(kunci: kunci ?? this.kunci, nilai: nilai ?? this.nilai, rowid: rowid ?? this.rowid);
   }
 
   @override
@@ -1849,15 +1540,12 @@ class PengaturanCompanion extends UpdateCompanion<PengaturanData> {
   }
 }
 
-class $AnggaranTable extends Anggaran
-    with TableInfo<$AnggaranTable, AnggaranData> {
+class $AnggaranTable extends Anggaran with TableInfo<$AnggaranTable, AnggaranData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
   $AnggaranTable(this.attachedDatabase, [this._alias]);
-  static const VerificationMeta _kategoriIdMeta = const VerificationMeta(
-    'kategoriId',
-  );
+  static const VerificationMeta _kategoriIdMeta = const VerificationMeta('kategoriId');
   @override
   late final GeneratedColumn<int> kategoriId = GeneratedColumn<int>(
     'kategori_id',
@@ -1865,13 +1553,9 @@ class $AnggaranTable extends Anggaran
     false,
     type: DriftSqlType.int,
     requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'REFERENCES kategori (id) ON DELETE CASCADE',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('REFERENCES kategori (id) ON DELETE CASCADE'),
   );
-  static const VerificationMeta _nominalMeta = const VerificationMeta(
-    'nominal',
-  );
+  static const VerificationMeta _nominalMeta = const VerificationMeta('nominal');
   @override
   late final GeneratedColumn<int> nominal = GeneratedColumn<int>(
     'nominal',
@@ -1888,23 +1572,14 @@ class $AnggaranTable extends Anggaran
   String get actualTableName => $name;
   static const String $name = 'anggaran';
   @override
-  VerificationContext validateIntegrity(
-    Insertable<AnggaranData> instance, {
-    bool isInserting = false,
-  }) {
+  VerificationContext validateIntegrity(Insertable<AnggaranData> instance, {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('kategori_id')) {
-      context.handle(
-        _kategoriIdMeta,
-        kategoriId.isAcceptableOrUnknown(data['kategori_id']!, _kategoriIdMeta),
-      );
+      context.handle(_kategoriIdMeta, kategoriId.isAcceptableOrUnknown(data['kategori_id']!, _kategoriIdMeta));
     }
     if (data.containsKey('nominal')) {
-      context.handle(
-        _nominalMeta,
-        nominal.isAcceptableOrUnknown(data['nominal']!, _nominalMeta),
-      );
+      context.handle(_nominalMeta, nominal.isAcceptableOrUnknown(data['nominal']!, _nominalMeta));
     } else if (isInserting) {
       context.missing(_nominalMeta);
     }
@@ -1917,14 +1592,8 @@ class $AnggaranTable extends Anggaran
   AnggaranData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return AnggaranData(
-      kategoriId: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}kategori_id'],
-      )!,
-      nominal: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}nominal'],
-      )!,
+      kategoriId: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}kategori_id'])!,
+      nominal: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}nominal'])!,
     );
   }
 
@@ -1949,16 +1618,10 @@ class AnggaranData extends DataClass implements Insertable<AnggaranData> {
   }
 
   AnggaranCompanion toCompanion(bool nullToAbsent) {
-    return AnggaranCompanion(
-      kategoriId: Value(kategoriId),
-      nominal: Value(nominal),
-    );
+    return AnggaranCompanion(kategoriId: Value(kategoriId), nominal: Value(nominal));
   }
 
-  factory AnggaranData.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
+  factory AnggaranData.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return AnggaranData(
       kategoriId: serializer.fromJson<int>(json['kategoriId']),
@@ -1974,15 +1637,11 @@ class AnggaranData extends DataClass implements Insertable<AnggaranData> {
     };
   }
 
-  AnggaranData copyWith({int? kategoriId, int? nominal}) => AnggaranData(
-    kategoriId: kategoriId ?? this.kategoriId,
-    nominal: nominal ?? this.nominal,
-  );
+  AnggaranData copyWith({int? kategoriId, int? nominal}) =>
+      AnggaranData(kategoriId: kategoriId ?? this.kategoriId, nominal: nominal ?? this.nominal);
   AnggaranData copyWithCompanion(AnggaranCompanion data) {
     return AnggaranData(
-      kategoriId: data.kategoriId.present
-          ? data.kategoriId.value
-          : this.kategoriId,
+      kategoriId: data.kategoriId.present ? data.kategoriId.value : this.kategoriId,
       nominal: data.nominal.present ? data.nominal.value : this.nominal,
     );
   }
@@ -2001,26 +1660,15 @@ class AnggaranData extends DataClass implements Insertable<AnggaranData> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is AnggaranData &&
-          other.kategoriId == this.kategoriId &&
-          other.nominal == this.nominal);
+      (other is AnggaranData && other.kategoriId == this.kategoriId && other.nominal == this.nominal);
 }
 
 class AnggaranCompanion extends UpdateCompanion<AnggaranData> {
   final Value<int> kategoriId;
   final Value<int> nominal;
-  const AnggaranCompanion({
-    this.kategoriId = const Value.absent(),
-    this.nominal = const Value.absent(),
-  });
-  AnggaranCompanion.insert({
-    this.kategoriId = const Value.absent(),
-    required int nominal,
-  }) : nominal = Value(nominal);
-  static Insertable<AnggaranData> custom({
-    Expression<int>? kategoriId,
-    Expression<int>? nominal,
-  }) {
+  const AnggaranCompanion({this.kategoriId = const Value.absent(), this.nominal = const Value.absent()});
+  AnggaranCompanion.insert({this.kategoriId = const Value.absent(), required int nominal}) : nominal = Value(nominal);
+  static Insertable<AnggaranData> custom({Expression<int>? kategoriId, Expression<int>? nominal}) {
     return RawValuesInsertable({
       if (kategoriId != null) 'kategori_id': kategoriId,
       if (nominal != null) 'nominal': nominal,
@@ -2028,10 +1676,7 @@ class AnggaranCompanion extends UpdateCompanion<AnggaranData> {
   }
 
   AnggaranCompanion copyWith({Value<int>? kategoriId, Value<int>? nominal}) {
-    return AnggaranCompanion(
-      kategoriId: kategoriId ?? this.kategoriId,
-      nominal: nominal ?? this.nominal,
-    );
+    return AnggaranCompanion(kategoriId: kategoriId ?? this.kategoriId, nominal: nominal ?? this.nominal);
   }
 
   @override
@@ -2065,23 +1710,13 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $PengaturanTable pengaturan = $PengaturanTable(this);
   late final $AnggaranTable anggaran = $AnggaranTable(this);
   @override
-  Iterable<TableInfo<Table, Object?>> get allTables =>
-      allSchemaEntities.whereType<TableInfo<Table, Object?>>();
+  Iterable<TableInfo<Table, Object?>> get allTables => allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
-  List<DatabaseSchemaEntity> get allSchemaEntities => [
-    kategori,
-    transaksi,
-    tagihan,
-    pengaturan,
-    anggaran,
-  ];
+  List<DatabaseSchemaEntity> get allSchemaEntities => [kategori, transaksi, tagihan, pengaturan, anggaran];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
     WritePropagation(
-      on: TableUpdateQuery.onTableName(
-        'kategori',
-        limitUpdateKind: UpdateKind.delete,
-      ),
+      on: TableUpdateQuery.onTableName('kategori', limitUpdateKind: UpdateKind.delete),
       result: [TableUpdate('anggaran', kind: UpdateKind.delete)],
     ),
   ]);
@@ -2106,15 +1741,11 @@ typedef $$KategoriTableUpdateCompanionBuilder = KategoriCompanion Function({
   Value<int> urutan,
 });
 
-final class $$KategoriTableReferences
-    extends BaseReferences<_$AppDatabase, $KategoriTable, KategoriData> {
+final class $$KategoriTableReferences extends BaseReferences<_$AppDatabase, $KategoriTable, KategoriData> {
   $$KategoriTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static MultiTypedResultKey<$TransaksiTable, List<TransaksiData>>
-  _transaksiRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
-    db.transaksi,
-    aliasName: 'kategori__id__transaksi__kategori_id',
-  );
+  static MultiTypedResultKey<$TransaksiTable, List<TransaksiData>> _transaksiRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(db.transaksi, aliasName: 'kategori__id__transaksi__kategori_id');
 
   $$TransaksiTableProcessedTableManager get transaksiRefs {
     final manager = $$TransaksiTableTableManager(
@@ -2123,16 +1754,11 @@ final class $$KategoriTableReferences
     ).filter((f) => f.kategoriId.id.sqlEquals($_itemColumn<int>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_transaksiRefsTable($_db));
-    return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: cache),
-    );
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: cache));
   }
 
-  static MultiTypedResultKey<$TagihanTable, List<TagihanData>>
-  _tagihanRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
-    db.tagihan,
-    aliasName: 'kategori__id__tagihan__kategori_id',
-  );
+  static MultiTypedResultKey<$TagihanTable, List<TagihanData>> _tagihanRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(db.tagihan, aliasName: 'kategori__id__tagihan__kategori_id');
 
   $$TagihanTableProcessedTableManager get tagihanRefs {
     final manager = $$TagihanTableTableManager(
@@ -2141,16 +1767,11 @@ final class $$KategoriTableReferences
     ).filter((f) => f.kategoriId.id.sqlEquals($_itemColumn<int>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_tagihanRefsTable($_db));
-    return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: cache),
-    );
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: cache));
   }
 
-  static MultiTypedResultKey<$AnggaranTable, List<AnggaranData>>
-  _anggaranRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
-    db.anggaran,
-    aliasName: 'kategori__id__anggaran__kategori_id',
-  );
+  static MultiTypedResultKey<$AnggaranTable, List<AnggaranData>> _anggaranRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(db.anggaran, aliasName: 'kategori__id__anggaran__kategori_id');
 
   $$AnggaranTableProcessedTableManager get anggaranRefs {
     final manager = $$AnggaranTableTableManager(
@@ -2159,14 +1780,11 @@ final class $$KategoriTableReferences
     ).filter((f) => f.kategoriId.id.sqlEquals($_itemColumn<int>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_anggaranRefsTable($_db));
-    return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: cache),
-    );
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: cache));
   }
 }
 
-class $$KategoriTableFilterComposer
-    extends Composer<_$AppDatabase, $KategoriTable> {
+class $$KategoriTableFilterComposer extends Composer<_$AppDatabase, $KategoriTable> {
   $$KategoriTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -2174,120 +1792,79 @@ class $$KategoriTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get nama => $composableBuilder(
-    column: $table.nama,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get nama => $composableBuilder(column: $table.nama, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get ikon => $composableBuilder(
-    column: $table.ikon,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get ikon => $composableBuilder(column: $table.ikon, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<int> get warna => $composableBuilder(
-    column: $table.warna,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get warna => $composableBuilder(column: $table.warna, builder: (column) => ColumnFilters(column));
 
-  ColumnWithTypeConverterFilters<JenisTransaksi, JenisTransaksi, int>
-  get jenis => $composableBuilder(
-    column: $table.jenis,
-    builder: (column) => ColumnWithTypeConverterFilters(column),
-  );
+  ColumnWithTypeConverterFilters<JenisTransaksi, JenisTransaksi, int> get jenis =>
+      $composableBuilder(column: $table.jenis, builder: (column) => ColumnWithTypeConverterFilters(column));
 
-  ColumnFilters<bool> get bawaan => $composableBuilder(
-    column: $table.bawaan,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<bool> get bawaan =>
+      $composableBuilder(column: $table.bawaan, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<int> get urutan => $composableBuilder(
-    column: $table.urutan,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get urutan =>
+      $composableBuilder(column: $table.urutan, builder: (column) => ColumnFilters(column));
 
-  Expression<bool> transaksiRefs(
-    Expression<bool> Function($$TransaksiTableFilterComposer f) f,
-  ) {
+  Expression<bool> transaksiRefs(Expression<bool> Function($$TransaksiTableFilterComposer f) f) {
     final $$TransaksiTableFilterComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.transaksi,
       getReferencedColumn: (t) => t.kategoriId,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$TransaksiTableFilterComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$TransaksiTableFilterComposer(
             $db: $db,
             $table: $db.transaksi,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return f(composer);
   }
 
-  Expression<bool> tagihanRefs(
-    Expression<bool> Function($$TagihanTableFilterComposer f) f,
-  ) {
+  Expression<bool> tagihanRefs(Expression<bool> Function($$TagihanTableFilterComposer f) f) {
     final $$TagihanTableFilterComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.tagihan,
       getReferencedColumn: (t) => t.kategoriId,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$TagihanTableFilterComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$TagihanTableFilterComposer(
             $db: $db,
             $table: $db.tagihan,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return f(composer);
   }
 
-  Expression<bool> anggaranRefs(
-    Expression<bool> Function($$AnggaranTableFilterComposer f) f,
-  ) {
+  Expression<bool> anggaranRefs(Expression<bool> Function($$AnggaranTableFilterComposer f) f) {
     final $$AnggaranTableFilterComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.anggaran,
       getReferencedColumn: (t) => t.kategoriId,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$AnggaranTableFilterComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$AnggaranTableFilterComposer(
             $db: $db,
             $table: $db.anggaran,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return f(composer);
   }
 }
 
-class $$KategoriTableOrderingComposer
-    extends Composer<_$AppDatabase, $KategoriTable> {
+class $$KategoriTableOrderingComposer extends Composer<_$AppDatabase, $KategoriTable> {
   $$KategoriTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -2295,44 +1872,28 @@ class $$KategoriTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get nama => $composableBuilder(
-    column: $table.nama,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get nama =>
+      $composableBuilder(column: $table.nama, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get ikon => $composableBuilder(
-    column: $table.ikon,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get ikon =>
+      $composableBuilder(column: $table.ikon, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get warna => $composableBuilder(
-    column: $table.warna,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get warna =>
+      $composableBuilder(column: $table.warna, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get jenis => $composableBuilder(
-    column: $table.jenis,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get jenis =>
+      $composableBuilder(column: $table.jenis, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<bool> get bawaan => $composableBuilder(
-    column: $table.bawaan,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<bool> get bawaan =>
+      $composableBuilder(column: $table.bawaan, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get urutan => $composableBuilder(
-    column: $table.urutan,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get urutan =>
+      $composableBuilder(column: $table.urutan, builder: (column) => ColumnOrderings(column));
 }
 
-class $$KategoriTableAnnotationComposer
-    extends Composer<_$AppDatabase, $KategoriTable> {
+class $$KategoriTableAnnotationComposer extends Composer<_$AppDatabase, $KategoriTable> {
   $$KategoriTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -2340,97 +1901,70 @@ class $$KategoriTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<int> get id =>
-      $composableBuilder(column: $table.id, builder: (column) => column);
+  GeneratedColumn<int> get id => $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<String> get nama =>
-      $composableBuilder(column: $table.nama, builder: (column) => column);
+  GeneratedColumn<String> get nama => $composableBuilder(column: $table.nama, builder: (column) => column);
 
-  GeneratedColumn<String> get ikon =>
-      $composableBuilder(column: $table.ikon, builder: (column) => column);
+  GeneratedColumn<String> get ikon => $composableBuilder(column: $table.ikon, builder: (column) => column);
 
-  GeneratedColumn<int> get warna =>
-      $composableBuilder(column: $table.warna, builder: (column) => column);
+  GeneratedColumn<int> get warna => $composableBuilder(column: $table.warna, builder: (column) => column);
 
   GeneratedColumnWithTypeConverter<JenisTransaksi, int> get jenis =>
       $composableBuilder(column: $table.jenis, builder: (column) => column);
 
-  GeneratedColumn<bool> get bawaan =>
-      $composableBuilder(column: $table.bawaan, builder: (column) => column);
+  GeneratedColumn<bool> get bawaan => $composableBuilder(column: $table.bawaan, builder: (column) => column);
 
-  GeneratedColumn<int> get urutan =>
-      $composableBuilder(column: $table.urutan, builder: (column) => column);
+  GeneratedColumn<int> get urutan => $composableBuilder(column: $table.urutan, builder: (column) => column);
 
-  Expression<T> transaksiRefs<T extends Object>(
-    Expression<T> Function($$TransaksiTableAnnotationComposer a) f,
-  ) {
+  Expression<T> transaksiRefs<T extends Object>(Expression<T> Function($$TransaksiTableAnnotationComposer a) f) {
     final $$TransaksiTableAnnotationComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.transaksi,
       getReferencedColumn: (t) => t.kategoriId,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$TransaksiTableAnnotationComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$TransaksiTableAnnotationComposer(
             $db: $db,
             $table: $db.transaksi,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return f(composer);
   }
 
-  Expression<T> tagihanRefs<T extends Object>(
-    Expression<T> Function($$TagihanTableAnnotationComposer a) f,
-  ) {
+  Expression<T> tagihanRefs<T extends Object>(Expression<T> Function($$TagihanTableAnnotationComposer a) f) {
     final $$TagihanTableAnnotationComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.tagihan,
       getReferencedColumn: (t) => t.kategoriId,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$TagihanTableAnnotationComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$TagihanTableAnnotationComposer(
             $db: $db,
             $table: $db.tagihan,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return f(composer);
   }
 
-  Expression<T> anggaranRefs<T extends Object>(
-    Expression<T> Function($$AnggaranTableAnnotationComposer a) f,
-  ) {
+  Expression<T> anggaranRefs<T extends Object>(Expression<T> Function($$AnggaranTableAnnotationComposer a) f) {
     final $$AnggaranTableAnnotationComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.anggaran,
       getReferencedColumn: (t) => t.kategoriId,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$AnggaranTableAnnotationComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$AnggaranTableAnnotationComposer(
             $db: $db,
             $table: $db.anggaran,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return f(composer);
@@ -2450,23 +1984,16 @@ class $$KategoriTableTableManager
           $$KategoriTableUpdateCompanionBuilder,
           (KategoriData, $$KategoriTableReferences),
           KategoriData,
-          PrefetchHooks Function({
-            bool transaksiRefs,
-            bool tagihanRefs,
-            bool anggaranRefs,
-          })
+          PrefetchHooks Function({bool transaksiRefs, bool tagihanRefs, bool anggaranRefs})
         > {
   $$KategoriTableTableManager(_$AppDatabase db, $KategoriTable table)
     : super(
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () =>
-              $$KategoriTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$KategoriTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$KategoriTableAnnotationComposer($db: db, $table: table),
+          createFilteringComposer: () => $$KategoriTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$KategoriTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$KategoriTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
                 Value<int> id = const Value.absent(),
@@ -2504,93 +2031,50 @@ class $$KategoriTableTableManager
                 urutan: urutan,
               ),
           withReferenceMapper: (p0) => p0
-              .map(
-                (e) => (
-                  e.readTable<$KategoriTable, KategoriData>(table),
-                  $$KategoriTableReferences(db, table, e),
-                ),
-              )
+              .map((e) => (e.readTable<$KategoriTable, KategoriData>(table), $$KategoriTableReferences(db, table, e)))
               .toList(),
-          prefetchHooksCallback:
-              ({
-                transaksiRefs = false,
-                tagihanRefs = false,
-                anggaranRefs = false,
-              }) {
-                return PrefetchHooks(
-                  db: db,
-                  explicitlyWatchedTables: [
-                    if (transaksiRefs) db.transaksi,
-                    if (tagihanRefs) db.tagihan,
-                    if (anggaranRefs) db.anggaran,
-                  ],
-                  addJoins: null,
-                  getPrefetchedDataCallback: (items) async {
-                    return [
-                      if (transaksiRefs)
-                        await $_getPrefetchedDataByColumns<
-                          KategoriData,
-                          $KategoriTable,
-                          TransaksiData,
-                          $TransaksiTable
-                        >(
-                          currentTable: table,
-                          referencedTable: $$KategoriTableReferences
-                              ._transaksiRefsTable(db),
-                          managerFromTypedResult: (p0) =>
-                              $$KategoriTableReferences(
-                                db,
-                                table,
-                                p0,
-                              ).transaksiRefs,
-                          currentColumn: 'id',
-                          referencedColumn: 'kategori_id',
-                          typedResults: items,
-                        ),
-                      if (tagihanRefs)
-                        await $_getPrefetchedDataByColumns<
-                          KategoriData,
-                          $KategoriTable,
-                          TagihanData,
-                          $TagihanTable
-                        >(
-                          currentTable: table,
-                          referencedTable: $$KategoriTableReferences
-                              ._tagihanRefsTable(db),
-                          managerFromTypedResult: (p0) =>
-                              $$KategoriTableReferences(
-                                db,
-                                table,
-                                p0,
-                              ).tagihanRefs,
-                          currentColumn: 'id',
-                          referencedColumn: 'kategori_id',
-                          typedResults: items,
-                        ),
-                      if (anggaranRefs)
-                        await $_getPrefetchedDataByColumns<
-                          KategoriData,
-                          $KategoriTable,
-                          AnggaranData,
-                          $AnggaranTable
-                        >(
-                          currentTable: table,
-                          referencedTable: $$KategoriTableReferences
-                              ._anggaranRefsTable(db),
-                          managerFromTypedResult: (p0) =>
-                              $$KategoriTableReferences(
-                                db,
-                                table,
-                                p0,
-                              ).anggaranRefs,
-                          currentColumn: 'id',
-                          referencedColumn: 'kategori_id',
-                          typedResults: items,
-                        ),
-                    ];
-                  },
-                );
+          prefetchHooksCallback: ({transaksiRefs = false, tagihanRefs = false, anggaranRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [
+                if (transaksiRefs) db.transaksi,
+                if (tagihanRefs) db.tagihan,
+                if (anggaranRefs) db.anggaran,
+              ],
+              addJoins: null,
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (transaksiRefs)
+                    await $_getPrefetchedDataByColumns<KategoriData, $KategoriTable, TransaksiData, $TransaksiTable>(
+                      currentTable: table,
+                      referencedTable: $$KategoriTableReferences._transaksiRefsTable(db),
+                      managerFromTypedResult: (p0) => $$KategoriTableReferences(db, table, p0).transaksiRefs,
+                      currentColumn: 'id',
+                      referencedColumn: 'kategori_id',
+                      typedResults: items,
+                    ),
+                  if (tagihanRefs)
+                    await $_getPrefetchedDataByColumns<KategoriData, $KategoriTable, TagihanData, $TagihanTable>(
+                      currentTable: table,
+                      referencedTable: $$KategoriTableReferences._tagihanRefsTable(db),
+                      managerFromTypedResult: (p0) => $$KategoriTableReferences(db, table, p0).tagihanRefs,
+                      currentColumn: 'id',
+                      referencedColumn: 'kategori_id',
+                      typedResults: items,
+                    ),
+                  if (anggaranRefs)
+                    await $_getPrefetchedDataByColumns<KategoriData, $KategoriTable, AnggaranData, $AnggaranTable>(
+                      currentTable: table,
+                      referencedTable: $$KategoriTableReferences._anggaranRefsTable(db),
+                      managerFromTypedResult: (p0) => $$KategoriTableReferences(db, table, p0).anggaranRefs,
+                      currentColumn: 'id',
+                      referencedColumn: 'kategori_id',
+                      typedResults: items,
+                    ),
+                ];
               },
+            );
+          },
         ),
       );
 }
@@ -2607,11 +2091,7 @@ typedef $$KategoriTableProcessedTableManager =
       $$KategoriTableUpdateCompanionBuilder,
       (KategoriData, $$KategoriTableReferences),
       KategoriData,
-      PrefetchHooks Function({
-        bool transaksiRefs,
-        bool tagihanRefs,
-        bool anggaranRefs,
-      })
+      PrefetchHooks Function({bool transaksiRefs, bool tagihanRefs, bool anggaranRefs})
     >;
 typedef $$TransaksiTableCreateCompanionBuilder = TransaksiCompanion Function({
   Value<int> id,
@@ -2634,8 +2114,7 @@ typedef $$TransaksiTableUpdateCompanionBuilder = TransaksiCompanion Function({
   Value<DateTime> dibuatPada,
 });
 
-final class $$TransaksiTableReferences
-    extends BaseReferences<_$AppDatabase, $TransaksiTable, TransaksiData> {
+final class $$TransaksiTableReferences extends BaseReferences<_$AppDatabase, $TransaksiTable, TransaksiData> {
   $$TransaksiTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static $KategoriTable _kategoriIdTable(_$AppDatabase db) =>
@@ -2644,20 +2123,14 @@ final class $$TransaksiTableReferences
   $$KategoriTableProcessedTableManager get kategoriId {
     final $_column = $_itemColumn<int>('kategori_id')!;
 
-    final manager = $$KategoriTableTableManager(
-      $_db,
-      $_db.kategori,
-    ).filter((f) => f.id.sqlEquals($_column));
+    final manager = $$KategoriTableTableManager($_db, $_db.kategori).filter((f) => f.id.sqlEquals($_column));
     final item = $_typedResult.readTableOrNull(_kategoriIdTable($_db));
     if (item == null) return manager;
-    return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: [item]),
-    );
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: [item]));
   }
 }
 
-class $$TransaksiTableFilterComposer
-    extends Composer<_$AppDatabase, $TransaksiTable> {
+class $$TransaksiTableFilterComposer extends Composer<_$AppDatabase, $TransaksiTable> {
   $$TransaksiTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -2665,41 +2138,25 @@ class $$TransaksiTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
 
-  ColumnWithTypeConverterFilters<JenisTransaksi, JenisTransaksi, int>
-  get jenis => $composableBuilder(
-    column: $table.jenis,
-    builder: (column) => ColumnWithTypeConverterFilters(column),
-  );
+  ColumnWithTypeConverterFilters<JenisTransaksi, JenisTransaksi, int> get jenis =>
+      $composableBuilder(column: $table.jenis, builder: (column) => ColumnWithTypeConverterFilters(column));
 
-  ColumnFilters<int> get nominal => $composableBuilder(
-    column: $table.nominal,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get nominal =>
+      $composableBuilder(column: $table.nominal, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get catatan => $composableBuilder(
-    column: $table.catatan,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get catatan =>
+      $composableBuilder(column: $table.catatan, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get tanggal => $composableBuilder(
-    column: $table.tanggal,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get tanggal =>
+      $composableBuilder(column: $table.tanggal, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<int> get tagihanId => $composableBuilder(
-    column: $table.tagihanId,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get tagihanId =>
+      $composableBuilder(column: $table.tagihanId, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get dibuatPada => $composableBuilder(
-    column: $table.dibuatPada,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get dibuatPada =>
+      $composableBuilder(column: $table.dibuatPada, builder: (column) => ColumnFilters(column));
 
   $$KategoriTableFilterComposer get kategoriId {
     final $$KategoriTableFilterComposer composer = $composerBuilder(
@@ -2707,26 +2164,20 @@ class $$TransaksiTableFilterComposer
       getCurrentColumn: (t) => t.kategoriId,
       referencedTable: $db.kategori,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$KategoriTableFilterComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$KategoriTableFilterComposer(
             $db: $db,
             $table: $db.kategori,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
   }
 }
 
-class $$TransaksiTableOrderingComposer
-    extends Composer<_$AppDatabase, $TransaksiTable> {
+class $$TransaksiTableOrderingComposer extends Composer<_$AppDatabase, $TransaksiTable> {
   $$TransaksiTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -2734,40 +2185,25 @@ class $$TransaksiTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get jenis => $composableBuilder(
-    column: $table.jenis,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get jenis =>
+      $composableBuilder(column: $table.jenis, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get nominal => $composableBuilder(
-    column: $table.nominal,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get nominal =>
+      $composableBuilder(column: $table.nominal, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get catatan => $composableBuilder(
-    column: $table.catatan,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get catatan =>
+      $composableBuilder(column: $table.catatan, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get tanggal => $composableBuilder(
-    column: $table.tanggal,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get tanggal =>
+      $composableBuilder(column: $table.tanggal, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get tagihanId => $composableBuilder(
-    column: $table.tagihanId,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get tagihanId =>
+      $composableBuilder(column: $table.tagihanId, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get dibuatPada => $composableBuilder(
-    column: $table.dibuatPada,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get dibuatPada =>
+      $composableBuilder(column: $table.dibuatPada, builder: (column) => ColumnOrderings(column));
 
   $$KategoriTableOrderingComposer get kategoriId {
     final $$KategoriTableOrderingComposer composer = $composerBuilder(
@@ -2775,26 +2211,20 @@ class $$TransaksiTableOrderingComposer
       getCurrentColumn: (t) => t.kategoriId,
       referencedTable: $db.kategori,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$KategoriTableOrderingComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$KategoriTableOrderingComposer(
             $db: $db,
             $table: $db.kategori,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
   }
 }
 
-class $$TransaksiTableAnnotationComposer
-    extends Composer<_$AppDatabase, $TransaksiTable> {
+class $$TransaksiTableAnnotationComposer extends Composer<_$AppDatabase, $TransaksiTable> {
   $$TransaksiTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -2802,28 +2232,21 @@ class $$TransaksiTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<int> get id =>
-      $composableBuilder(column: $table.id, builder: (column) => column);
+  GeneratedColumn<int> get id => $composableBuilder(column: $table.id, builder: (column) => column);
 
   GeneratedColumnWithTypeConverter<JenisTransaksi, int> get jenis =>
       $composableBuilder(column: $table.jenis, builder: (column) => column);
 
-  GeneratedColumn<int> get nominal =>
-      $composableBuilder(column: $table.nominal, builder: (column) => column);
+  GeneratedColumn<int> get nominal => $composableBuilder(column: $table.nominal, builder: (column) => column);
 
-  GeneratedColumn<String> get catatan =>
-      $composableBuilder(column: $table.catatan, builder: (column) => column);
+  GeneratedColumn<String> get catatan => $composableBuilder(column: $table.catatan, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get tanggal =>
-      $composableBuilder(column: $table.tanggal, builder: (column) => column);
+  GeneratedColumn<DateTime> get tanggal => $composableBuilder(column: $table.tanggal, builder: (column) => column);
 
-  GeneratedColumn<int> get tagihanId =>
-      $composableBuilder(column: $table.tagihanId, builder: (column) => column);
+  GeneratedColumn<int> get tagihanId => $composableBuilder(column: $table.tagihanId, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get dibuatPada => $composableBuilder(
-    column: $table.dibuatPada,
-    builder: (column) => column,
-  );
+  GeneratedColumn<DateTime> get dibuatPada =>
+      $composableBuilder(column: $table.dibuatPada, builder: (column) => column);
 
   $$KategoriTableAnnotationComposer get kategoriId {
     final $$KategoriTableAnnotationComposer composer = $composerBuilder(
@@ -2831,18 +2254,13 @@ class $$TransaksiTableAnnotationComposer
       getCurrentColumn: (t) => t.kategoriId,
       referencedTable: $db.kategori,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$KategoriTableAnnotationComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$KategoriTableAnnotationComposer(
             $db: $db,
             $table: $db.kategori,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
@@ -2869,12 +2287,9 @@ class $$TransaksiTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () =>
-              $$TransaksiTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$TransaksiTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$TransaksiTableAnnotationComposer($db: db, $table: table),
+          createFilteringComposer: () => $$TransaksiTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$TransaksiTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$TransaksiTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
                 Value<int> id = const Value.absent(),
@@ -2917,10 +2332,7 @@ class $$TransaksiTableTableManager
               ),
           withReferenceMapper: (p0) => p0
               .map(
-                (e) => (
-                  e.readTable<$TransaksiTable, TransaksiData>(table),
-                  $$TransaksiTableReferences(db, table, e),
-                ),
+                (e) => (e.readTable<$TransaksiTable, TransaksiData>(table), $$TransaksiTableReferences(db, table, e)),
               )
               .toList(),
           prefetchHooksCallback: ({kategoriId = false}) {
@@ -2947,11 +2359,8 @@ class $$TransaksiTableTableManager
                       state = state.withJoin(
                         currentTable: table,
                         currentColumn: table.kategoriId,
-                        referencedTable: $$TransaksiTableReferences
-                            ._kategoriIdTable(db),
-                        referencedColumn: $$TransaksiTableReferences
-                            ._kategoriIdTable(db)
-                            .id,
+                        referencedTable: $$TransaksiTableReferences._kategoriIdTable(db),
+                        referencedColumn: $$TransaksiTableReferences._kategoriIdTable(db).id,
                       ) as T;
                     }
 
@@ -3007,8 +2416,7 @@ typedef $$TagihanTableUpdateCompanionBuilder = TagihanCompanion Function({
   Value<String> catatan,
 });
 
-final class $$TagihanTableReferences
-    extends BaseReferences<_$AppDatabase, $TagihanTable, TagihanData> {
+final class $$TagihanTableReferences extends BaseReferences<_$AppDatabase, $TagihanTable, TagihanData> {
   $$TagihanTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static $KategoriTable _kategoriIdTable(_$AppDatabase db) =>
@@ -3017,20 +2425,14 @@ final class $$TagihanTableReferences
   $$KategoriTableProcessedTableManager get kategoriId {
     final $_column = $_itemColumn<int>('kategori_id')!;
 
-    final manager = $$KategoriTableTableManager(
-      $_db,
-      $_db.kategori,
-    ).filter((f) => f.id.sqlEquals($_column));
+    final manager = $$KategoriTableTableManager($_db, $_db.kategori).filter((f) => f.id.sqlEquals($_column));
     final item = $_typedResult.readTableOrNull(_kategoriIdTable($_db));
     if (item == null) return manager;
-    return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: [item]),
-    );
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: [item]));
   }
 }
 
-class $$TagihanTableFilterComposer
-    extends Composer<_$AppDatabase, $TagihanTable> {
+class $$TagihanTableFilterComposer extends Composer<_$AppDatabase, $TagihanTable> {
   $$TagihanTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -3038,56 +2440,32 @@ class $$TagihanTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get nama => $composableBuilder(
-    column: $table.nama,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get nama => $composableBuilder(column: $table.nama, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<int> get nominal => $composableBuilder(
-    column: $table.nominal,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get nominal =>
+      $composableBuilder(column: $table.nominal, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get jatuhTempo => $composableBuilder(
-    column: $table.jatuhTempo,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get jatuhTempo =>
+      $composableBuilder(column: $table.jatuhTempo, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<int> get hariAcuan => $composableBuilder(
-    column: $table.hariAcuan,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get hariAcuan =>
+      $composableBuilder(column: $table.hariAcuan, builder: (column) => ColumnFilters(column));
 
   ColumnWithTypeConverterFilters<Perulangan, Perulangan, int> get perulangan =>
-      $composableBuilder(
-        column: $table.perulangan,
-        builder: (column) => ColumnWithTypeConverterFilters(column),
-      );
+      $composableBuilder(column: $table.perulangan, builder: (column) => ColumnWithTypeConverterFilters(column));
 
-  ColumnFilters<int> get tenorTotal => $composableBuilder(
-    column: $table.tenorTotal,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get tenorTotal =>
+      $composableBuilder(column: $table.tenorTotal, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<int> get tenorDibayar => $composableBuilder(
-    column: $table.tenorDibayar,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get tenorDibayar =>
+      $composableBuilder(column: $table.tenorDibayar, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<bool> get aktif => $composableBuilder(
-    column: $table.aktif,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<bool> get aktif => $composableBuilder(column: $table.aktif, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get catatan => $composableBuilder(
-    column: $table.catatan,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get catatan =>
+      $composableBuilder(column: $table.catatan, builder: (column) => ColumnFilters(column));
 
   $$KategoriTableFilterComposer get kategoriId {
     final $$KategoriTableFilterComposer composer = $composerBuilder(
@@ -3095,26 +2473,20 @@ class $$TagihanTableFilterComposer
       getCurrentColumn: (t) => t.kategoriId,
       referencedTable: $db.kategori,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$KategoriTableFilterComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$KategoriTableFilterComposer(
             $db: $db,
             $table: $db.kategori,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
   }
 }
 
-class $$TagihanTableOrderingComposer
-    extends Composer<_$AppDatabase, $TagihanTable> {
+class $$TagihanTableOrderingComposer extends Composer<_$AppDatabase, $TagihanTable> {
   $$TagihanTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -3122,55 +2494,34 @@ class $$TagihanTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get nama => $composableBuilder(
-    column: $table.nama,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get nama =>
+      $composableBuilder(column: $table.nama, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get nominal => $composableBuilder(
-    column: $table.nominal,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get nominal =>
+      $composableBuilder(column: $table.nominal, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get jatuhTempo => $composableBuilder(
-    column: $table.jatuhTempo,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get jatuhTempo =>
+      $composableBuilder(column: $table.jatuhTempo, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get hariAcuan => $composableBuilder(
-    column: $table.hariAcuan,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get hariAcuan =>
+      $composableBuilder(column: $table.hariAcuan, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get perulangan => $composableBuilder(
-    column: $table.perulangan,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get perulangan =>
+      $composableBuilder(column: $table.perulangan, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get tenorTotal => $composableBuilder(
-    column: $table.tenorTotal,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get tenorTotal =>
+      $composableBuilder(column: $table.tenorTotal, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get tenorDibayar => $composableBuilder(
-    column: $table.tenorDibayar,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get tenorDibayar =>
+      $composableBuilder(column: $table.tenorDibayar, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<bool> get aktif => $composableBuilder(
-    column: $table.aktif,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<bool> get aktif =>
+      $composableBuilder(column: $table.aktif, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get catatan => $composableBuilder(
-    column: $table.catatan,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get catatan =>
+      $composableBuilder(column: $table.catatan, builder: (column) => ColumnOrderings(column));
 
   $$KategoriTableOrderingComposer get kategoriId {
     final $$KategoriTableOrderingComposer composer = $composerBuilder(
@@ -3178,26 +2529,20 @@ class $$TagihanTableOrderingComposer
       getCurrentColumn: (t) => t.kategoriId,
       referencedTable: $db.kategori,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$KategoriTableOrderingComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$KategoriTableOrderingComposer(
             $db: $db,
             $table: $db.kategori,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
   }
 }
 
-class $$TagihanTableAnnotationComposer
-    extends Composer<_$AppDatabase, $TagihanTable> {
+class $$TagihanTableAnnotationComposer extends Composer<_$AppDatabase, $TagihanTable> {
   $$TagihanTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -3205,44 +2550,27 @@ class $$TagihanTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<int> get id =>
-      $composableBuilder(column: $table.id, builder: (column) => column);
+  GeneratedColumn<int> get id => $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<String> get nama =>
-      $composableBuilder(column: $table.nama, builder: (column) => column);
+  GeneratedColumn<String> get nama => $composableBuilder(column: $table.nama, builder: (column) => column);
 
-  GeneratedColumn<int> get nominal =>
-      $composableBuilder(column: $table.nominal, builder: (column) => column);
+  GeneratedColumn<int> get nominal => $composableBuilder(column: $table.nominal, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get jatuhTempo => $composableBuilder(
-    column: $table.jatuhTempo,
-    builder: (column) => column,
-  );
+  GeneratedColumn<DateTime> get jatuhTempo =>
+      $composableBuilder(column: $table.jatuhTempo, builder: (column) => column);
 
-  GeneratedColumn<int> get hariAcuan =>
-      $composableBuilder(column: $table.hariAcuan, builder: (column) => column);
+  GeneratedColumn<int> get hariAcuan => $composableBuilder(column: $table.hariAcuan, builder: (column) => column);
 
   GeneratedColumnWithTypeConverter<Perulangan, int> get perulangan =>
-      $composableBuilder(
-        column: $table.perulangan,
-        builder: (column) => column,
-      );
+      $composableBuilder(column: $table.perulangan, builder: (column) => column);
 
-  GeneratedColumn<int> get tenorTotal => $composableBuilder(
-    column: $table.tenorTotal,
-    builder: (column) => column,
-  );
+  GeneratedColumn<int> get tenorTotal => $composableBuilder(column: $table.tenorTotal, builder: (column) => column);
 
-  GeneratedColumn<int> get tenorDibayar => $composableBuilder(
-    column: $table.tenorDibayar,
-    builder: (column) => column,
-  );
+  GeneratedColumn<int> get tenorDibayar => $composableBuilder(column: $table.tenorDibayar, builder: (column) => column);
 
-  GeneratedColumn<bool> get aktif =>
-      $composableBuilder(column: $table.aktif, builder: (column) => column);
+  GeneratedColumn<bool> get aktif => $composableBuilder(column: $table.aktif, builder: (column) => column);
 
-  GeneratedColumn<String> get catatan =>
-      $composableBuilder(column: $table.catatan, builder: (column) => column);
+  GeneratedColumn<String> get catatan => $composableBuilder(column: $table.catatan, builder: (column) => column);
 
   $$KategoriTableAnnotationComposer get kategoriId {
     final $$KategoriTableAnnotationComposer composer = $composerBuilder(
@@ -3250,18 +2578,13 @@ class $$TagihanTableAnnotationComposer
       getCurrentColumn: (t) => t.kategoriId,
       referencedTable: $db.kategori,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$KategoriTableAnnotationComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$KategoriTableAnnotationComposer(
             $db: $db,
             $table: $db.kategori,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
@@ -3288,12 +2611,9 @@ class $$TagihanTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () =>
-              $$TagihanTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$TagihanTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$TagihanTableAnnotationComposer($db: db, $table: table),
+          createFilteringComposer: () => $$TagihanTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$TagihanTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$TagihanTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
                 Value<int> id = const Value.absent(),
@@ -3347,12 +2667,7 @@ class $$TagihanTableTableManager
                 catatan: catatan,
               ),
           withReferenceMapper: (p0) => p0
-              .map(
-                (e) => (
-                  e.readTable<$TagihanTable, TagihanData>(table),
-                  $$TagihanTableReferences(db, table, e),
-                ),
-              )
+              .map((e) => (e.readTable<$TagihanTable, TagihanData>(table), $$TagihanTableReferences(db, table, e)))
               .toList(),
           prefetchHooksCallback: ({kategoriId = false}) {
             return PrefetchHooks(
@@ -3378,11 +2693,8 @@ class $$TagihanTableTableManager
                       state = state.withJoin(
                         currentTable: table,
                         currentColumn: table.kategoriId,
-                        referencedTable: $$TagihanTableReferences
-                            ._kategoriIdTable(db),
-                        referencedColumn: $$TagihanTableReferences
-                            ._kategoriIdTable(db)
-                            .id,
+                        referencedTable: $$TagihanTableReferences._kategoriIdTable(db),
+                        referencedColumn: $$TagihanTableReferences._kategoriIdTable(db).id,
                       ) as T;
                     }
 
@@ -3422,8 +2734,7 @@ typedef $$PengaturanTableUpdateCompanionBuilder = PengaturanCompanion Function({
   Value<int> rowid,
 });
 
-class $$PengaturanTableFilterComposer
-    extends Composer<_$AppDatabase, $PengaturanTable> {
+class $$PengaturanTableFilterComposer extends Composer<_$AppDatabase, $PengaturanTable> {
   $$PengaturanTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -3431,19 +2742,14 @@ class $$PengaturanTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<String> get kunci => $composableBuilder(
-    column: $table.kunci,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get kunci =>
+      $composableBuilder(column: $table.kunci, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get nilai => $composableBuilder(
-    column: $table.nilai,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get nilai =>
+      $composableBuilder(column: $table.nilai, builder: (column) => ColumnFilters(column));
 }
 
-class $$PengaturanTableOrderingComposer
-    extends Composer<_$AppDatabase, $PengaturanTable> {
+class $$PengaturanTableOrderingComposer extends Composer<_$AppDatabase, $PengaturanTable> {
   $$PengaturanTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -3451,19 +2757,14 @@ class $$PengaturanTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<String> get kunci => $composableBuilder(
-    column: $table.kunci,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get kunci =>
+      $composableBuilder(column: $table.kunci, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get nilai => $composableBuilder(
-    column: $table.nilai,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get nilai =>
+      $composableBuilder(column: $table.nilai, builder: (column) => ColumnOrderings(column));
 }
 
-class $$PengaturanTableAnnotationComposer
-    extends Composer<_$AppDatabase, $PengaturanTable> {
+class $$PengaturanTableAnnotationComposer extends Composer<_$AppDatabase, $PengaturanTable> {
   $$PengaturanTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -3471,11 +2772,9 @@ class $$PengaturanTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<String> get kunci =>
-      $composableBuilder(column: $table.kunci, builder: (column) => column);
+  GeneratedColumn<String> get kunci => $composableBuilder(column: $table.kunci, builder: (column) => column);
 
-  GeneratedColumn<String> get nilai =>
-      $composableBuilder(column: $table.nilai, builder: (column) => column);
+  GeneratedColumn<String> get nilai => $composableBuilder(column: $table.nilai, builder: (column) => column);
 }
 
 class $$PengaturanTableTableManager
@@ -3489,10 +2788,7 @@ class $$PengaturanTableTableManager
           $$PengaturanTableAnnotationComposer,
           $$PengaturanTableCreateCompanionBuilder,
           $$PengaturanTableUpdateCompanionBuilder,
-          (
-            PengaturanData,
-            BaseReferences<_$AppDatabase, $PengaturanTable, PengaturanData>,
-          ),
+          (PengaturanData, BaseReferences<_$AppDatabase, $PengaturanTable, PengaturanData>),
           PengaturanData,
           PrefetchHooks Function()
         > {
@@ -3501,36 +2797,24 @@ class $$PengaturanTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () =>
-              $$PengaturanTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$PengaturanTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$PengaturanTableAnnotationComposer($db: db, $table: table),
+          createFilteringComposer: () => $$PengaturanTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$PengaturanTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$PengaturanTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback: ({
             Value<String> kunci = const Value.absent(),
             Value<String> nilai = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) => PengaturanCompanion(kunci: kunci, nilai: nilai, rowid: rowid),
-          createCompanionCallback:
-              ({
-                required String kunci,
-                required String nilai,
-                Value<int> rowid = const Value.absent(),
-              }) => PengaturanCompanion.insert(
-                kunci: kunci,
-                nilai: nilai,
-                rowid: rowid,
-              ),
+          createCompanionCallback: ({
+            required String kunci,
+            required String nilai,
+            Value<int> rowid = const Value.absent(),
+          }) => PengaturanCompanion.insert(kunci: kunci, nilai: nilai, rowid: rowid),
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
                   e.readTable<$PengaturanTable, PengaturanData>(table),
-                  BaseReferences<
-                    _$AppDatabase,
-                    $PengaturanTable,
-                    PengaturanData
-                  >(db, table, e),
+                  BaseReferences<_$AppDatabase, $PengaturanTable, PengaturanData>(db, table, e),
                 ),
               )
               .toList(),
@@ -3549,10 +2833,7 @@ typedef $$PengaturanTableProcessedTableManager =
       $$PengaturanTableAnnotationComposer,
       $$PengaturanTableCreateCompanionBuilder,
       $$PengaturanTableUpdateCompanionBuilder,
-      (
-        PengaturanData,
-        BaseReferences<_$AppDatabase, $PengaturanTable, PengaturanData>,
-      ),
+      (PengaturanData, BaseReferences<_$AppDatabase, $PengaturanTable, PengaturanData>),
       PengaturanData,
       PrefetchHooks Function()
     >;
@@ -3560,13 +2841,9 @@ typedef $$AnggaranTableCreateCompanionBuilder = AnggaranCompanion Function({
   Value<int> kategoriId,
   required int nominal,
 });
-typedef $$AnggaranTableUpdateCompanionBuilder = AnggaranCompanion Function({
-  Value<int> kategoriId,
-  Value<int> nominal,
-});
+typedef $$AnggaranTableUpdateCompanionBuilder = AnggaranCompanion Function({Value<int> kategoriId, Value<int> nominal});
 
-final class $$AnggaranTableReferences
-    extends BaseReferences<_$AppDatabase, $AnggaranTable, AnggaranData> {
+final class $$AnggaranTableReferences extends BaseReferences<_$AppDatabase, $AnggaranTable, AnggaranData> {
   $$AnggaranTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static $KategoriTable _kategoriIdTable(_$AppDatabase db) =>
@@ -3575,20 +2852,14 @@ final class $$AnggaranTableReferences
   $$KategoriTableProcessedTableManager get kategoriId {
     final $_column = $_itemColumn<int>('kategori_id')!;
 
-    final manager = $$KategoriTableTableManager(
-      $_db,
-      $_db.kategori,
-    ).filter((f) => f.id.sqlEquals($_column));
+    final manager = $$KategoriTableTableManager($_db, $_db.kategori).filter((f) => f.id.sqlEquals($_column));
     final item = $_typedResult.readTableOrNull(_kategoriIdTable($_db));
     if (item == null) return manager;
-    return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: [item]),
-    );
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: [item]));
   }
 }
 
-class $$AnggaranTableFilterComposer
-    extends Composer<_$AppDatabase, $AnggaranTable> {
+class $$AnggaranTableFilterComposer extends Composer<_$AppDatabase, $AnggaranTable> {
   $$AnggaranTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -3596,10 +2867,8 @@ class $$AnggaranTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<int> get nominal => $composableBuilder(
-    column: $table.nominal,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get nominal =>
+      $composableBuilder(column: $table.nominal, builder: (column) => ColumnFilters(column));
 
   $$KategoriTableFilterComposer get kategoriId {
     final $$KategoriTableFilterComposer composer = $composerBuilder(
@@ -3607,26 +2876,20 @@ class $$AnggaranTableFilterComposer
       getCurrentColumn: (t) => t.kategoriId,
       referencedTable: $db.kategori,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$KategoriTableFilterComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$KategoriTableFilterComposer(
             $db: $db,
             $table: $db.kategori,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
   }
 }
 
-class $$AnggaranTableOrderingComposer
-    extends Composer<_$AppDatabase, $AnggaranTable> {
+class $$AnggaranTableOrderingComposer extends Composer<_$AppDatabase, $AnggaranTable> {
   $$AnggaranTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -3634,10 +2897,8 @@ class $$AnggaranTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<int> get nominal => $composableBuilder(
-    column: $table.nominal,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get nominal =>
+      $composableBuilder(column: $table.nominal, builder: (column) => ColumnOrderings(column));
 
   $$KategoriTableOrderingComposer get kategoriId {
     final $$KategoriTableOrderingComposer composer = $composerBuilder(
@@ -3645,26 +2906,20 @@ class $$AnggaranTableOrderingComposer
       getCurrentColumn: (t) => t.kategoriId,
       referencedTable: $db.kategori,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$KategoriTableOrderingComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$KategoriTableOrderingComposer(
             $db: $db,
             $table: $db.kategori,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
   }
 }
 
-class $$AnggaranTableAnnotationComposer
-    extends Composer<_$AppDatabase, $AnggaranTable> {
+class $$AnggaranTableAnnotationComposer extends Composer<_$AppDatabase, $AnggaranTable> {
   $$AnggaranTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -3672,8 +2927,7 @@ class $$AnggaranTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<int> get nominal =>
-      $composableBuilder(column: $table.nominal, builder: (column) => column);
+  GeneratedColumn<int> get nominal => $composableBuilder(column: $table.nominal, builder: (column) => column);
 
   $$KategoriTableAnnotationComposer get kategoriId {
     final $$KategoriTableAnnotationComposer composer = $composerBuilder(
@@ -3681,18 +2935,13 @@ class $$AnggaranTableAnnotationComposer
       getCurrentColumn: (t) => t.kategoriId,
       referencedTable: $db.kategori,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$KategoriTableAnnotationComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$KategoriTableAnnotationComposer(
             $db: $db,
             $table: $db.kategori,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
@@ -3719,31 +2968,17 @@ class $$AnggaranTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () =>
-              $$AnggaranTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$AnggaranTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$AnggaranTableAnnotationComposer($db: db, $table: table),
+          createFilteringComposer: () => $$AnggaranTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$AnggaranTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$AnggaranTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback: ({
             Value<int> kategoriId = const Value.absent(),
             Value<int> nominal = const Value.absent(),
           }) => AnggaranCompanion(kategoriId: kategoriId, nominal: nominal),
-          createCompanionCallback:
-              ({
-                Value<int> kategoriId = const Value.absent(),
-                required int nominal,
-              }) => AnggaranCompanion.insert(
-                kategoriId: kategoriId,
-                nominal: nominal,
-              ),
+          createCompanionCallback: ({Value<int> kategoriId = const Value.absent(), required int nominal}) =>
+              AnggaranCompanion.insert(kategoriId: kategoriId, nominal: nominal),
           withReferenceMapper: (p0) => p0
-              .map(
-                (e) => (
-                  e.readTable<$AnggaranTable, AnggaranData>(table),
-                  $$AnggaranTableReferences(db, table, e),
-                ),
-              )
+              .map((e) => (e.readTable<$AnggaranTable, AnggaranData>(table), $$AnggaranTableReferences(db, table, e)))
               .toList(),
           prefetchHooksCallback: ({kategoriId = false}) {
             return PrefetchHooks(
@@ -3769,11 +3004,8 @@ class $$AnggaranTableTableManager
                       state = state.withJoin(
                         currentTable: table,
                         currentColumn: table.kategoriId,
-                        referencedTable: $$AnggaranTableReferences
-                            ._kategoriIdTable(db),
-                        referencedColumn: $$AnggaranTableReferences
-                            ._kategoriIdTable(db)
-                            .id,
+                        referencedTable: $$AnggaranTableReferences._kategoriIdTable(db),
+                        referencedColumn: $$AnggaranTableReferences._kategoriIdTable(db).id,
                       ) as T;
                     }
 
@@ -3806,14 +3038,9 @@ typedef $$AnggaranTableProcessedTableManager =
 class $AppDatabaseManager {
   final _$AppDatabase _db;
   $AppDatabaseManager(this._db);
-  $$KategoriTableTableManager get kategori =>
-      $$KategoriTableTableManager(_db, _db.kategori);
-  $$TransaksiTableTableManager get transaksi =>
-      $$TransaksiTableTableManager(_db, _db.transaksi);
-  $$TagihanTableTableManager get tagihan =>
-      $$TagihanTableTableManager(_db, _db.tagihan);
-  $$PengaturanTableTableManager get pengaturan =>
-      $$PengaturanTableTableManager(_db, _db.pengaturan);
-  $$AnggaranTableTableManager get anggaran =>
-      $$AnggaranTableTableManager(_db, _db.anggaran);
+  $$KategoriTableTableManager get kategori => $$KategoriTableTableManager(_db, _db.kategori);
+  $$TransaksiTableTableManager get transaksi => $$TransaksiTableTableManager(_db, _db.transaksi);
+  $$TagihanTableTableManager get tagihan => $$TagihanTableTableManager(_db, _db.tagihan);
+  $$PengaturanTableTableManager get pengaturan => $$PengaturanTableTableManager(_db, _db.pengaturan);
+  $$AnggaranTableTableManager get anggaran => $$AnggaranTableTableManager(_db, _db.anggaran);
 }

@@ -3,8 +3,7 @@
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 
-final _formatRupiah =
-    NumberFormat.currency(locale: 'id_ID', symbol: 'Rp', decimalDigits: 0);
+final _formatRupiah = NumberFormat.currency(locale: 'id_ID', symbol: 'Rp', decimalDigits: 0);
 final _formatAngka = NumberFormat.decimalPattern('id_ID');
 
 /// 1250000 -> "Rp1.250.000"
@@ -27,8 +26,7 @@ class PemisahRibuanFormatter extends TextInputFormatter {
   static const maksDigit = 12;
 
   @override
-  TextEditingValue formatEditUpdate(
-      TextEditingValue oldValue, TextEditingValue newValue) {
+  TextEditingValue formatEditUpdate(TextEditingValue oldValue, TextEditingValue newValue) {
     var digit = newValue.text.replaceAll(RegExp(r'[^0-9]'), '');
     digit = digit.replaceFirst(RegExp(r'^0+'), '');
     if (digit.length > maksDigit) return oldValue;

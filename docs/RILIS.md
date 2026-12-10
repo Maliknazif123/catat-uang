@@ -57,10 +57,17 @@ File inilah yang diunggah ke Play Console.
   `targetPackage` dan `targetClass` di `android/app/src/main/res/xml/pintasan.xml`.
 - Target SDK sudah **36 (Android 16)**, sesuai syarat Play Store sejak 31 Agustus 2026.
 - Aplikasi **tidak** meminta izin *exact alarm*, jadi tidak perlu mengisi formulir
-  izin khusus. Izin yang dipakai: notifikasi dan "jalan setelah HP dinyalakan ulang"
-  (untuk menjadwalkan ulang pengingat).
-- Formulir **Keamanan Data** di Play Console: aplikasi **tidak mengumpulkan dan
-  tidak membagikan data** (semua tersimpan di HP).
+  izin khusus. Izin yang dipakai: notifikasi, "jalan setelah HP dinyalakan ulang"
+  (untuk menjadwalkan ulang pengingat), serta internet dan lokasi perkiraan
+  (khusus fitur "Latar ikut cuaca", bawaan mati).
+- Formulir **Keamanan Data** di Play Console: karena fitur cuaca mengirim lokasi
+  perkiraan ke Open-Meteo, isi:
+  - Data dikumpulkan: **Lokasi → Lokasi perkiraan**.
+  - Diproses sementara (*ephemeral*): **Ya**. Opsional: **Ya** (pengguna bisa memilih).
+  - Tujuan: **Fungsi aplikasi**. Dibagikan: **Tidak** (Open-Meteo hanya penyedia layanan).
+  - Data dienkripsi saat dikirim: **Ya** (HTTPS).
+  - Data keuangan: **tidak** dikumpulkan (tetap di HP).
+  Baca ulang petunjuk resmi di Play Console saat mengisi, karena aturannya bisa berubah.
 
 ## Kebijakan privasi
 

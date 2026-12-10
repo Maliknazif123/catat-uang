@@ -16,18 +16,19 @@ void main() {
   setUpAll(() => initializeDateFormatting('id_ID'));
 
   testWidgets('mencatat pengeluaran dalam 3 ketukan', (tester) async {
-    final db = AppDatabase.untukTes(
-        DatabaseConnection(NativeDatabase.memory(), closeStreamsSynchronously: true));
+    final db = AppDatabase.untukTes(DatabaseConnection(NativeDatabase.memory(), closeStreamsSynchronously: true));
     addTearDown(db.close);
 
     await tester.runAsync(() async {
-      await tester.pumpWidget(ProviderScope(
-        overrides: [
-          databaseProvider.overrideWithValue(db),
-          pengingatServiceProvider.overrideWithValue(PengingatPalsu()),
-        ],
-        child: const CatatUangApp(),
-      ));
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            databaseProvider.overrideWithValue(db),
+            pengingatServiceProvider.overrideWithValue(PengingatPalsu()),
+          ],
+          child: const CatatUangApp(),
+        ),
+      );
       await Future<void>.delayed(const Duration(milliseconds: 200));
     });
     await tester.pumpAndSettle();
@@ -68,19 +69,28 @@ void main() {
   });
 
   testWidgets('menghapus catatan dari layar ubah', (tester) async {
-    final db = AppDatabase.untukTes(
-        DatabaseConnection(NativeDatabase.memory(), closeStreamsSynchronously: true));
+    final db = AppDatabase.untukTes(DatabaseConnection(NativeDatabase.memory(), closeStreamsSynchronously: true));
     addTearDown(db.close);
     await tester.runAsync(() async {
-      await db.into(db.transaksi).insert(TransaksiCompanion.insert(
-          jenis: JenisTransaksi.pengeluaran, nominal: 15000, kategoriId: 1, tanggal: DateTime.now()));
-      await tester.pumpWidget(ProviderScope(
-        overrides: [
-          databaseProvider.overrideWithValue(db),
-          pengingatServiceProvider.overrideWithValue(PengingatPalsu()),
-        ],
-        child: const CatatUangApp(),
-      ));
+      await db
+          .into(db.transaksi)
+          .insert(
+            TransaksiCompanion.insert(
+              jenis: JenisTransaksi.pengeluaran,
+              nominal: 15000,
+              kategoriId: 1,
+              tanggal: DateTime.now(),
+            ),
+          );
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            databaseProvider.overrideWithValue(db),
+            pengingatServiceProvider.overrideWithValue(PengingatPalsu()),
+          ],
+          child: const CatatUangApp(),
+        ),
+      );
       await Future<void>.delayed(const Duration(milliseconds: 200));
     });
     await tester.pumpAndSettle();
@@ -108,17 +118,18 @@ void main() {
       return call.method == 'ambilAksiAwal' ? 'catat' : null;
     });
     addTearDown(() => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(saluran, null));
-    final db = AppDatabase.untukTes(
-        DatabaseConnection(NativeDatabase.memory(), closeStreamsSynchronously: true));
+    final db = AppDatabase.untukTes(DatabaseConnection(NativeDatabase.memory(), closeStreamsSynchronously: true));
     addTearDown(db.close);
     await tester.runAsync(() async {
-      await tester.pumpWidget(ProviderScope(
-        overrides: [
-          databaseProvider.overrideWithValue(db),
-          pengingatServiceProvider.overrideWithValue(PengingatPalsu()),
-        ],
-        child: const CatatUangApp(),
-      ));
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            databaseProvider.overrideWithValue(db),
+            pengingatServiceProvider.overrideWithValue(PengingatPalsu()),
+          ],
+          child: const CatatUangApp(),
+        ),
+      );
       await Future<void>.delayed(const Duration(milliseconds: 200));
     });
     await tester.pumpAndSettle();

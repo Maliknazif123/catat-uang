@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'core/platform/aksi_luar.dart';
 import 'core/theme/app_theme.dart';
 import 'features/anggaran/ui/anggaran_page.dart';
+import 'features/cuaca/data/cuaca_repository.dart';
 import 'features/beranda/ui/beranda_page.dart';
 import 'features/pengaturan/data/pengaturan_repository.dart';
 import 'features/pengingat/data/pengingat_service.dart';
@@ -52,6 +53,21 @@ class _KerangkaState extends ConsumerState<Kerangka> {
     super.initState();
     // Tunggu layar pertama selesai digambar, baru dengarkan widget/pintasan.
     WidgetsBinding.instance.addPostFrameCallback((_) => dengarkanAksiLuar(_jalankanAksi));
+    // Saat aplikasi dibuka lagi, cek cuaca (dan jam) terbaru untuk latar beranda.
+    _siklus = AppLifecycleListener(
+      onResume: () {
+        ref.invalidate(cuacaProvider);
+        setState(() {});
+      },
+    );
+  }
+
+  late final AppLifecycleListener _siklus;
+
+  @override
+  void dispose() {
+    _siklus.dispose();
+    super.dispose();
   }
 
   Future<void> _jalankanAksi(String aksi) async {
@@ -69,10 +85,7 @@ class _KerangkaState extends ConsumerState<Kerangka> {
     // Menjaga jadwal notifikasi pengingat tetap sesuai daftar tagihan.
     ref.watch(sinkronPengingatProvider);
     final halaman = [
-      BerandaPage(
-        keTagihan: () => setState(() => _halaman = 2),
-        keAnggaran: () => setState(() => _halaman = 3),
-      ),
+      BerandaPage(keTagihan: () => setState(() => _halaman = 2), keAnggaran: () => setState(() => _halaman = 3)),
       const CatatanPage(),
       const TagihanPage(),
       const AnggaranPage(),
@@ -85,9 +98,21 @@ class _KerangkaState extends ConsumerState<Kerangka> {
         onDestinationSelected: (i) => setState(() => _halaman = i),
         destinations: const [
           NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: 'Beranda'),
-          NavigationDestination(icon: Icon(Icons.list_alt_outlined), selectedIcon: Icon(Icons.list_alt), label: 'Catatan'),
-          NavigationDestination(icon: Icon(Icons.receipt_long_outlined), selectedIcon: Icon(Icons.receipt_long), label: 'Tagihan'),
-          NavigationDestination(icon: Icon(Icons.savings_outlined), selectedIcon: Icon(Icons.savings), label: 'Anggaran'),
+          NavigationDestination(
+            icon: Icon(Icons.list_alt_outlined),
+            selectedIcon: Icon(Icons.list_alt),
+            label: 'Catatan',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.receipt_long_outlined),
+            selectedIcon: Icon(Icons.receipt_long),
+            label: 'Tagihan',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.savings_outlined),
+            selectedIcon: Icon(Icons.savings),
+            label: 'Anggaran',
+          ),
           NavigationDestination(icon: Icon(Icons.more_horiz), label: 'Lainnya'),
         ],
       ),

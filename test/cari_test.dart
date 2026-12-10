@@ -12,7 +12,12 @@ void main() {
     final transport = await (db.select(db.kategori)..where((k) => k.nama.equals('Transport'))).getSingle();
     final makan = await (db.select(db.kategori)..where((k) => k.nama.equals('Makan'))).getSingle();
     Future<void> catat(int n, int k, String c) => repo.tambah(
-        jenis: JenisTransaksi.pengeluaran, nominal: n, kategoriId: k, catatan: c, tanggal: DateTime(2026, 12, 1));
+      jenis: JenisTransaksi.pengeluaran,
+      nominal: n,
+      kategoriId: k,
+      catatan: c,
+      tanggal: DateTime(2026, 12, 1),
+    );
     await catat(30000, transport.id, 'Isi BENSIN');
     await catat(20000, makan.id, 'Kopi susu');
     await catat(15000, makan.id, '100% enak');

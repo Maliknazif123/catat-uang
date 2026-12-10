@@ -18,8 +18,7 @@ void main() {
 
   test('pemisah ribuan saat mengetik', () {
     final f = PemisahRibuanFormatter();
-    TextEditingValue ketik(String s) =>
-        f.formatEditUpdate(TextEditingValue.empty, TextEditingValue(text: s));
+    TextEditingValue ketik(String s) => f.formatEditUpdate(TextEditingValue.empty, TextEditingValue(text: s));
     expect(ketik('1250000').text, '1.250.000');
     expect(ketik('0005').text, '5');
     expect(ketik('').text, '');

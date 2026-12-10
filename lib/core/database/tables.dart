@@ -44,8 +44,7 @@ class Transaksi extends Table {
 
   /// Diisi kalau transaksi ini dibuat dari tombol "Sudah bayar".
   IntColumn get tagihanId => integer().nullable()();
-  DateTimeColumn get dibuatPada =>
-      dateTime().withDefault(currentDateAndTime)();
+  DateTimeColumn get dibuatPada => dateTime().withDefault(currentDateAndTime)();
 }
 
 /// Tagihan rutin atau cicilan.

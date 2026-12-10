@@ -14,13 +14,20 @@ class KebijakanPrivasiPage extends StatelessWidget {
     ),
     (
       'Tidak ada pengumpulan data',
-      'Aplikasi tidak mengumpulkan nama, email, lokasi, atau data lain, tidak menampilkan iklan, '
+      'Aplikasi tidak mengumpulkan nama, email, atau data keuangan Anda, tidak menampilkan iklan, '
           'dan tidak memakai analitik.',
     ),
     (
+      'Latar ikut cuaca (opsional)',
+      'Fitur ini mati sampai Anda menyalakannya. Jika dinyalakan, lokasi perkiraan HP (dibulatkan '
+          'sekitar 1 km) dikirim ke layanan cuaca Open-Meteo paling sering sekali per jam, hanya untuk '
+          'mengetahui cuaca saat ini. Lokasi tidak disimpan di aplikasi. Matikan kapan saja di menu Lainnya.',
+    ),
+    (
       'Izin yang dipakai',
-      'Notifikasi untuk pengingat tagihan, dan izin berjalan setelah HP dinyalakan ulang '
-          'untuk menjadwalkan ulang pengingat.',
+      'Notifikasi untuk pengingat tagihan, izin berjalan setelah HP dinyalakan ulang '
+          'untuk menjadwalkan ulang pengingat, serta lokasi perkiraan dan internet khusus '
+          'untuk fitur latar ikut cuaca.',
     ),
     ('Ekspor dan backup', 'File CSV dan backup hanya dibuat saat Anda memintanya, di lokasi yang Anda pilih sendiri.'),
     (

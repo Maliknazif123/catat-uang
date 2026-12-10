@@ -6,30 +6,37 @@ import 'package:catat_uang/features/beranda/domain/statistik.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 TransaksiData _t(int nominal, DateTime tanggal) => TransaksiData(
-      id: 0,
-      jenis: JenisTransaksi.pengeluaran,
-      nominal: nominal,
-      kategoriId: 1,
-      catatan: '',
-      tanggal: tanggal,
-      dibuatPada: tanggal,
-    );
+  id: 0,
+  jenis: JenisTransaksi.pengeluaran,
+  nominal: nominal,
+  kategoriId: 1,
+  catatan: '',
+  tanggal: tanggal,
+  dibuatPada: tanggal,
+);
 
 const _makan = KategoriData(
-    id: 1, nama: 'Makan', ikon: 'makan', warna: 0, jenis: JenisTransaksi.pengeluaran, bawaan: true, urutan: 0);
+  id: 1,
+  nama: 'Makan',
+  ikon: 'makan',
+  warna: 0,
+  jenis: JenisTransaksi.pengeluaran,
+  bawaan: true,
+  urutan: 0,
+);
 
 TagihanData _tagihan(DateTime jatuhTempo) => TagihanData(
-      id: 1,
-      nama: 'Internet',
-      nominal: 300000,
-      kategoriId: 1,
-      jatuhTempo: jatuhTempo,
-      hariAcuan: jatuhTempo.day,
-      perulangan: Perulangan.bulanan,
-      tenorDibayar: 0,
-      aktif: true,
-      catatan: '',
-    );
+  id: 1,
+  nama: 'Internet',
+  nominal: 300000,
+  kategoriId: 1,
+  jatuhTempo: jatuhTempo,
+  hariAcuan: jatuhTempo.day,
+  perulangan: Perulangan.bulanan,
+  tenorDibayar: 0,
+  aktif: true,
+  catatan: '',
+);
 
 void main() {
   final sekarang = DateTime(2026, 12, 10, 19);
@@ -58,8 +65,10 @@ void main() {
       expect(perubahanPeriodeSama(bulanIni: ini, bulanLalu: lalu, sekarang: sekarang), -20);
     });
     test('bulan lalu kosong = null', () {
-      expect(perubahanPeriodeSama(bulanIni: [_t(1, DateTime(2026, 12, 1))], bulanLalu: const [], sekarang: sekarang),
-          isNull);
+      expect(
+        perubahanPeriodeSama(bulanIni: [_t(1, DateTime(2026, 12, 1))], bulanLalu: const [], sekarang: sekarang),
+        isNull,
+      );
     });
   });
 
@@ -86,13 +95,23 @@ void main() {
     });
     test('belum mencatat lalu semua aman', () {
       expect(
-          tentukanPesanKoko(anggaran: const [], tagihanAktif: const [], sudahMencatatHariIni: false, sekarang: sekarang)
-              .ekspresi,
-          EkspresiKoko.biasa);
+        tentukanPesanKoko(
+          anggaran: const [],
+          tagihanAktif: const [],
+          sudahMencatatHariIni: false,
+          sekarang: sekarang,
+        ).ekspresi,
+        EkspresiKoko.biasa,
+      );
       expect(
-          tentukanPesanKoko(anggaran: const [], tagihanAktif: const [], sudahMencatatHariIni: true, sekarang: sekarang)
-              .ekspresi,
-          EkspresiKoko.senang);
+        tentukanPesanKoko(
+          anggaran: const [],
+          tagihanAktif: const [],
+          sudahMencatatHariIni: true,
+          sekarang: sekarang,
+        ).ekspresi,
+        EkspresiKoko.senang,
+      );
     });
   });
 }

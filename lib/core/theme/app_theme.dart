@@ -13,14 +13,10 @@ const warnaKoin = Color(0xFFFFC43D);
 /// Pilihan tema warna. Bisa diganti pengguna di menu Lainnya.
 /// Mau menambah tema? Tambahkan satu baris baru di sini.
 enum TemaWarna {
-  mint('Mint', Color(0xFF12A98A), [Color(0xFF0E9C80), Color(0xFF26BF9B), Color(0xFF7FE0C2)],
-      Color(0xFFF2FBF7)),
-  pink('Pink', Color(0xFFE2557F), [Color(0xFFDB4A78), Color(0xFFF07399), Color(0xFFF9A9C1)],
-      Color(0xFFFFF4F7)),
-  biru('Biru', Color(0xFF3B7BF2), [Color(0xFF2F6BE8), Color(0xFF5B93F7), Color(0xFF9CC2FF)],
-      Color(0xFFF3F7FF)),
-  ungu('Ungu', Color(0xFF8B5CF6), [Color(0xFF7C4DEB), Color(0xFFA07CF7), Color(0xFFC9B3FF)],
-      Color(0xFFF7F3FF));
+  mint('Mint', Color(0xFF12A98A), [Color(0xFF0E9C80), Color(0xFF26BF9B), Color(0xFF7FE0C2)], Color(0xFFF2FBF7)),
+  pink('Pink', Color(0xFFE2557F), [Color(0xFFDB4A78), Color(0xFFF07399), Color(0xFFF9A9C1)], Color(0xFFFFF4F7)),
+  biru('Biru', Color(0xFF3B7BF2), [Color(0xFF2F6BE8), Color(0xFF5B93F7), Color(0xFF9CC2FF)], Color(0xFFF3F7FF)),
+  ungu('Ungu', Color(0xFF8B5CF6), [Color(0xFF7C4DEB), Color(0xFFA07CF7), Color(0xFFC9B3FF)], Color(0xFFF7F3FF));
 
   const TemaWarna(this.nama, this.utama, this.gradasi, this.latarTerang);
   final String nama;
@@ -28,8 +24,7 @@ enum TemaWarna {
   final List<Color> gradasi;
   final Color latarTerang;
 
-  static TemaWarna dariNama(String? n) =>
-      values.firstWhere((t) => t.name == n, orElse: () => TemaWarna.mint);
+  static TemaWarna dariNama(String? n) => values.firstWhere((t) => t.name == n, orElse: () => TemaWarna.mint);
 }
 
 /// Gaya tambahan khusus aplikasi ini (gradasi header, dll).
@@ -94,9 +89,7 @@ ThemeData buatTema(Brightness kecerahan, TemaWarna palet) {
         gradasi: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: gelap
-              ? [for (final c in palet.gradasi) Color.lerp(c, Colors.black, 0.25)!]
-              : palet.gradasi,
+          colors: gelap ? [for (final c in palet.gradasi) Color.lerp(c, Colors.black, 0.25)!] : palet.gradasi,
         ),
       ),
     ],
@@ -130,10 +123,7 @@ ThemeData buatTema(Brightness kecerahan, TemaWarna palet) {
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: skema.surfaceContainer,
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(radiusInput),
-        borderSide: BorderSide.none,
-      ),
+      border: OutlineInputBorder(borderRadius: BorderRadius.circular(radiusInput), borderSide: BorderSide.none),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(radiusInput),
         borderSide: BorderSide(color: skema.primary, width: 2),
@@ -179,11 +169,13 @@ ThemeData buatTema(Brightness kecerahan, TemaWarna palet) {
       surfaceTintColor: Colors.transparent,
       indicatorColor: skema.primary.withValues(alpha: gelap ? 0.25 : 0.14),
       indicatorShape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-      labelTextStyle: WidgetStateProperty.resolveWith((s) => TextStyle(
-            fontFamily: namaFont,
-            fontSize: 12,
-            fontWeight: s.contains(WidgetState.selected) ? FontWeight.w700 : FontWeight.w500,
-          )),
+      labelTextStyle: WidgetStateProperty.resolveWith(
+        (s) => TextStyle(
+          fontFamily: namaFont,
+          fontSize: 12,
+          fontWeight: s.contains(WidgetState.selected) ? FontWeight.w700 : FontWeight.w500,
+        ),
+      ),
     ),
     bottomSheetTheme: BottomSheetThemeData(
       backgroundColor: skema.surfaceContainerLow,
@@ -206,7 +198,6 @@ ThemeData buatTema(Brightness kecerahan, TemaWarna palet) {
     dividerTheme: DividerThemeData(color: skema.outlineVariant.withValues(alpha: 0.5), space: 1),
   );
 }
-
 
 extension WarnaUang on BuildContext {
   bool get _gelap => Theme.of(this).brightness == Brightness.dark;

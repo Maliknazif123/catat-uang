@@ -19,16 +19,18 @@ void main() {
   tearDown(() => db.close());
 
   Future<TagihanData> buat({int? tenor, int dibayar = 0, Perulangan p = Perulangan.bulanan}) async {
-    final id = await repo.tambah(TagihanCompanion.insert(
-      nama: 'Cicilan motor',
-      nominal: 750000,
-      kategoriId: kategoriCicilan,
-      jatuhTempo: DateTime(2026, 12, 31),
-      hariAcuan: 31,
-      perulangan: p,
-      tenorTotal: Value(tenor),
-      tenorDibayar: Value(dibayar),
-    ));
+    final id = await repo.tambah(
+      TagihanCompanion.insert(
+        nama: 'Cicilan motor',
+        nominal: 750000,
+        kategoriId: kategoriCicilan,
+        jatuhTempo: DateTime(2026, 12, 31),
+        hariAcuan: 31,
+        perulangan: p,
+        tenorTotal: Value(tenor),
+        tenorDibayar: Value(dibayar),
+      ),
+    );
     return (db.select(db.tagihan)..where((t) => t.id.equals(id))).getSingle();
   }
 
@@ -79,8 +81,16 @@ void main() {
   test('hapus kategori memindahkan catatan ke Lainnya', () async {
     final kRepo = KategoriRepository(db);
     final id = await kRepo.tambah(nama: 'Kopi', ikon: 'kopi', warna: 0xFF6D4C41, jenis: JenisTransaksi.pengeluaran);
-    await db.into(db.transaksi).insert(TransaksiCompanion.insert(
-        jenis: JenisTransaksi.pengeluaran, nominal: 20000, kategoriId: id, tanggal: DateTime(2026, 12, 10)));
+    await db
+        .into(db.transaksi)
+        .insert(
+          TransaksiCompanion.insert(
+            jenis: JenisTransaksi.pengeluaran,
+            nominal: 20000,
+            kategoriId: id,
+            tanggal: DateTime(2026, 12, 10),
+          ),
+        );
     final kopi = await (db.select(db.kategori)..where((k) => k.id.equals(id))).getSingle();
     await kRepo.hapus(kopi);
 

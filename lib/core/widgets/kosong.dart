@@ -4,12 +4,7 @@ import 'koko.dart';
 
 /// Tampilan saat daftar masih kosong, ditemani Koko si Koin.
 class Kosong extends StatelessWidget {
-  const Kosong({
-    super.key,
-    required this.judul,
-    this.keterangan,
-    this.ekspresi = EkspresiKoko.biasa,
-  });
+  const Kosong({super.key, required this.judul, this.keterangan, this.ekspresi = EkspresiKoko.biasa});
 
   final String judul;
   final String? keterangan;

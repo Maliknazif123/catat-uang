@@ -6,11 +6,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/format/rupiah.dart';
+import '../../../core/providers.dart';
 import '../../../core/format/tanggal.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/koko.dart';
 import '../../anggaran/data/anggaran_repository.dart';
 import '../../anggaran/ui/anggaran_page.dart';
+import '../../cuaca/data/cuaca_repository.dart';
 import '../../pengaturan/data/pengaturan_repository.dart';
 import '../../tagihan/data/tagihan_repository.dart';
 import '../../tagihan/ui/tagihan_page.dart';
@@ -20,6 +22,7 @@ import '../domain/pesan_koko.dart';
 import '../domain/statistik.dart';
 import 'grafik.dart';
 import 'kartu_ringkasan_bulan.dart';
+import 'langit.dart';
 import 'rekap_page.dart';
 
 class BerandaPage extends ConsumerWidget {
@@ -30,7 +33,7 @@ class BerandaPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final sekarang = DateTime.now();
+    final sekarang = ref.watch(jamProvider)();
     final bulan = bulanIni();
     final transaksi = ref.watch(transaksiBulanProvider(bulan)).value ?? const [];
     final tagihan = ref.watch(tagihanAktifProvider).value ?? const [];
@@ -155,106 +158,123 @@ class HeaderBeranda extends ConsumerWidget {
     String tampil(int n) => sembunyi ? 'Rp •••••••' : rupiah(n);
     final atas = MediaQuery.paddingOf(context).top;
 
-    return Container(
+    final waktu = waktuHari(sekarang);
+    final cuaca = ref.watch(cuacaProvider).value ?? Cuaca.cerah;
+
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 600),
+      clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        gradient: context.gaya.gradasi,
+        gradient: gradasiWaktu(context.gaya.gradasi, waktu, cuaca),
         borderRadius: const BorderRadius.vertical(bottom: Radius.circular(32)),
       ),
-      padding: EdgeInsets.fromLTRB(20, atas + 12, 12, 24),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Stack(
         children: [
-          Row(
-            children: [
-              Container(
-                padding: const EdgeInsets.all(4),
-                decoration: BoxDecoration(color: putih.withValues(alpha: 0.22), shape: BoxShape.circle),
-                child: Koko(ukuran: 48, ekspresi: pesan.ekspresi),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+          Positioned.fill(
+            child: LatarLangit(waktu: waktu, cuaca: cuaca),
+          ),
+          Padding(
+            padding: EdgeInsets.fromLTRB(20, atas + 12, 12, 24),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
                   children: [
-                    Text(
-                      sapaan(sekarang),
-                      style: tema.textTheme.titleLarge?.copyWith(color: putih, fontWeight: FontWeight.w700),
+                    Container(
+                      padding: const EdgeInsets.all(4),
+                      decoration: BoxDecoration(color: putih.withValues(alpha: 0.22), shape: BoxShape.circle),
+                      child: Koko(ukuran: 48, ekspresi: pesan.ekspresi),
                     ),
-                    Text(
-                      pesan.teks,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: tema.textTheme.bodyMedium?.copyWith(color: putih.withValues(alpha: 0.92)),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            sapaan(sekarang),
+                            style: tema.textTheme.titleLarge?.copyWith(color: putih, fontWeight: FontWeight.w700),
+                          ),
+                          Text(
+                            pesan.teks,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: tema.textTheme.bodyMedium?.copyWith(color: putih.withValues(alpha: 0.92)),
+                          ),
+                        ],
+                      ),
+                    ),
+                    if (beruntun >= 2)
+                      Tooltip(
+                        message: '$beruntun hari berturut-turut mencatat',
+                        child: Container(
+                          margin: const EdgeInsets.only(left: 8, right: 4),
+                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                          decoration: BoxDecoration(
+                            color: putih.withValues(alpha: 0.22),
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: Text(
+                            '🔥 $beruntun',
+                            style: tema.textTheme.labelLarge?.copyWith(color: putih, fontWeight: FontWeight.w700),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 20),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        'Sisa uang ${bulanTahun(bulan)}',
+                        style: tema.textTheme.labelLarge?.copyWith(color: putih.withValues(alpha: 0.9)),
+                      ),
+                    ),
+                    IconButton(
+                      tooltip: sembunyi ? 'Tampilkan nominal' : 'Sembunyikan nominal',
+                      color: putih,
+                      visualDensity: VisualDensity.compact,
+                      icon: Icon(sembunyi ? Icons.visibility_off_outlined : Icons.visibility_outlined),
+                      onPressed: () => ref
+                          .read(pengaturanRepositoryProvider)
+                          .simpan(PengaturanRepository.kunciSembunyikanSaldo, '${!sembunyi}'),
                     ),
                   ],
                 ),
-              ),
-              if (beruntun >= 2)
-                Tooltip(
-                  message: '$beruntun hari berturut-turut mencatat',
-                  child: Container(
-                    margin: const EdgeInsets.only(left: 8, right: 4),
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                    decoration: BoxDecoration(
-                      color: putih.withValues(alpha: 0.22),
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Text(
-                      '🔥 $beruntun',
-                      style: tema.textTheme.labelLarge?.copyWith(color: putih, fontWeight: FontWeight.w700),
-                    ),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    tampil(ringkasan.saldo),
+                    style: tema.textTheme.displaySmall?.copyWith(color: putih, fontWeight: FontWeight.w700),
                   ),
                 ),
-            ],
-          ),
-          const SizedBox(height: 20),
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  'Sisa uang ${bulanTahun(bulan)}',
-                  style: tema.textTheme.labelLarge?.copyWith(color: putih.withValues(alpha: 0.9)),
+                if (perubahan != null && perubahan != 0 && transaksi.isNotEmpty) ...[
+                  const SizedBox(height: 6),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    decoration: BoxDecoration(
+                      color: putih.withValues(alpha: 0.2),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Text(
+                      perubahan < 0
+                          ? '👏 ${-perubahan}% lebih hemat dari bulan lalu'
+                          : '👀 $perubahan% lebih boros dari bulan lalu',
+                      style: tema.textTheme.labelMedium?.copyWith(color: putih, fontWeight: FontWeight.w600),
+                    ),
+                  ),
+                ],
+                const SizedBox(height: 16),
+                Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: Row(
+                    children: [
+                      _Pil(ikon: Icons.south_west_rounded, label: 'Masuk', nilai: tampil(ringkasan.pemasukan)),
+                      const SizedBox(width: 10),
+                      _Pil(ikon: Icons.north_east_rounded, label: 'Keluar', nilai: tampil(ringkasan.pengeluaran)),
+                    ],
+                  ),
                 ),
-              ),
-              IconButton(
-                tooltip: sembunyi ? 'Tampilkan nominal' : 'Sembunyikan nominal',
-                color: putih,
-                visualDensity: VisualDensity.compact,
-                icon: Icon(sembunyi ? Icons.visibility_off_outlined : Icons.visibility_outlined),
-                onPressed: () => ref
-                    .read(pengaturanRepositoryProvider)
-                    .simpan(PengaturanRepository.kunciSembunyikanSaldo, '${!sembunyi}'),
-              ),
-            ],
-          ),
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Text(
-              tampil(ringkasan.saldo),
-              style: tema.textTheme.displaySmall?.copyWith(color: putih, fontWeight: FontWeight.w700),
-            ),
-          ),
-          if (perubahan != null && perubahan != 0 && transaksi.isNotEmpty) ...[
-            const SizedBox(height: 6),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-              decoration: BoxDecoration(color: putih.withValues(alpha: 0.2), borderRadius: BorderRadius.circular(12)),
-              child: Text(
-                perubahan < 0
-                    ? '👏 ${-perubahan}% lebih hemat dari bulan lalu'
-                    : '👀 $perubahan% lebih boros dari bulan lalu',
-                style: tema.textTheme.labelMedium?.copyWith(color: putih, fontWeight: FontWeight.w600),
-              ),
-            ),
-          ],
-          const SizedBox(height: 16),
-          Padding(
-            padding: const EdgeInsets.only(right: 8),
-            child: Row(
-              children: [
-                _Pil(ikon: Icons.south_west_rounded, label: 'Masuk', nilai: tampil(ringkasan.pemasukan)),
-                const SizedBox(width: 10),
-                _Pil(ikon: Icons.north_east_rounded, label: 'Keluar', nilai: tampil(ringkasan.pengeluaran)),
               ],
             ),
           ),

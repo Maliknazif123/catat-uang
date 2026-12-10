@@ -2,8 +2,7 @@ import 'package:catat_uang/core/database/app_database.dart';
 import 'package:catat_uang/features/beranda/domain/statistik.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-TransaksiData _t(int nominal, int kategori, DateTime tanggal,
-        {JenisTransaksi jenis = JenisTransaksi.pengeluaran}) =>
+TransaksiData _t(int nominal, int kategori, DateTime tanggal, {JenisTransaksi jenis = JenisTransaksi.pengeluaran}) =>
     TransaksiData(
       id: 0,
       jenis: jenis,
@@ -52,7 +51,10 @@ void main() {
     expect(r.perubahanPersen, -45);
 
     final tanpaPembanding = hitungRingkasanBulanan(
-        bulan: DateTime(2027, 2), transaksiBulan: daftar, transaksiBulanSebelumnya: const []);
+      bulan: DateTime(2027, 2),
+      transaksiBulan: daftar,
+      transaksiBulanSebelumnya: const [],
+    );
     expect(tanpaPembanding.perubahanPersen, isNull);
   });
 }

@@ -5,6 +5,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../cadangan/ui/menu_cadangan.dart';
 import '../../kategori/ui/kelola_kategori_page.dart';
 import '../../pengingat/data/pengingat_service.dart';
+import '../../cuaca/data/cuaca_repository.dart';
 import '../data/pengaturan_repository.dart';
 import 'kebijakan_privasi_page.dart';
 
@@ -36,6 +37,26 @@ class PengaturanPage extends ConsumerWidget {
           ),
           const Divider(),
           const Padding(padding: EdgeInsets.fromLTRB(16, 8, 16, 8), child: Text('Tampilan')),
+          SwitchListTile(
+            secondary: const Icon(Icons.wb_cloudy_outlined),
+            title: const Text('Latar ikut cuaca'),
+            subtitle: const Text(
+              'Beranda menampilkan cerah, mendung, atau hujan sesuai lokasimu. '
+              'Butuh izin lokasi perkiraan dan internet. Lokasi tidak disimpan.',
+            ),
+            value: ref.watch(latarCuacaAktifProvider).value ?? false,
+            onChanged: (nyala) async {
+              final messenger = ScaffoldMessenger.of(context);
+              final repo = ref.read(pengaturanRepositoryProvider);
+              if (nyala && !await ref.read(lokasiServiceProvider).mintaIzin()) {
+                messenger.showSnackBar(
+                  const SnackBar(content: Text('Izin lokasi tidak diberikan, latar tetap ikut jam saja')),
+                );
+                return;
+              }
+              await repo.simpan(PengaturanRepository.kunciLatarCuaca, '$nyala');
+            },
+          ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: SegmentedButton<ThemeMode>(

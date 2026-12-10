@@ -16,6 +16,8 @@ class PengaturanRepository {
   static const kunciPengingat = 'pengingat_aktif';
   static const kunciSembunyikanSaldo = 'sembunyikan_saldo';
   static const kunciRingkasanDitutup = 'ringkasan_ditutup';
+  static const kunciLatarCuaca = 'latar_cuaca';
+  static const kunciCuacaTerakhir = 'cuaca_terakhir';
   static String kunciKategoriTerakhir(JenisTransaksi j) => 'kategori_terakhir_${j.name}';
 
   Stream<String?> pantau(String kunci) =>
@@ -62,4 +64,9 @@ final ringkasanDitutupProvider = StreamProvider<String?>(
 /// Tema warna pilihan pengguna (bawaan: Mint).
 final temaWarnaProvider = StreamProvider<TemaWarna>(
   (ref) => ref.watch(pengaturanRepositoryProvider).pantau(PengaturanRepository.kunciWarna).map(TemaWarna.dariNama),
+);
+
+/// Latar beranda ikut cuaca (bawaan: mati, karena butuh izin lokasi).
+final latarCuacaAktifProvider = StreamProvider<bool>(
+  (ref) => ref.watch(pengaturanRepositoryProvider).pantau(PengaturanRepository.kunciLatarCuaca).map((v) => v == 'true'),
 );

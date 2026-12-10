@@ -34,17 +34,17 @@ class AppDatabase extends _$AppDatabase {
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
-        onCreate: (m) async {
-          await m.createAll();
-          await _isiKategoriBawaan();
-        },
-        onUpgrade: (m, dari, ke) async {
-          if (dari < 2) await m.createTable(anggaran);
-        },
-        beforeOpen: (details) async {
-          await customStatement('PRAGMA foreign_keys = ON');
-        },
-      );
+    onCreate: (m) async {
+      await m.createAll();
+      await _isiKategoriBawaan();
+    },
+    onUpgrade: (m, dari, ke) async {
+      if (dari < 2) await m.createTable(anggaran);
+    },
+    beforeOpen: (details) async {
+      await customStatement('PRAGMA foreign_keys = ON');
+    },
+  );
 
   Future<void> _isiKategoriBawaan() async {
     const keluar = JenisTransaksi.pengeluaran;

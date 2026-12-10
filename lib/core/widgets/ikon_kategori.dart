@@ -43,9 +43,18 @@ const Map<String, IconData> ikonKategori = {
 
 /// Pilihan warna untuk kategori buatan sendiri.
 const List<int> warnaKategori = [
-  0xFFEF6C00, 0xFF1E88E5, 0xFF8E24AA, 0xFFE53935, 0xFF6D4C41,
-  0xFF2E7D32, 0xFF00897B, 0xFFF9A825, 0xFFD81B60, 0xFF3949AB,
-  0xFF546E7A, 0xFF757575,
+  0xFFEF6C00,
+  0xFF1E88E5,
+  0xFF8E24AA,
+  0xFFE53935,
+  0xFF6D4C41,
+  0xFF2E7D32,
+  0xFF00897B,
+  0xFFF9A825,
+  0xFFD81B60,
+  0xFF3949AB,
+  0xFF546E7A,
+  0xFF757575,
 ];
 
 /// Kotak bersudut bulat berwarna berisi ikon kategori.
@@ -69,24 +78,14 @@ class IkonKategori extends StatelessWidget {
         color: warna.withValues(alpha: 0.15),
         borderRadius: BorderRadius.circular(ukuran * 0.36),
       ),
-      child: Icon(
-        ikonKategori[kategori.ikon] ?? Icons.category_rounded,
-        color: warna,
-        size: ukuran * 0.55,
-      ),
+      child: Icon(ikonKategori[kategori.ikon] ?? Icons.category_rounded, color: warna, size: ukuran * 0.55),
     );
   }
 }
 
 /// Pilihan kategori berbentuk kotak-kotak (grid) dengan ikon besar.
 class GridKategori extends StatelessWidget {
-  const GridKategori({
-    super.key,
-    required this.daftar,
-    required this.dipilih,
-    required this.onPilih,
-    this.onTambah,
-  });
+  const GridKategori({super.key, required this.daftar, required this.dipilih, required this.onPilih, this.onTambah});
 
   final List<KategoriData> daftar;
   final int? dipilih;
@@ -129,9 +128,7 @@ class GridKategori extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.center,
-                  style: tema.textTheme.labelMedium?.copyWith(
-                    fontWeight: aktif ? FontWeight.w700 : FontWeight.w500,
-                  ),
+                  style: tema.textTheme.labelMedium?.copyWith(fontWeight: aktif ? FontWeight.w700 : FontWeight.w500),
                 ),
               ],
             ),

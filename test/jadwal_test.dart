@@ -13,7 +13,10 @@ void main() {
 
     test('tanggal 31 jadi akhir Februari, lalu kembali ke 31', () {
       final feb = jatuhTempoBerikutnya(
-          jatuhTempo: DateTime(2027, 1, 31), perulangan: Perulangan.bulanan, hariAcuan: 31);
+        jatuhTempo: DateTime(2027, 1, 31),
+        perulangan: Perulangan.bulanan,
+        hariAcuan: 31,
+      );
       expect(feb, DateTime(2027, 2, 28));
       final mar = jatuhTempoBerikutnya(jatuhTempo: feb!, perulangan: Perulangan.bulanan, hariAcuan: 31);
       expect(mar, DateTime(2027, 3, 31));

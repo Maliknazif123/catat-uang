@@ -106,8 +106,7 @@ class _PelukisKoko extends CustomPainter {
       final isi = Paint()..color = _tinta;
       for (final dx in [-mataX, mataX]) {
         canvas.drawCircle(Offset(c.dx + dx, mataY), s * 0.035, isi);
-        canvas.drawCircle(Offset(c.dx + dx + s * 0.012, mataY - s * 0.012), s * 0.011,
-            Paint()..color = Colors.white);
+        canvas.drawCircle(Offset(c.dx + dx + s * 0.012, mataY - s * 0.012), s * 0.011, Paint()..color = Colors.white);
       }
     }
 
