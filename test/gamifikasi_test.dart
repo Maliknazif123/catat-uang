@@ -3,6 +3,7 @@ import 'package:catat_uang/core/widgets/koko.dart';
 import 'package:catat_uang/features/anggaran/data/anggaran_repository.dart';
 import 'package:catat_uang/features/beranda/domain/pesan_koko.dart';
 import 'package:catat_uang/features/beranda/domain/statistik.dart';
+import 'package:catat_uang/features/cuaca/domain/cuaca.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 TransaksiData _t(int nominal, DateTime tanggal) => TransaksiData(
@@ -112,6 +113,36 @@ void main() {
         ).ekspresi,
         EkspresiKoko.senang,
       );
+    });
+  });
+
+  group('Koko ikut cuaca', () {
+    PesanKoko pesan(int jam, Cuaca? cuaca, {bool sudah = true, List<StatusAnggaran> anggaran = const []}) =>
+        tentukanPesanKoko(
+          anggaran: anggaran,
+          tagihanAktif: const [],
+          sudahMencatatHariIni: sudah,
+          sekarang: DateTime(2026, 12, 10, jam),
+          cuaca: cuaca,
+        );
+
+    test('hujan: payung dan pesan hujan', () {
+      final p = pesan(14, Cuaca.hujan, sudah: false);
+      expect(p.aksesori, AksesoriKoko.payung);
+      expect(p.teks, contains('Hujan nih'));
+    });
+    test('siang cerah: kacamata; malam: topi tidur', () {
+      expect(pesan(12, Cuaca.cerah).aksesori, AksesoriKoko.kacamata);
+      expect(pesan(21, Cuaca.cerah).aksesori, AksesoriKoko.topiTidur);
+      expect(pesan(21, null).aksesori, AksesoriKoko.topiTidur);
+    });
+    test('cuaca tidak diketahui: tanpa kacamata', () {
+      expect(pesan(12, null).aksesori, AksesoriKoko.tidakAda);
+    });
+    test('peringatan anggaran tetap menang, tapi payung tetap dipakai', () {
+      final p = pesan(14, Cuaca.hujan, anggaran: const [StatusAnggaran(kategori: _makan, batas: 100, terpakai: 150)]);
+      expect(p.ekspresi, EkspresiKoko.kaget);
+      expect(p.aksesori, AksesoriKoko.payung);
     });
   });
 }

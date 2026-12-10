@@ -129,10 +129,12 @@ class HeaderBeranda extends ConsumerWidget {
   final DateTime sekarang;
 
   static String sapaan(DateTime s) {
-    if (s.hour < 11) return 'Selamat pagi!';
-    if (s.hour < 15) return 'Selamat siang!';
-    if (s.hour < 18) return 'Selamat sore!';
-    return 'Selamat malam!';
+    return switch (waktuHari(s)) {
+      WaktuHari.pagi => 'Selamat pagi!',
+      WaktuHari.siang => 'Selamat siang!',
+      WaktuHari.sore => 'Selamat sore!',
+      WaktuHari.malam => 'Selamat malam!',
+    };
   }
 
   @override
@@ -143,11 +145,14 @@ class HeaderBeranda extends ConsumerWidget {
     final sembunyi = ref.watch(sembunyikanSaldoProvider).value ?? false;
     final ringkasan = hitungRingkasan(transaksi);
     final beruntun = hariBeruntun(tanggal, sekarang);
+    final cuacaAktif = ref.watch(latarCuacaAktifProvider).value ?? false;
+    final cuacaDiketahui = cuacaAktif ? ref.watch(cuacaProvider).value : null;
     final pesan = tentukanPesanKoko(
       anggaran: ref.watch(statusAnggaranProvider),
       tagihanAktif: ref.watch(tagihanAktifProvider).value ?? const [],
       sudahMencatatHariIni: tanggal.any((t) => hariSaja(t) == hariSaja(sekarang)),
       sekarang: sekarang,
+      cuaca: cuacaDiketahui,
     );
     final perubahan = bulanLalu == null
         ? null
@@ -193,7 +198,7 @@ class HeaderBeranda extends ConsumerWidget {
                     Container(
                       padding: const EdgeInsets.all(4),
                       decoration: BoxDecoration(color: putih.withValues(alpha: 0.22), shape: BoxShape.circle),
-                      child: Koko(ukuran: 48, ekspresi: pesan.ekspresi),
+                      child: Koko(ukuran: 48, ekspresi: pesan.ekspresi, aksesori: pesan.aksesori),
                     ),
                     const SizedBox(width: 12),
                     Expanded(

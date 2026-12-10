@@ -24,11 +24,15 @@ enum EkspresiKoko {
   kaget,
 }
 
+/// Barang yang dipakai Koko, mengikuti cuaca dan waktu.
+enum AksesoriKoko { tidakAda, payung, kacamata, topiTidur }
+
 class Koko extends StatelessWidget {
-  const Koko({super.key, this.ukuran = 56, this.ekspresi = EkspresiKoko.senang});
+  const Koko({super.key, this.ukuran = 56, this.ekspresi = EkspresiKoko.senang, this.aksesori = AksesoriKoko.tidakAda});
 
   final double ukuran;
   final EkspresiKoko ekspresi;
+  final AksesoriKoko aksesori;
 
   @override
   Widget build(BuildContext context) {
@@ -37,15 +41,16 @@ class Koko extends StatelessWidget {
       image: true,
       child: SizedBox.square(
         dimension: ukuran,
-        child: CustomPaint(painter: _PelukisKoko(ekspresi)),
+        child: CustomPaint(painter: _PelukisKoko(ekspresi, aksesori)),
       ),
     );
   }
 }
 
 class _PelukisKoko extends CustomPainter {
-  _PelukisKoko(this.ekspresi);
+  _PelukisKoko(this.ekspresi, this.aksesori);
   final EkspresiKoko ekspresi;
+  final AksesoriKoko aksesori;
 
   static const _tepi = Color(0xFFE9A313);
   static const _dalam = Color(0xFFFFD465);
@@ -57,6 +62,8 @@ class _PelukisKoko extends CustomPainter {
     final s = size.width;
     final c = Offset(s / 2, s / 2);
     final r = s * 0.46;
+
+    if (aksesori == AksesoriKoko.payung) _gagangPayung(canvas, s);
 
     // Bayangan lembut di bawah.
     canvas.drawOval(
@@ -95,7 +102,9 @@ class _PelukisKoko extends CustomPainter {
     final mataX = s * 0.13;
 
     // Mata
-    if (ekspresi == EkspresiKoko.senang) {
+    if (aksesori == AksesoriKoko.kacamata) {
+      _kacamata(canvas, s, c, mataX, mataY);
+    } else if (ekspresi == EkspresiKoko.senang) {
       for (final dx in [-mataX, mataX]) {
         final p = Path()
           ..moveTo(c.dx + dx - s * 0.05, mataY + s * 0.015)
@@ -145,8 +154,128 @@ class _PelukisKoko extends CustomPainter {
           Paint()..color = _tinta,
         );
     }
+
+    switch (aksesori) {
+      case AksesoriKoko.payung:
+        _kanopiPayung(canvas, s);
+      case AksesoriKoko.topiTidur:
+        _topiTidur(canvas, s);
+      case AksesoriKoko.kacamata:
+      case AksesoriKoko.tidakAda:
+        break;
+    }
+  }
+
+  // ---------- Aksesori ----------
+
+  static const _merahPayung = Color(0xFFFF6B81);
+  static const _merahTua = Color(0xFFE04862);
+
+  /// Tongkat payung digambar di belakang koin, kailnya muncul di kanan bawah.
+  void _gagangPayung(Canvas canvas, double s) {
+    final cat = Paint()
+      ..color = const Color(0xFF6D4C41)
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round
+      ..strokeWidth = s * 0.05;
+    final p = Path()
+      ..moveTo(s * 0.58, s * 0.08)
+      ..lineTo(s * 0.84, s * 0.88)
+      ..arcToPoint(Offset(s * 0.98, s * 0.86), radius: Radius.circular(s * 0.07), clockwise: false);
+    canvas.drawPath(p, cat);
+  }
+
+  /// Kanopi payung menaungi kepala, sedikit miring.
+  void _kanopiPayung(Canvas canvas, double s) {
+    canvas.save();
+    // Tegak lurus dengan tongkat (kemiringan tongkat ~0,32 radian).
+    canvas.translate(s * 0.58, s * 0.08);
+    canvas.rotate(0.32);
+    final r = s * 0.54;
+    // Bagian bawah kanopi bergelombang (4 lengkungan).
+    final kanopi = Path()..moveTo(-r, 0);
+    kanopi.arcToPoint(Offset(r, 0), radius: Radius.circular(r));
+    const n = 4;
+    final lebar = 2 * r / n;
+    for (var k = 0; k < n; k++) {
+      final x = r - k * lebar;
+      kanopi.arcToPoint(Offset(x - lebar, 0), radius: Radius.circular(lebar / 2), clockwise: false);
+    }
+    kanopi.close();
+    canvas.drawPath(kanopi, Paint()..color = _merahPayung);
+    // Garis rusuk
+    final rusuk = Paint()
+      ..color = _merahTua
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = s * 0.02;
+    for (final x in [-r / 2, 0.0, r / 2]) {
+      canvas.drawLine(Offset(0, -r), Offset(x, 0), rusuk);
+    }
+    // Kilau
+    canvas.drawArc(
+      Rect.fromCircle(center: Offset.zero, radius: r * 0.78),
+      math.pi * 1.15,
+      math.pi * 0.25,
+      false,
+      Paint()
+        ..color = Colors.white.withValues(alpha: 0.55)
+        ..style = PaintingStyle.stroke
+        ..strokeCap = StrokeCap.round
+        ..strokeWidth = s * 0.035,
+    );
+    // Ujung atas
+    canvas.drawCircle(Offset(0, -r - s * 0.02), s * 0.03, Paint()..color = _merahTua);
+    canvas.restore();
+  }
+
+  /// Kacamata hitam untuk siang yang terik.
+  void _kacamata(Canvas canvas, double s, Offset c, double mataX, double mataY) {
+    final hitam = Paint()..color = const Color(0xFF263238);
+    for (final dx in [-mataX, mataX]) {
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromCenter(center: Offset(c.dx + dx, mataY + s * 0.005), width: s * 0.2, height: s * 0.13),
+          Radius.circular(s * 0.05),
+        ),
+        hitam,
+      );
+      // Kilau lensa
+      canvas.drawLine(
+        Offset(c.dx + dx - s * 0.06, mataY - s * 0.01),
+        Offset(c.dx + dx - s * 0.02, mataY - s * 0.035),
+        Paint()
+          ..color = Colors.white.withValues(alpha: 0.7)
+          ..strokeWidth = s * 0.02
+          ..strokeCap = StrokeCap.round,
+      );
+    }
+    canvas.drawLine(
+      Offset(c.dx - mataX + s * 0.1, mataY - s * 0.01),
+      Offset(c.dx + mataX - s * 0.1, mataY - s * 0.01),
+      hitam
+        ..strokeWidth = s * 0.025
+        ..style = PaintingStyle.stroke,
+    );
+  }
+
+  /// Topi tidur biru dengan bola bulu di ujung, untuk malam hari.
+  void _topiTidur(Canvas canvas, double s) {
+    const biru = Color(0xFF5C6BC0);
+    final topi = Path()
+      ..moveTo(s * 0.18, s * 0.2)
+      ..quadraticBezierTo(s * 0.42, -s * 0.2, s * 0.98, s * 0.02)
+      ..quadraticBezierTo(s * 0.7, s * 0.05, s * 0.8, s * 0.2)
+      ..close();
+    canvas.drawPath(topi, Paint()..color = biru);
+    // Lipatan putih di pangkal topi
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(Rect.fromLTRB(s * 0.14, s * 0.14, s * 0.84, s * 0.25), Radius.circular(s * 0.055)),
+      Paint()..color = Colors.white,
+    );
+    // Bola bulu
+    canvas.drawCircle(Offset(s * 0.98, s * 0.04), s * 0.075, Paint()..color = Colors.white);
   }
 
   @override
-  bool shouldRepaint(_PelukisKoko old) => old.ekspresi != ekspresi;
+  bool shouldRepaint(_PelukisKoko old) => old.ekspresi != ekspresi || old.aksesori != aksesori;
 }

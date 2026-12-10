@@ -9,15 +9,6 @@ import '../../cuaca/domain/cuaca.dart';
 
 export '../../cuaca/domain/cuaca.dart';
 
-enum WaktuHari { pagi, siang, sore, malam }
-
-WaktuHari waktuHari(DateTime s) {
-  if (s.hour >= 5 && s.hour < 11) return WaktuHari.pagi;
-  if (s.hour >= 11 && s.hour < 15) return WaktuHari.siang;
-  if (s.hour >= 15 && s.hour < 18) return WaktuHari.sore;
-  return WaktuHari.malam;
-}
-
 /// Gradasi tema digeser sedikit sesuai waktu: sore lebih hangat, malam lebih gelap.
 LinearGradient gradasiWaktu(LinearGradient dasar, WaktuHari waktu, Cuaca cuaca) {
   Color campur(Color c) {

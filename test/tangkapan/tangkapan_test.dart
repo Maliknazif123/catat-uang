@@ -8,6 +8,7 @@ import 'dart:io';
 import 'package:catat_uang/app.dart';
 import 'package:catat_uang/core/database/app_database.dart';
 import 'package:catat_uang/core/providers.dart';
+import 'package:catat_uang/core/widgets/koko.dart';
 import 'package:catat_uang/features/cuaca/data/cuaca_repository.dart';
 import 'package:catat_uang/features/cuaca/domain/cuaca.dart';
 import 'package:catat_uang/features/pengingat/data/pengingat_service.dart';
@@ -126,6 +127,11 @@ void main() {
       if (gelap) {
         await db.into(db.pengaturan).insert(PengaturanCompanion.insert(kunci: 'tema', nilai: 'dark'));
       }
+      if (cuaca != null) {
+        await db.into(db.pengaturan).insert(PengaturanCompanion.insert(kunci: 'latar_cuaca', nilai: 'true'));
+        // Tanpa peringatan anggaran supaya pesan cuaca Koko terlihat.
+        await db.delete(db.anggaran).go();
+      }
       if (warna != null) {
         await db.into(db.pengaturan).insert(PengaturanCompanion.insert(kunci: 'tema_warna', nilai: warna));
       }
@@ -182,6 +188,25 @@ void main() {
       await potret(tester, 'langit-$nama', jam: jam, cuaca: cuaca);
     });
   }
+
+  testWidgets('koko semua aksesori', (tester) async {
+    tester.view.physicalSize = const Size(4 * 140 * 2, 150 * 2);
+    tester.view.devicePixelRatio = 2;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      Directionality(
+        textDirection: TextDirection.ltr,
+        child: ColoredBox(
+          color: const Color(0xFF1E9E86),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [for (final a in AksesoriKoko.values) Koko(ukuran: 96, aksesori: a)],
+          ),
+        ),
+      ),
+    );
+    await expectLater(find.byType(Row), matchesGoldenFile('gambar/koko-aksesori.png'));
+  });
 
   testWidgets('beranda tema pink', (tester) async {
     await potret(tester, 'beranda-pink', warna: 'pink');
