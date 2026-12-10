@@ -3,6 +3,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'core/platform/aksi_luar.dart';
 import 'core/theme/app_theme.dart';
 import 'features/anggaran/ui/anggaran_page.dart';
 import 'features/beranda/ui/beranda_page.dart';
@@ -11,6 +12,7 @@ import 'features/pengingat/data/pengingat_service.dart';
 import 'features/pengaturan/ui/pengaturan_page.dart';
 import 'features/tagihan/ui/tagihan_page.dart';
 import 'features/transaksi/ui/catatan_page.dart';
+import 'features/transaksi/ui/form_transaksi_sheet.dart';
 
 class CatatUangApp extends ConsumerWidget {
   const CatatUangApp({super.key});
@@ -42,6 +44,24 @@ class Kerangka extends ConsumerStatefulWidget {
 
 class _KerangkaState extends ConsumerState<Kerangka> {
   int _halaman = 0;
+  bool _formTerbuka = false;
+
+  @override
+  void initState() {
+    super.initState();
+    // Tunggu layar pertama selesai digambar, baru dengarkan widget/pintasan.
+    WidgetsBinding.instance.addPostFrameCallback((_) => dengarkanAksiLuar(_jalankanAksi));
+  }
+
+  Future<void> _jalankanAksi(String aksi) async {
+    if (!mounted || aksi != aksiCatat || _formTerbuka) return;
+    // Tutup halaman lain yang sedang terbuka supaya lembar catatan muncul di atas.
+    Navigator.of(context).popUntil((r) => r.isFirst);
+    setState(() => _halaman = 0);
+    _formTerbuka = true;
+    await bukaFormTransaksi(context);
+    _formTerbuka = false;
+  }
 
   @override
   Widget build(BuildContext context) {

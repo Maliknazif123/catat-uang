@@ -53,7 +53,8 @@ File inilah yang diunggah ke Play Console.
 - **ID aplikasi** (`applicationId` di `android/app/build.gradle.kts`) adalah
   `id.catatuang.app`. ID ini **tidak bisa diganti** setelah rilis. Kalau saat
   unggah Play Console bilang ID sudah dipakai orang lain, ganti sedikit
-  (misal `id.catatuang.harian`) sebelum rilis pertama.
+  (misal `id.catatuang.harian`) sebelum rilis pertama. Ganti juga
+  `targetPackage` dan `targetClass` di `android/app/src/main/res/xml/pintasan.xml`.
 - Target SDK sudah **36 (Android 16)**, sesuai syarat Play Store sejak 31 Agustus 2026.
 - Aplikasi **tidak** meminta izin *exact alarm*, jadi tidak perlu mengisi formulir
   izin khusus. Izin yang dipakai: notifikasi dan "jalan setelah HP dinyalakan ulang"

@@ -6,6 +6,7 @@ import 'package:catat_uang/core/providers.dart';
 import 'package:catat_uang/features/pengingat/data/pengingat_service.dart';
 import 'package:drift/drift.dart' show DatabaseConnection;
 import 'package:drift/native.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -98,6 +99,30 @@ void main() {
     final semua = await tester.runAsync(() => db.select(db.transaksi).get());
     expect(semua, isEmpty);
     expect(find.text('Catatan dihapus'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('dibuka dari widget "+ Catat" langsung menampilkan lembar catatan', (tester) async {
+    const saluran = MethodChannel('catat_uang/aksi');
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(saluran, (call) async {
+      return call.method == 'ambilAksiAwal' ? 'catat' : null;
+    });
+    addTearDown(() => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(saluran, null));
+    final db = AppDatabase.untukTes(
+        DatabaseConnection(NativeDatabase.memory(), closeStreamsSynchronously: true));
+    addTearDown(db.close);
+    await tester.runAsync(() async {
+      await tester.pumpWidget(ProviderScope(
+        overrides: [
+          databaseProvider.overrideWithValue(db),
+          pengingatServiceProvider.overrideWithValue(PengingatPalsu()),
+        ],
+        child: const CatatUangApp(),
+      ));
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+    });
+    await tester.pumpAndSettle();
+    expect(find.text('Catatan baru'), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
   });
 }

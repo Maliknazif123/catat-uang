@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pintasan saat ikon aplikasi ditekan lama.
+     Kalau applicationId diganti, ganti juga targetPackage dan targetClass di bawah. -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="catat"
+        android:enabled="true"
+        android:icon="@drawable/ic_pintasan_catat"
+        android:shortcutShortLabel="@string/pintasan_catat"
+        android:shortcutLongLabel="@string/pintasan_catat_panjang">
+        <intent
+            android:action="id.catatuang.app.CATAT"
+            android:targetPackage="id.catatuang.app"
+            android:targetClass="id.catatuang.app.MainActivity">
+            <extra android:name="aksi" android:value="catat" />
+        </intent>
+    </shortcut>
+</shortcuts>
