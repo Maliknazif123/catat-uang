@@ -7,6 +7,7 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:material_ui/material_ui.dart';
 
 class _LokasiPalsu extends LokasiService {
   _LokasiPalsu(this.hasil);
@@ -31,6 +32,24 @@ void main() {
     expect(waktuHari(DateTime(2026, 1, 1, 16)), WaktuHari.sore);
     expect(waktuHari(DateTime(2026, 1, 1, 19)), WaktuHari.malam);
     expect(waktuHari(DateTime(2026, 1, 1, 2)), WaktuHari.malam);
+  });
+
+  testWidgets('latar langit beranimasi tanpa error di semua kondisi', (tester) async {
+    for (final waktu in WaktuHari.values) {
+      for (final cuaca in Cuaca.values) {
+        await tester.pumpWidget(
+          SizedBox(
+            width: 400,
+            height: 300,
+            child: LatarLangit(waktu: waktu, cuaca: cuaca),
+          ),
+        );
+        await tester.pump(const Duration(seconds: 1));
+        await tester.pump(const Duration(seconds: 30));
+        expect(tester.hasRunningAnimations, isTrue);
+      }
+    }
+    await tester.pumpWidget(const SizedBox());
   });
 
   group('CuacaRepository', () {

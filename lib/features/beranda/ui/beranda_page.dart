@@ -171,7 +171,17 @@ class HeaderBeranda extends ConsumerWidget {
       child: Stack(
         children: [
           Positioned.fill(
-            child: LatarLangit(waktu: waktu, cuaca: cuaca),
+            child: AnimatedSwitcher(
+              duration: const Duration(milliseconds: 600),
+              layoutBuilder: (sekarang, sebelumnya) =>
+                  Stack(fit: StackFit.expand, children: [...sebelumnya, ?sekarang]),
+              child: LatarLangit(
+                key: ValueKey((waktu, cuaca)),
+                waktu: waktu,
+                cuaca: cuaca,
+                animasi: ref.watch(animasiLatarProvider),
+              ),
+            ),
           ),
           Padding(
             padding: EdgeInsets.fromLTRB(20, atas + 12, 12, 24),

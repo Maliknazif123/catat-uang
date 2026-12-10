@@ -134,6 +134,7 @@ void main() {
           overrides: [
             databaseProvider.overrideWithValue(db),
             pengingatServiceProvider.overrideWithValue(_PengingatPalsu()),
+            animasiLatarProvider.overrideWithValue(false),
             if (jam != null)
               jamProvider.overrideWithValue(() {
                 final n = DateTime.now();

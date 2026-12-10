@@ -13,3 +13,6 @@ final databaseProvider = Provider<AppDatabase>((ref) {
 
 /// Jam sekarang. Dibuat provider supaya tes bisa memakai jam tertentu.
 final jamProvider = Provider<DateTime Function()>((ref) => DateTime.now);
+
+/// Animasi latar langit di beranda. Dimatikan saat tes supaya gambar tetap diam.
+final animasiLatarProvider = Provider<bool>((ref) => true);

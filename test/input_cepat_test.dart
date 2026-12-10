@@ -25,6 +25,7 @@ void main() {
           overrides: [
             databaseProvider.overrideWithValue(db),
             pengingatServiceProvider.overrideWithValue(PengingatPalsu()),
+            animasiLatarProvider.overrideWithValue(false),
           ],
           child: const CatatUangApp(),
         ),
@@ -87,6 +88,7 @@ void main() {
           overrides: [
             databaseProvider.overrideWithValue(db),
             pengingatServiceProvider.overrideWithValue(PengingatPalsu()),
+            animasiLatarProvider.overrideWithValue(false),
           ],
           child: const CatatUangApp(),
         ),
@@ -126,6 +128,7 @@ void main() {
           overrides: [
             databaseProvider.overrideWithValue(db),
             pengingatServiceProvider.overrideWithValue(PengingatPalsu()),
+            animasiLatarProvider.overrideWithValue(false),
           ],
           child: const CatatUangApp(),
         ),
