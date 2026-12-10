@@ -20,11 +20,12 @@ class CatatUangApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final mode = ref.watch(modeTemaProvider).value ?? ThemeMode.system;
+    final warna = ref.watch(temaWarnaProvider).value ?? TemaWarna.mint;
     return MaterialApp(
       title: 'Catat Uang',
       debugShowCheckedModeBanner: false,
-      theme: temaTerang,
-      darkTheme: temaGelap,
+      theme: buatTema(Brightness.light, warna),
+      darkTheme: buatTema(Brightness.dark, warna),
       themeMode: mode,
       locale: const Locale('id', 'ID'),
       supportedLocales: const [Locale('id', 'ID')],

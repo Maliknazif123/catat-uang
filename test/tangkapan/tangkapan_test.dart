@@ -72,39 +72,75 @@ void main() {
     await initializeDateFormatting('id_ID');
   });
 
+  Future<void> potret(
+    WidgetTester tester,
+    String berkas, {
+    bool gelap = false,
+    String? warna,
+    Future<void> Function(WidgetTester)? aksi,
+  }) async {
+    await tester.runAsync(_muatFont);
+    debugDisableShadows = false;
+    addTearDown(() => debugDisableShadows = true);
+    tester.view.physicalSize = const Size(1080, 2340);
+    tester.view.devicePixelRatio = 2.75;
+    addTearDown(tester.view.reset);
+    final db = AppDatabase.untukTes(DatabaseConnection(NativeDatabase.memory(), closeStreamsSynchronously: true));
+    addTearDown(db.close);
+    await tester.runAsync(() async {
+      await _isiContoh(db);
+      if (gelap) {
+        await db.into(db.pengaturan).insert(PengaturanCompanion.insert(kunci: 'tema', nilai: 'dark'));
+      }
+      if (warna != null) {
+        await db.into(db.pengaturan).insert(PengaturanCompanion.insert(kunci: 'tema_warna', nilai: warna));
+      }
+      await tester.pumpWidget(ProviderScope(
+        overrides: [
+          databaseProvider.overrideWithValue(db),
+          pengingatServiceProvider.overrideWithValue(_PengingatPalsu()),
+        ],
+        child: const CatatUangApp(),
+      ));
+      await Future<void>.delayed(const Duration(milliseconds: 300));
+    });
+    await tester.pumpAndSettle();
+    if (aksi != null) {
+      await aksi(tester);
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300)));
+      await tester.pumpAndSettle();
+    }
+    await expectLater(find.byType(CatatUangApp), matchesGoldenFile('gambar/$berkas.png'));
+    await tester.pumpWidget(const SizedBox());
+  }
+
   for (final gelap in [false, true]) {
     for (final (nama, tab) in [('beranda', 0), ('catatan', 1), ('tagihan', 2), ('anggaran', 3)]) {
       testWidgets('$nama ${gelap ? 'gelap' : 'terang'}', (tester) async {
-        await tester.runAsync(_muatFont);
-        tester.view.physicalSize = const Size(1080, 2340);
-        tester.view.devicePixelRatio = 2.75;
-        addTearDown(tester.view.reset);
-        final db = AppDatabase.untukTes(DatabaseConnection(NativeDatabase.memory(), closeStreamsSynchronously: true));
-        addTearDown(db.close);
-        await tester.runAsync(() async {
-          await _isiContoh(db);
-          if (gelap) {
-            await db.into(db.pengaturan).insert(PengaturanCompanion.insert(kunci: 'tema', nilai: 'dark'));
-          }
-          await tester.pumpWidget(ProviderScope(
-            overrides: [
-              databaseProvider.overrideWithValue(db),
-              pengingatServiceProvider.overrideWithValue(_PengingatPalsu()),
-            ],
-            child: const CatatUangApp(),
-          ));
-          await Future<void>.delayed(const Duration(milliseconds: 300));
-        });
-        await tester.pumpAndSettle();
-        if (tab > 0) {
-          await tester.tap(find.byType(NavigationDestination).at(tab));
-          await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
-          await tester.pumpAndSettle();
-        }
-        await expectLater(find.byType(CatatUangApp),
-            matchesGoldenFile('gambar/$nama-${gelap ? 'gelap' : 'terang'}.png'));
-        await tester.pumpWidget(const SizedBox());
+        await potret(tester, '$nama-${gelap ? 'gelap' : 'terang'}',
+            gelap: gelap,
+            aksi: tab == 0 ? null : (t) => t.tap(find.byType(NavigationDestination).at(tab)));
       });
     }
   }
+
+  testWidgets('beranda tema pink', (tester) async {
+    await potret(tester, 'beranda-pink', warna: 'pink');
+  });
+  testWidgets('beranda tema ungu gelap', (tester) async {
+    await potret(tester, 'beranda-ungu-gelap', gelap: true, warna: 'ungu');
+  });
+  testWidgets('rekap', (tester) async {
+    await potret(tester, 'rekap', aksi: (t) async {
+      await t.ensureVisible(find.text('Rekap'));
+      await t.pumpAndSettle();
+      await t.tap(find.text('Rekap'));
+    });
+  });
+  testWidgets('form catat', (tester) async {
+    await potret(tester, 'form-catat', aksi: (t) => t.tap(find.byType(FloatingActionButton)));
+  });
+  testWidgets('lainnya (pilih tema)', (tester) async {
+    await potret(tester, 'lainnya', aksi: (t) => t.tap(find.byType(NavigationDestination).at(4)));
+  });
 }

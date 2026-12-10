@@ -15,10 +15,8 @@ import '../data/tagihan_repository.dart';
 import '../domain/jadwal.dart';
 
 Future<void> bukaFormTagihan(BuildContext context, {TagihanData? awal}) {
-  return Navigator.of(context).push(MaterialPageRoute(
-    fullscreenDialog: true,
-    builder: (_) => FormTagihanPage(awal: awal),
-  ));
+  return Navigator.of(context)
+      .push(MaterialPageRoute(fullscreenDialog: true, builder: (_) => FormTagihanPage(awal: awal)));
 }
 
 class FormTagihanPage extends ConsumerStatefulWidget {
@@ -32,12 +30,9 @@ class FormTagihanPage extends ConsumerStatefulWidget {
 class _FormTagihanPageState extends ConsumerState<FormTagihanPage> {
   final _kunciForm = GlobalKey<FormState>();
   late final _nama = TextEditingController(text: widget.awal?.nama ?? '');
-  late final _nominal =
-      TextEditingController(text: widget.awal == null ? '' : angka(widget.awal!.nominal));
-  late final _tenorTotal =
-      TextEditingController(text: widget.awal?.tenorTotal?.toString() ?? '');
-  late final _tenorDibayar =
-      TextEditingController(text: (widget.awal?.tenorDibayar ?? 0).toString());
+  late final _nominal = TextEditingController(text: widget.awal == null ? '' : angka(widget.awal!.nominal));
+  late final _tenorTotal = TextEditingController(text: widget.awal?.tenorTotal?.toString() ?? '');
+  late final _tenorDibayar = TextEditingController(text: (widget.awal?.tenorDibayar ?? 0).toString());
   late final _catatan = TextEditingController(text: widget.awal?.catatan ?? '');
 
   late bool _cicilan = widget.awal?.tenorTotal != null;
@@ -92,35 +87,39 @@ class _FormTagihanPageState extends ConsumerState<FormTagihanPage> {
     final a = widget.awal;
 
     if (a == null) {
-      await repo.tambah(TagihanCompanion.insert(
-        nama: _nama.text.trim(),
-        nominal: nominal,
-        kategoriId: kategoriId,
-        jatuhTempo: _jatuhTempo,
-        hariAcuan: _jatuhTempo.day,
-        perulangan: _perulangan,
-        tenorTotal: Value(tenorTotal),
-        tenorDibayar: Value(tenorDibayar),
-        catatan: Value(_catatan.text.trim()),
-      ));
+      await repo.tambah(
+        TagihanCompanion.insert(
+          nama: _nama.text.trim(),
+          nominal: nominal,
+          kategoriId: kategoriId,
+          jatuhTempo: _jatuhTempo,
+          hariAcuan: _jatuhTempo.day,
+          perulangan: _perulangan,
+          tenorTotal: Value(tenorTotal),
+          tenorDibayar: Value(tenorDibayar),
+          catatan: Value(_catatan.text.trim()),
+        ),
+      );
       // Tagihan pertama: minta izin notifikasi supaya pengingat bisa muncul.
       if (ref.read(pengingatAktifProvider).value ?? true) {
         await ref.read(pengingatServiceProvider).mintaIzin();
       }
     } else {
-      await repo.ubah(a.copyWith(
-        nama: _nama.text.trim(),
-        nominal: nominal,
-        kategoriId: kategoriId,
-        jatuhTempo: _jatuhTempo,
-        hariAcuan: _jatuhTempo.day,
-        perulangan: _perulangan,
-        tenorTotal: Value(tenorTotal),
-        tenorDibayar: tenorDibayar,
-        catatan: _catatan.text.trim(),
-        // Cicilan otomatis aktif lagi kalau tenornya ditambah.
-        aktif: _cicilan ? tenorDibayar < tenorTotal! : a.aktif,
-      ));
+      await repo.ubah(
+        a.copyWith(
+          nama: _nama.text.trim(),
+          nominal: nominal,
+          kategoriId: kategoriId,
+          jatuhTempo: _jatuhTempo,
+          hariAcuan: _jatuhTempo.day,
+          perulangan: _perulangan,
+          tenorTotal: Value(tenorTotal),
+          tenorDibayar: tenorDibayar,
+          catatan: _catatan.text.trim(),
+          // Cicilan otomatis aktif lagi kalau tenornya ditambah.
+          aktif: _cicilan ? tenorDibayar < tenorTotal! : a.aktif,
+        ),
+      );
     }
     if (mounted) Navigator.of(context).pop();
   }
@@ -161,8 +160,7 @@ class _FormTagihanPageState extends ConsumerState<FormTagihanPage> {
       appBar: AppBar(
         title: Text(_modeUbah ? 'Ubah tagihan' : 'Tagihan baru'),
         actions: [
-          if (_modeUbah)
-            IconButton(tooltip: 'Hapus', onPressed: _hapus, icon: const Icon(Icons.delete_outline)),
+          if (_modeUbah) IconButton(tooltip: 'Hapus', onPressed: _hapus, icon: const Icon(Icons.delete_outline)),
         ],
       ),
       body: Form(
@@ -206,18 +204,13 @@ class _FormTagihanPageState extends ConsumerState<FormTagihanPage> {
             DropdownButtonFormField<int>(
               initialValue: kategoriTerpilih,
               decoration: const InputDecoration(labelText: 'Kategori'),
-              items: [
-                for (final k in daftarKategori) DropdownMenuItem(value: k.id, child: Text(k.nama)),
-              ],
+              items: [for (final k in daftarKategori) DropdownMenuItem(value: k.id, child: Text(k.nama))],
               onChanged: (v) => setState(() => _kategoriId = v),
             ),
             jarak,
             OutlinedButton.icon(
               onPressed: _pilihTanggal,
-              style: OutlinedButton.styleFrom(
-                minimumSize: const Size.fromHeight(52),
-                alignment: Alignment.centerLeft,
-              ),
+              style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(52), alignment: Alignment.centerLeft),
               icon: const Icon(Icons.event),
               label: Text('Jatuh tempo: ${tanggalPanjang(_jatuhTempo)}'),
             ),
@@ -227,8 +220,7 @@ class _FormTagihanPageState extends ConsumerState<FormTagihanPage> {
             SegmentedButton<Perulangan>(
               segments: [
                 for (final p in Perulangan.values)
-                  if (!_cicilan || p != Perulangan.sekali)
-                    ButtonSegment(value: p, label: Text(labelPerulangan(p))),
+                  if (!_cicilan || p != Perulangan.sekali) ButtonSegment(value: p, label: Text(labelPerulangan(p))),
               ],
               selected: {_perulangan},
               onSelectionChanged: (s) => setState(() => _perulangan = s.first),
@@ -255,10 +247,7 @@ class _FormTagihanPageState extends ConsumerState<FormTagihanPage> {
                       },
                     ),
                   ),
-                  const Padding(
-                    padding: EdgeInsets.fromLTRB(12, 16, 12, 0),
-                    child: Text('dari'),
-                  ),
+                  const Padding(padding: EdgeInsets.fromLTRB(12, 16, 12, 0), child: Text('dari')),
                   Expanded(
                     child: TextFormField(
                       controller: _tenorTotal,

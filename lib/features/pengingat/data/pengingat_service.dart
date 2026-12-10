@@ -40,9 +40,7 @@ class PengingatService {
       tz.setLocalLocation(tz.getLocation('Asia/Jakarta'));
     }
     await _plugin.initialize(
-      settings: const InitializationSettings(
-        android: AndroidInitializationSettings('ic_notifikasi'),
-      ),
+      settings: const InitializationSettings(android: AndroidInitializationSettings('ic_notifikasi')),
     );
     _siap = true;
   }
@@ -50,8 +48,7 @@ class PengingatService {
   /// Meminta izin notifikasi (Android 13 ke atas). Mengembalikan true kalau diizinkan.
   Future<bool> mintaIzin() async {
     await siapkan();
-    final android = _plugin
-        .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
+    final android = _plugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
     return await android?.requestNotificationsPermission() ?? false;
   }
 
@@ -91,7 +88,8 @@ final sinkronPengingatProvider = Provider<void>((ref) {
   final tagihan = ref.watch(tagihanAktifProvider).value;
   final aktif = ref.watch(pengingatAktifProvider).value;
   if (tagihan == null || aktif == null) return;
-  ref.read(pengingatServiceProvider).jadwalkanUlang(tagihan, aktif: aktif).catchError(
-        (Object e) => debugPrint('Gagal menjadwalkan pengingat: $e'),
-      );
+  ref
+      .read(pengingatServiceProvider)
+      .jadwalkanUlang(tagihan, aktif: aktif)
+      .catchError((Object e) => debugPrint('Gagal menjadwalkan pengingat: $e'));
 });

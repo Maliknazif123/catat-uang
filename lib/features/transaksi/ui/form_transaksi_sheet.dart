@@ -63,9 +63,7 @@ class _FormTransaksiSheetState extends ConsumerState<FormTransaksiSheet> {
   }
 
   Future<void> _muatKategoriTerakhir() async {
-    final nilai = await ref
-        .read(pengaturanRepositoryProvider)
-        .baca(PengaturanRepository.kunciKategoriTerakhir(_jenis));
+    final nilai = await ref.read(pengaturanRepositoryProvider).baca(PengaturanRepository.kunciKategoriTerakhir(_jenis));
     final id = int.tryParse(nilai ?? '');
     if (!mounted || id == null || _kategoriId != null) return;
     // Pastikan kategorinya masih ada dan jenisnya cocok.
@@ -99,15 +97,7 @@ class _FormTransaksiSheetState extends ConsumerState<FormTransaksiSheet> {
     if (hasil != null) {
       // Simpan jam sekarang supaya urutan catatan di hari yang sama tetap rapi.
       final j = _modeUbah ? _tanggal : DateTime.now();
-      setState(
-        () => _tanggal = DateTime(
-          hasil.year,
-          hasil.month,
-          hasil.day,
-          j.hour,
-          j.minute,
-        ),
-      );
+      setState(() => _tanggal = DateTime(hasil.year, hasil.month, hasil.day, j.hour, j.minute));
     }
   }
 
@@ -140,10 +130,7 @@ class _FormTransaksiSheetState extends ConsumerState<FormTransaksiSheet> {
       ..showSnackBar(
         SnackBar(
           content: const Text('Catatan dihapus'),
-          action: SnackBarAction(
-            label: 'Batalkan',
-            onPressed: () => repo.kembalikan(t),
-          ),
+          action: SnackBarAction(label: 'Batalkan', onPressed: () => repo.kembalikan(t)),
         ),
       );
   }
@@ -182,15 +169,18 @@ class _FormTransaksiSheetState extends ConsumerState<FormTransaksiSheet> {
     }
     await ref
         .read(pengaturanRepositoryProvider)
-        .simpan(
-          PengaturanRepository.kunciKategoriTerakhir(_jenis),
-          '$_kategoriId',
-        );
+        .simpan(PengaturanRepository.kunciKategoriTerakhir(_jenis), '$_kategoriId');
     if (!mounted) return;
     // Ambil yang dibutuhkan sebelum lembar ditutup.
     final messenger = ScaffoldMessenger.of(context);
     final anggaranRepo = ref.read(anggaranRepositoryProvider);
+    final baru = widget.awal == null;
     Navigator.of(context).pop();
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(content: Text(baru ? 'Tercatat! ✨' : 'Perubahan disimpan'), duration: const Duration(seconds: 2)),
+      );
     if (_jenis == JenisTransaksi.pengeluaran) {
       await peringatkanAnggaran(
         messenger,
@@ -204,8 +194,7 @@ class _FormTransaksiSheetState extends ConsumerState<FormTransaksiSheet> {
   @override
   Widget build(BuildContext context) {
     final tema = Theme.of(context);
-    final semua =
-        ref.watch(semuaKategoriProvider).value ?? const <KategoriData>[];
+    final semua = ref.watch(semuaKategoriProvider).value ?? const <KategoriData>[];
     final daftar = semua.where((k) => k.jenis == _jenis).toList();
 
     return Padding(
@@ -219,18 +208,11 @@ class _FormTransaksiSheetState extends ConsumerState<FormTransaksiSheet> {
           children: [
             Row(
               children: [
-                Expanded(
-                  child: Text(
-                    _modeUbah ? 'Ubah catatan' : 'Catatan baru',
-                    style: tema.textTheme.titleLarge,
-                  ),
-                ),
+                Expanded(child: Text(_modeUbah ? 'Ubah catatan' : 'Catatan baru', style: tema.textTheme.titleLarge)),
                 if (_modeUbah)
                   TextButton.icon(
                     onPressed: _hapus,
-                    style: TextButton.styleFrom(
-                      foregroundColor: tema.colorScheme.error,
-                    ),
+                    style: TextButton.styleFrom(foregroundColor: tema.colorScheme.error),
                     icon: const Icon(Icons.delete_outline),
                     label: const Text('Hapus'),
                   ),
@@ -262,10 +244,7 @@ class _FormTransaksiSheetState extends ConsumerState<FormTransaksiSheet> {
               textInputAction: TextInputAction.done,
               inputFormatters: [PemisahRibuanFormatter()],
               style: tema.textTheme.headlineMedium,
-              decoration: const InputDecoration(
-                labelText: 'Nominal',
-                prefixText: 'Rp ',
-              ),
+              decoration: const InputDecoration(labelText: 'Nominal', prefixText: 'Rp '),
               onChanged: (_) {
                 if (_pesanError != null) setState(() => _pesanError = null);
               },
@@ -281,10 +260,7 @@ class _FormTransaksiSheetState extends ConsumerState<FormTransaksiSheet> {
                   for (final n in nominalCepat)
                     Padding(
                       padding: const EdgeInsets.only(right: 8),
-                      child: ActionChip(
-                        label: Text('+${labelNominalCepat(n)}'),
-                        onPressed: () => _tambahNominal(n),
-                      ),
+                      child: ActionChip(label: Text('+${labelNominalCepat(n)}'), onPressed: () => _tambahNominal(n)),
                     ),
                 ],
               ),
@@ -292,30 +268,14 @@ class _FormTransaksiSheetState extends ConsumerState<FormTransaksiSheet> {
             const SizedBox(height: 16),
             Text('Kategori', style: tema.textTheme.titleSmall),
             const SizedBox(height: 8),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                for (final k in daftar)
-                  ChoiceChip(
-                    avatar: Icon(
-                      ikonKategori[k.ikon] ?? Icons.category,
-                      color: Color(k.warna),
-                    ),
-                    label: Text(k.nama),
-                    selected: _kategoriId == k.id,
-                    showCheckmark: false,
-                    onSelected: (_) => setState(() {
-                      _kategoriId = k.id;
-                      _pesanError = null;
-                    }),
-                  ),
-                ActionChip(
-                  avatar: const Icon(Icons.add),
-                  label: const Text('Baru'),
-                  onPressed: _tambahKategori,
-                ),
-              ],
+            GridKategori(
+              daftar: daftar,
+              dipilih: _kategoriId,
+              onPilih: (id) => setState(() {
+                _kategoriId = id;
+                _pesanError = null;
+              }),
+              onTambah: _tambahKategori,
             ),
             const SizedBox(height: 16),
             Row(
@@ -323,7 +283,7 @@ class _FormTransaksiSheetState extends ConsumerState<FormTransaksiSheet> {
                 Expanded(
                   child: OutlinedButton.icon(
                     onPressed: _pilihTanggal,
-                    icon: const Icon(Icons.calendar_today, size: 18),
+                    icon: const Icon(Icons.calendar_today_rounded, size: 18),
                     label: Text(labelHari(_tanggal)),
                   ),
                 ),
@@ -334,24 +294,16 @@ class _FormTransaksiSheetState extends ConsumerState<FormTransaksiSheet> {
               controller: _catatan,
               textCapitalization: TextCapitalization.sentences,
               maxLength: 120,
-              decoration: const InputDecoration(
-                labelText: 'Catatan (boleh kosong)',
-                counterText: '',
-              ),
+              decoration: const InputDecoration(labelText: 'Catatan (boleh kosong)', counterText: ''),
             ),
             if (_pesanError != null) ...[
               const SizedBox(height: 8),
-              Text(
-                _pesanError!,
-                style: TextStyle(color: tema.colorScheme.error),
-              ),
+              Text(_pesanError!, style: TextStyle(color: tema.colorScheme.error)),
             ],
             const SizedBox(height: 16),
             FilledButton(
               onPressed: _menyimpan ? null : _simpan,
-              style: FilledButton.styleFrom(
-                minimumSize: const Size.fromHeight(52),
-              ),
+              style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
               child: const Text('Simpan'),
             ),
           ],
@@ -394,5 +346,4 @@ Future<void> peringatkanAnggaran(
 const nominalCepat = [5000, 10000, 20000, 50000, 100000];
 
 /// 10000 -> "10rb", 1000000 -> "1jt"
-String labelNominalCepat(int n) =>
-    n >= 1000000 ? '${n ~/ 1000000}jt' : '${n ~/ 1000}rb';
+String labelNominalCepat(int n) => n >= 1000000 ? '${n ~/ 1000000}jt' : '${n ~/ 1000}rb';

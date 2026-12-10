@@ -26,9 +26,7 @@ class CadanganRepository {
 
   /// Isi file CSV untuk semua catatan (siap disimpan).
   Future<Uint8List> eksporCsv() async {
-    final transaksi = await (_db.select(_db.transaksi)
-          ..orderBy([(t) => OrderingTerm(expression: t.tanggal)]))
-        .get();
+    final transaksi = await (_db.select(_db.transaksi)..orderBy([(t) => OrderingTerm(expression: t.tanggal)])).get();
     final kategori = {for (final k in await _db.select(_db.kategori).get()) k.id: k.nama};
     // BOM di depan supaya Excel membaca huruf dengan benar.
     return Uint8List.fromList([0xEF, 0xBB, 0xBF, ...utf8.encode(buatCsv(transaksi, kategori))]);
@@ -62,21 +60,23 @@ class CadanganRepository {
 
   /// Memulihkan dari file backup di [file]. File dihapus setelah selesai.
   Future<void> pulihkanDariFile(File file) async {
-    final sumber = AppDatabase.untukTes(NativeDatabase(
-      file,
-      // Diperiksa sebelum database dibuka: file harus database Catat Uang
-      // (punya nomor versi). Tanpa ini, file SQLite lain akan dianggap
-      // database baru yang kosong.
-      setup: (mentah) {
-        final versi = mentah.select('PRAGMA user_version').first.values.first as int;
-        final adaKategori = mentah
-            .select("SELECT name FROM sqlite_master WHERE type='table' AND name='kategori'")
-            .isNotEmpty;
-        if (versi == 0 || !adaKategori) {
-          throw const FormatException('File ini bukan backup Catat Uang');
-        }
-      },
-    ));
+    final sumber = AppDatabase.untukTes(
+      NativeDatabase(
+        file,
+        // Diperiksa sebelum database dibuka: file harus database Catat Uang
+        // (punya nomor versi). Tanpa ini, file SQLite lain akan dianggap
+        // database baru yang kosong.
+        setup: (mentah) {
+          final versi = mentah.select('PRAGMA user_version').first.values.first as int;
+          final adaKategori = mentah
+              .select("SELECT name FROM sqlite_master WHERE type='table' AND name='kategori'")
+              .isNotEmpty;
+          if (versi == 0 || !adaKategori) {
+            throw const FormatException('File ini bukan backup Catat Uang');
+          }
+        },
+      ),
+    );
     try {
       await salinDari(sumber);
     } on FormatException {
@@ -138,16 +138,17 @@ String buatCsv(List<TransaksiData> transaksi, Map<int, String> namaKategori) {
   final f = DateFormat('yyyy-MM-dd');
   final baris = <String>['Tanggal;Jenis;Kategori;Nominal;Catatan'];
   for (final t in transaksi) {
-    baris.add([
-      f.format(t.tanggal),
-      t.jenis == JenisTransaksi.pemasukan ? 'Pemasukan' : 'Pengeluaran',
-      sel(namaKategori[t.kategoriId] ?? ''),
-      '${t.nominal}',
-      sel(t.catatan),
-    ].join(';'));
+    baris.add(
+      [
+        f.format(t.tanggal),
+        t.jenis == JenisTransaksi.pemasukan ? 'Pemasukan' : 'Pengeluaran',
+        sel(namaKategori[t.kategoriId] ?? ''),
+        '${t.nominal}',
+        sel(t.catatan),
+      ].join(';'),
+    );
   }
   return '${baris.join('\r\n')}\r\n';
 }
 
-final cadanganRepositoryProvider =
-    Provider((ref) => CadanganRepository(ref.watch(databaseProvider)));
+final cadanganRepositoryProvider = Provider((ref) => CadanganRepository(ref.watch(databaseProvider)));

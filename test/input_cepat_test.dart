@@ -44,7 +44,7 @@ void main() {
     expect(find.text('25.000'), findsOneWidget);
 
     // Ketukan 2: kategori Makan
-    await tester.tap(find.widgetWithText(ChoiceChip, 'Makan'));
+    await tester.tap(find.byKey(const ValueKey('kategori-Makan')));
     await tester.pump();
 
     // Ketukan 3: Simpan

@@ -33,34 +33,33 @@ class AnggaranRepository {
   final AppDatabase _db;
 
   /// Peta kategoriId -> batas per bulan.
-  Stream<Map<int, int>> pantauSemua() => _db
-      .select(_db.anggaran)
-      .watch()
-      .map((daftar) => {for (final a in daftar) a.kategoriId: a.nominal});
+  Stream<Map<int, int>> pantauSemua() =>
+      _db.select(_db.anggaran).watch().map((daftar) => {for (final a in daftar) a.kategoriId: a.nominal});
 
   Future<void> simpan(int kategoriId, int nominal) => _db
       .into(_db.anggaran)
       .insertOnConflictUpdate(AnggaranCompanion.insert(kategoriId: Value(kategoriId), nominal: nominal));
 
-  Future<void> hapus(int kategoriId) =>
-      (_db.delete(_db.anggaran)..where((a) => a.kategoriId.equals(kategoriId))).go();
+  Future<void> hapus(int kategoriId) => (_db.delete(_db.anggaran)..where((a) => a.kategoriId.equals(kategoriId))).go();
 
   /// Status anggaran satu kategori di bulan [bulan]. Null kalau tidak ada anggaran.
   Future<StatusAnggaran?> statusKategori(int kategoriId, DateTime bulan) async {
-    final a = await (_db.select(_db.anggaran)..where((x) => x.kategoriId.equals(kategoriId)))
-        .getSingleOrNull();
+    final a = await (_db.select(_db.anggaran)..where((x) => x.kategoriId.equals(kategoriId))).getSingleOrNull();
     if (a == null) return null;
     final k = await (_db.select(_db.kategori)..where((x) => x.id.equals(kategoriId))).getSingle();
     final (awal, akhir) = TransaksiRepository.rentangBulan(bulan);
     final jumlah = _db.transaksi.nominal.sum();
-    final terpakai = await (_db.selectOnly(_db.transaksi)
-          ..addColumns([jumlah])
-          ..where(_db.transaksi.kategoriId.equals(kategoriId) &
-              _db.transaksi.jenis.equalsValue(JenisTransaksi.pengeluaran) &
-              _db.transaksi.tanggal.isBiggerOrEqualValue(awal) &
-              _db.transaksi.tanggal.isSmallerThanValue(akhir)))
-        .map((r) => r.read(jumlah))
-        .getSingle();
+    final terpakai =
+        await (_db.selectOnly(_db.transaksi)
+              ..addColumns([jumlah])
+              ..where(
+                _db.transaksi.kategoriId.equals(kategoriId) &
+                    _db.transaksi.jenis.equalsValue(JenisTransaksi.pengeluaran) &
+                    _db.transaksi.tanggal.isBiggerOrEqualValue(awal) &
+                    _db.transaksi.tanggal.isSmallerThanValue(akhir),
+              ))
+            .map((r) => r.read(jumlah))
+            .getSingle();
     return StatusAnggaran(kategori: k, batas: a.nominal, terpakai: terpakai ?? 0);
   }
 }
@@ -84,11 +83,11 @@ List<StatusAnggaran> hitungStatusAnggaran({
   return hasil;
 }
 
-final anggaranRepositoryProvider =
-    Provider((ref) => AnggaranRepository(ref.watch(databaseProvider)));
+final anggaranRepositoryProvider = Provider((ref) => AnggaranRepository(ref.watch(databaseProvider)));
 
-final semuaAnggaranProvider =
-    StreamProvider<Map<int, int>>((ref) => ref.watch(anggaranRepositoryProvider).pantauSemua());
+final semuaAnggaranProvider = StreamProvider<Map<int, int>>(
+  (ref) => ref.watch(anggaranRepositoryProvider).pantauSemua(),
+);
 
 DateTime bulanIni() {
   final s = DateTime.now();

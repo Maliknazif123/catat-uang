@@ -4,10 +4,14 @@ import '../../../core/database/app_database.dart';
 import '../../tagihan/domain/jadwal.dart';
 
 /// Total pengeluaran per kategori, urut dari yang terbesar.
-List<({int kategoriId, int total})> pengeluaranPerKategori(Iterable<TransaksiData> daftar) {
+List<({int kategoriId, int total})> pengeluaranPerKategori(Iterable<TransaksiData> daftar) =>
+    totalPerKategori(daftar, JenisTransaksi.pengeluaran);
+
+/// Total per kategori untuk [jenis] tertentu, urut dari yang terbesar.
+List<({int kategoriId, int total})> totalPerKategori(Iterable<TransaksiData> daftar, JenisTransaksi jenis) {
   final peta = <int, int>{};
   for (final t in daftar) {
-    if (t.jenis != JenisTransaksi.pengeluaran) continue;
+    if (t.jenis != jenis) continue;
     peta[t.kategoriId] = (peta[t.kategoriId] ?? 0) + t.nominal;
   }
   final hasil = [for (final e in peta.entries) (kategoriId: e.key, total: e.value)]
@@ -35,10 +39,7 @@ List<PengeluaranMingguan> pengeluaranPerMinggu(Iterable<TransaksiData> daftar, D
   return [
     for (var i = 0; i < 5; i++)
       if (i < 4 || hariTerakhir > 28)
-        PengeluaranMingguan(
-          label: i < 4 ? '${i * 7 + 1}-${i * 7 + 7}' : '29-$hariTerakhir',
-          total: total[i],
-        ),
+        PengeluaranMingguan(label: i < 4 ? '${i * 7 + 1}-${i * 7 + 7}' : '29-$hariTerakhir', total: total[i]),
   ];
 }
 
@@ -62,9 +63,8 @@ class RingkasanBulanan {
 
   /// Perubahan pengeluaran dibanding bulan sebelumnya, dalam persen.
   /// Negatif = lebih hemat. Null kalau bulan sebelumnya tidak ada data.
-  int? get perubahanPersen => pengeluaranSebelumnya == 0
-      ? null
-      : ((pengeluaran - pengeluaranSebelumnya) * 100 / pengeluaranSebelumnya).round();
+  int? get perubahanPersen =>
+      pengeluaranSebelumnya == 0 ? null : ((pengeluaran - pengeluaranSebelumnya) * 100 / pengeluaranSebelumnya).round();
 }
 
 RingkasanBulanan hitungRingkasanBulanan({
@@ -92,4 +92,35 @@ RingkasanBulanan hitungRingkasanBulanan({
     kategoriTerbesarTotal: perKategori.isEmpty ? 0 : perKategori.first.total,
     pengeluaranSebelumnya: keluarSebelumnya,
   );
+}
+
+/// Jumlah hari berturut-turut ada catatan, dihitung mundur dari hari ini.
+/// Kalau hari ini belum mencatat, hitungan dimulai dari kemarin (rantai
+/// belum putus sampai hari ini berakhir).
+int hariBeruntun(Iterable<DateTime> tanggalTercatat, DateTime sekarang) {
+  final hari = {for (final t in tanggalTercatat) DateTime(t.year, t.month, t.day)};
+  var cek = DateTime(sekarang.year, sekarang.month, sekarang.day);
+  if (!hari.contains(cek)) cek = DateTime(cek.year, cek.month, cek.day - 1);
+  var jumlah = 0;
+  while (hari.contains(cek)) {
+    jumlah++;
+    cek = DateTime(cek.year, cek.month, cek.day - 1);
+  }
+  return jumlah;
+}
+
+/// Perubahan pengeluaran bulan ini dibanding bulan lalu PADA PERIODE YANG
+/// SAMA (tanggal 1 sampai tanggal hari ini), dalam persen.
+/// Negatif = lebih hemat. Null kalau bulan lalu tidak ada pengeluaran.
+int? perubahanPeriodeSama({
+  required Iterable<TransaksiData> bulanIni,
+  required Iterable<TransaksiData> bulanLalu,
+  required DateTime sekarang,
+}) {
+  int jumlah(Iterable<TransaksiData> d) => d
+      .where((t) => t.jenis == JenisTransaksi.pengeluaran && t.tanggal.day <= sekarang.day)
+      .fold(0, (a, t) => a + t.nominal);
+  final lalu = jumlah(bulanLalu);
+  if (lalu == 0) return null;
+  return ((jumlah(bulanIni) - lalu) * 100 / lalu).round();
 }

@@ -17,14 +17,22 @@ class KelolaKategoriPage extends ConsumerWidget {
       child: Scaffold(
         appBar: AppBar(
           title: const Text('Kategori'),
-          bottom: const TabBar(tabs: [Tab(text: 'Pengeluaran'), Tab(text: 'Pemasukan')]),
+          bottom: const TabBar(
+            tabs: [
+              Tab(text: 'Pengeluaran'),
+              Tab(text: 'Pemasukan'),
+            ],
+          ),
         ),
-        body: const TabBarView(children: [
-          _DaftarKategori(jenis: JenisTransaksi.pengeluaran),
-          _DaftarKategori(jenis: JenisTransaksi.pemasukan),
-        ]),
+        body: const TabBarView(
+          children: [
+            _DaftarKategori(jenis: JenisTransaksi.pengeluaran),
+            _DaftarKategori(jenis: JenisTransaksi.pemasukan),
+          ],
+        ),
         floatingActionButton: Builder(
           builder: (context) => FloatingActionButton.extended(
+            heroTag: null,
             onPressed: () {
               final tab = DefaultTabController.of(context).index;
               bukaFormKategori(context, jenis: JenisTransaksi.values[tab]);
@@ -47,8 +55,7 @@ class _DaftarKategori extends ConsumerWidget {
       context: context,
       builder: (c) => AlertDialog(
         title: Text('Hapus "${k.nama}"?'),
-        content: const Text(
-            'Catatan dan tagihan dengan kategori ini akan dipindah ke "Lainnya".'),
+        content: const Text('Catatan dan tagihan dengan kategori ini akan dipindah ke "Lainnya".'),
         actions: [
           TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Batal')),
           FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Hapus')),

@@ -7,6 +7,7 @@ import '../../../core/database/app_database.dart';
 import '../../../core/format/rupiah.dart';
 import '../../../core/format/tanggal.dart';
 import '../../../core/widgets/ikon_kategori.dart';
+import '../../../core/widgets/koko.dart';
 import '../../../core/widgets/kosong.dart';
 import '../../kategori/data/kategori_repository.dart';
 import '../data/tagihan_repository.dart';
@@ -29,19 +30,17 @@ class TagihanPage extends ConsumerWidget {
         data: (daftar) {
           if (daftar.isEmpty && selesai.isEmpty) {
             return const Kosong(
-              ikon: Icons.receipt_long,
-              judul: 'Belum ada tagihan',
-              keterangan: 'Tambahkan tagihan rutin (listrik, internet) atau cicilan '
-                  'supaya tidak lupa bayar.',
+              ekspresi: EkspresiKoko.senang,
+              judul: 'Belum ada tagihan, aman!',
+              keterangan:
+                  'Tambahkan tagihan rutin (listrik, internet) atau cicilan. '
+                  'Koko akan mengingatkan sebelum jatuh tempo.',
             );
           }
           return ListView(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 88),
             children: [
-              for (final t in daftar) ...[
-                KartuTagihan(tagihan: t),
-                const SizedBox(height: 12),
-              ],
+              for (final t in daftar) ...[KartuTagihan(tagihan: t), const SizedBox(height: 12)],
               if (selesai.isNotEmpty)
                 ExpansionTile(
                   tilePadding: EdgeInsets.zero,
@@ -62,6 +61,7 @@ class TagihanPage extends ConsumerWidget {
         },
       ),
       floatingActionButton: FloatingActionButton.extended(
+        heroTag: null,
         onPressed: () => bukaFormTagihan(context),
         icon: const Icon(Icons.add),
         label: const Text('Tagihan'),
@@ -94,14 +94,16 @@ class KartuTagihan extends ConsumerWidget {
     final messenger = ScaffoldMessenger.of(context);
     final hasil = await repo.bayar(t);
     final pesan = hasil.lunas
-        ? (t.tenorTotal != null ? '${t.nama} lunas! 🎉' : '${t.nama} selesai')
-        : 'Tercatat. Berikutnya ${tanggalPendek(hasil.sesudah.jatuhTempo)}';
+        ? (t.tenorTotal != null ? 'Yeay, ${t.nama} lunas! 🎉' : '${t.nama} beres ✅')
+        : 'Beres! Berikutnya ${tanggalPendek(hasil.sesudah.jatuhTempo)} ✅';
     messenger
       ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(
-        content: Text(pesan),
-        action: SnackBarAction(label: 'Batalkan', onPressed: () => repo.batalkanBayar(hasil)),
-      ));
+      ..showSnackBar(
+        SnackBar(
+          content: Text(pesan),
+          action: SnackBarAction(label: 'Batalkan', onPressed: () => repo.batalkanBayar(hasil)),
+        ),
+      );
   }
 
   @override
@@ -114,8 +116,8 @@ class KartuTagihan extends ConsumerWidget {
     final warnaStatus = sisa < 0
         ? tema.colorScheme.error
         : mendesak
-            ? Colors.orange.shade700
-            : tema.colorScheme.onSurfaceVariant;
+        ? Colors.orange.shade700
+        : tema.colorScheme.onSurfaceVariant;
 
     return Card(
       clipBehavior: Clip.antiAlias,
@@ -142,8 +144,7 @@ class KartuTagihan extends ConsumerWidget {
                       ],
                     ),
                   ),
-                  Text(rupiah(t.nominal),
-                      style: tema.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
+                  Text(rupiah(t.nominal), style: tema.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
                 ],
               ),
               if (t.tenorTotal != null) ...[
@@ -164,8 +165,7 @@ class KartuTagihan extends ConsumerWidget {
                 children: [
                   Icon(sisa < 0 ? Icons.warning_amber : Icons.schedule, size: 18, color: warnaStatus),
                   const SizedBox(width: 4),
-                  Text(labelSisaHari(sisa),
-                      style: tema.textTheme.labelLarge?.copyWith(color: warnaStatus)),
+                  Text(labelSisaHari(sisa), style: tema.textTheme.labelLarge?.copyWith(color: warnaStatus)),
                   const Spacer(),
                   FilledButton.tonalIcon(
                     onPressed: () => _bayar(context, ref),

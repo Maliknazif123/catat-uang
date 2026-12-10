@@ -103,9 +103,7 @@ class _KartuTotal extends StatelessWidget {
             const SizedBox(height: 4),
             Text(
               rupiah(sisa),
-              style: tema.textTheme.headlineMedium?.copyWith(
-                color: sisa < 0 ? context.warnaKeluar : null,
-              ),
+              style: tema.textTheme.headlineMedium?.copyWith(color: sisa < 0 ? context.warnaKeluar : null),
             ),
             const SizedBox(height: 12),
             LinearProgressIndicator(value: persen.clamp(0, 1), color: warnaLevel(context, persen)),
@@ -161,8 +159,7 @@ class KartuAnggaran extends StatelessWidget {
                       ],
                     ),
                   ),
-                  Text('${(s.persen * 100).round()}%',
-                      style: tema.textTheme.titleMedium?.copyWith(color: warna)),
+                  Text('${(s.persen * 100).round()}%', style: tema.textTheme.titleMedium?.copyWith(color: warna)),
                 ],
               ),
               const SizedBox(height: 12),
@@ -200,8 +197,7 @@ class _FormAnggaranDialog extends ConsumerStatefulWidget {
 }
 
 class _FormAnggaranDialogState extends ConsumerState<_FormAnggaranDialog> {
-  late final _nominal =
-      TextEditingController(text: widget.batas == null ? '' : angka(widget.batas!));
+  late final _nominal = TextEditingController(text: widget.batas == null ? '' : angka(widget.batas!));
   String? _error;
 
   @override
@@ -234,16 +230,11 @@ class _FormAnggaranDialogState extends ConsumerState<_FormAnggaranDialog> {
         autofocus: true,
         keyboardType: TextInputType.number,
         inputFormatters: [PemisahRibuanFormatter()],
-        decoration: InputDecoration(
-          labelText: 'Batas per bulan',
-          prefixText: 'Rp ',
-          errorText: _error,
-        ),
+        decoration: InputDecoration(labelText: 'Batas per bulan', prefixText: 'Rp ', errorText: _error),
         onSubmitted: (_) => _simpan(),
       ),
       actions: [
-        if (widget.batas != null)
-          TextButton(onPressed: _hapus, child: const Text('Hapus')),
+        if (widget.batas != null) TextButton(onPressed: _hapus, child: const Text('Hapus')),
         TextButton(onPressed: () => Navigator.pop(context), child: const Text('Batal')),
         FilledButton(
           onPressed: _simpan,

@@ -11,12 +11,7 @@ const jamPengingat = 8;
 const hariSebelumJatuhTempo = [3, 1, 0];
 
 class JadwalPengingat {
-  const JadwalPengingat({
-    required this.id,
-    required this.waktu,
-    required this.judul,
-    required this.isi,
-  });
+  const JadwalPengingat({required this.id, required this.waktu, required this.judul, required this.isi});
 
   /// Id unik notifikasi. Dibuat dari id tagihan supaya mudah dibatalkan.
   final int id;
@@ -38,12 +33,14 @@ List<JadwalPengingat> jadwalUntukTagihan(TagihanData t, {required DateTime sekar
       1 => 'besok',
       _ => '$h hari lagi',
     };
-    hasil.add(JadwalPengingat(
-      id: t.id * 10 + i,
-      waktu: waktu,
-      judul: '${t.nama} jatuh tempo $kapan',
-      isi: 'Siapkan ${rupiah(t.nominal)}. Tekan "Sudah bayar" di aplikasi setelah membayar.',
-    ));
+    hasil.add(
+      JadwalPengingat(
+        id: t.id * 10 + i,
+        waktu: waktu,
+        judul: '${t.nama} jatuh tempo $kapan',
+        isi: 'Siapkan ${rupiah(t.nominal)}. Tekan "Sudah bayar" di aplikasi setelah membayar.',
+      ),
+    );
   }
   return hasil;
 }

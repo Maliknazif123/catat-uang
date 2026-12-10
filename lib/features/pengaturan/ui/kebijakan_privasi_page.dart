@@ -7,20 +7,27 @@ class KebijakanPrivasiPage extends StatelessWidget {
   const KebijakanPrivasiPage({super.key});
 
   static const _bagian = [
-    ('Data tersimpan di HP Anda',
-        'Semua catatan, kategori, tagihan, anggaran, dan pengaturan disimpan hanya di HP ini. '
-            'Tidak ada akun, login, atau server.'),
-    ('Tidak ada pengumpulan data',
-        'Aplikasi tidak mengumpulkan nama, email, lokasi, atau data lain, tidak menampilkan iklan, '
-            'dan tidak memakai analitik.'),
-    ('Izin yang dipakai',
-        'Notifikasi untuk pengingat tagihan, dan izin berjalan setelah HP dinyalakan ulang '
-            'untuk menjadwalkan ulang pengingat.'),
-    ('Ekspor dan backup',
-        'File CSV dan backup hanya dibuat saat Anda memintanya, di lokasi yang Anda pilih sendiri.'),
-    ('Menghapus data',
-        'Hapus catatan satu per satu di aplikasi, atau hapus semua data lewat '
-            'Setelan HP → Aplikasi → Catat Uang → Penyimpanan → Hapus data.'),
+    (
+      'Data tersimpan di HP Anda',
+      'Semua catatan, kategori, tagihan, anggaran, dan pengaturan disimpan hanya di HP ini. '
+          'Tidak ada akun, login, atau server.',
+    ),
+    (
+      'Tidak ada pengumpulan data',
+      'Aplikasi tidak mengumpulkan nama, email, lokasi, atau data lain, tidak menampilkan iklan, '
+          'dan tidak memakai analitik.',
+    ),
+    (
+      'Izin yang dipakai',
+      'Notifikasi untuk pengingat tagihan, dan izin berjalan setelah HP dinyalakan ulang '
+          'untuk menjadwalkan ulang pengingat.',
+    ),
+    ('Ekspor dan backup', 'File CSV dan backup hanya dibuat saat Anda memintanya, di lokasi yang Anda pilih sendiri.'),
+    (
+      'Menghapus data',
+      'Hapus catatan satu per satu di aplikasi, atau hapus semua data lewat '
+          'Setelan HP → Aplikasi → Catat Uang → Penyimpanan → Hapus data.',
+    ),
   ];
 
   @override
@@ -40,8 +47,10 @@ class KebijakanPrivasiPage extends StatelessWidget {
                   Icon(Icons.verified_user_outlined, color: tema.colorScheme.onPrimaryContainer, size: 32),
                   const SizedBox(width: 16),
                   Expanded(
-                    child: Text('Data Anda tetap di HP Anda.',
-                        style: tema.textTheme.titleMedium?.copyWith(color: tema.colorScheme.onPrimaryContainer)),
+                    child: Text(
+                      'Data Anda tetap di HP Anda.',
+                      style: tema.textTheme.titleMedium?.copyWith(color: tema.colorScheme.onPrimaryContainer),
+                    ),
                   ),
                 ],
               ),

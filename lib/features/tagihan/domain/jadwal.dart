@@ -16,11 +16,7 @@ DateTime tanggalAman(int tahun, int bulan, int hari) {
 }
 
 /// Jatuh tempo berikutnya setelah dibayar. Null kalau tidak berulang.
-DateTime? jatuhTempoBerikutnya({
-  required DateTime jatuhTempo,
-  required Perulangan perulangan,
-  required int hariAcuan,
-}) {
+DateTime? jatuhTempoBerikutnya({required DateTime jatuhTempo, required Perulangan perulangan, required int hariAcuan}) {
   switch (perulangan) {
     case Perulangan.bulanan:
       return tanggalAman(jatuhTempo.year, jatuhTempo.month + 1, hariAcuan);
@@ -50,7 +46,7 @@ String labelSisaHari(int sisa) {
 }
 
 String labelPerulangan(Perulangan p) => switch (p) {
-      Perulangan.bulanan => 'Tiap bulan',
-      Perulangan.mingguan => 'Tiap minggu',
-      Perulangan.sekali => 'Sekali',
-    };
+  Perulangan.bulanan => 'Tiap bulan',
+  Perulangan.mingguan => 'Tiap minggu',
+  Perulangan.sekali => 'Sekali',
+};

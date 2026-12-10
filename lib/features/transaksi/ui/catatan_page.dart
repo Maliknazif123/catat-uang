@@ -15,9 +15,7 @@ import 'cari_catatan_page.dart';
 import 'form_transaksi_sheet.dart';
 
 /// Bulan yang sedang dilihat di halaman Catatan.
-final bulanDipilihProvider = NotifierProvider<BulanDipilih, DateTime>(
-  BulanDipilih.new,
-);
+final bulanDipilihProvider = NotifierProvider<BulanDipilih, DateTime>(BulanDipilih.new);
 
 class BulanDipilih extends Notifier<DateTime> {
   @override
@@ -26,8 +24,7 @@ class BulanDipilih extends Notifier<DateTime> {
     return DateTime(s.year, s.month);
   }
 
-  void geser(int jumlahBulan) =>
-      state = DateTime(state.year, state.month + jumlahBulan);
+  void geser(int jumlahBulan) => state = DateTime(state.year, state.month + jumlahBulan);
 }
 
 class CatatanPage extends ConsumerWidget {
@@ -46,9 +43,7 @@ class CatatanPage extends ConsumerWidget {
           IconButton(
             tooltip: 'Cari catatan',
             icon: const Icon(Icons.search),
-            onPressed: () => Navigator.of(
-              context,
-            ).push(MaterialPageRoute(builder: (_) => const CariCatatanPage())),
+            onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const CariCatatanPage())),
           ),
         ],
       ),
@@ -62,9 +57,8 @@ class CatatanPage extends ConsumerWidget {
               data: (daftar) {
                 if (daftar.isEmpty) {
                   return const Kosong(
-                    ikon: Icons.edit_note,
                     judul: 'Belum ada catatan bulan ini',
-                    keterangan: 'Tekan tombol + untuk mencatat pemasukan atau pengeluaran.',
+                    keterangan: 'Catat yuk! Tekan tombol + di bawah. Cuma butuh 3 ketukan ✨',
                   );
                 }
                 return _DaftarCatatan(daftar: daftar, peta: peta);
@@ -74,6 +68,7 @@ class CatatanPage extends ConsumerWidget {
         ],
       ),
       floatingActionButton: FloatingActionButton(
+        heroTag: null,
         tooltip: 'Tambah catatan',
         onPressed: () => bukaFormTransaksi(context),
         child: const Icon(Icons.add),
@@ -88,9 +83,7 @@ class _PemilihBulan extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final ringkasan = hitungRingkasan(
-      ref.watch(transaksiBulanProvider(bulan)).value ?? const [],
-    );
+    final ringkasan = hitungRingkasan(ref.watch(transaksiBulanProvider(bulan)).value ?? const []);
     final notifier = ref.read(bulanDipilihProvider.notifier);
     final tema = Theme.of(context);
     return Padding(
@@ -108,11 +101,7 @@ class _PemilihBulan extends ConsumerWidget {
                     icon: const Icon(Icons.chevron_left),
                   ),
                   Expanded(
-                    child: Text(
-                      bulanTahun(bulan),
-                      textAlign: TextAlign.center,
-                      style: tema.textTheme.titleMedium,
-                    ),
+                    child: Text(bulanTahun(bulan), textAlign: TextAlign.center, style: tema.textTheme.titleMedium),
                   ),
                   IconButton(
                     tooltip: 'Bulan berikutnya',
@@ -123,21 +112,9 @@ class _PemilihBulan extends ConsumerWidget {
               ),
               Row(
                 children: [
-                  _Angka(
-                    label: 'Masuk',
-                    nilai: ringkasan.pemasukan,
-                    warna: context.warnaMasuk,
-                  ),
-                  _Angka(
-                    label: 'Keluar',
-                    nilai: ringkasan.pengeluaran,
-                    warna: context.warnaKeluar,
-                  ),
-                  _Angka(
-                    label: 'Sisa',
-                    nilai: ringkasan.saldo,
-                    warna: tema.colorScheme.onSurface,
-                  ),
+                  _Angka(label: 'Masuk', nilai: ringkasan.pemasukan, warna: context.warnaMasuk),
+                  _Angka(label: 'Keluar', nilai: ringkasan.pengeluaran, warna: context.warnaKeluar),
+                  _Angka(label: 'Sisa', nilai: ringkasan.saldo, warna: tema.colorScheme.onSurface),
                 ],
               ),
             ],
@@ -164,10 +141,7 @@ class _Angka extends StatelessWidget {
           FittedBox(
             child: Text(
               rupiah(nilai),
-              style: tema.textTheme.titleSmall?.copyWith(
-                color: warna,
-                fontWeight: FontWeight.w600,
-              ),
+              style: tema.textTheme.titleSmall?.copyWith(color: warna, fontWeight: FontWeight.w600),
             ),
           ),
         ],
@@ -203,10 +177,7 @@ class _DaftarCatatan extends ConsumerWidget {
         if (item is DateTime) {
           return Padding(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
-            child: Text(
-              labelHari(item),
-              style: Theme.of(context).textTheme.labelLarge,
-            ),
+            child: Text(labelHari(item), style: Theme.of(context).textTheme.labelLarge),
           );
         }
         final t = item as TransaksiData;
@@ -218,12 +189,7 @@ class _DaftarCatatan extends ConsumerWidget {
 
 /// Satu baris catatan. Ketuk untuk mengubah, geser ke kiri untuk menghapus.
 class BarisCatatan extends ConsumerWidget {
-  const BarisCatatan({
-    super.key,
-    required this.transaksi,
-    required this.kategori,
-    this.tampilkanTanggal = false,
-  });
+  const BarisCatatan({super.key, required this.transaksi, required this.kategori, this.tampilkanTanggal = false});
   final TransaksiData transaksi;
   final KategoriData? kategori;
 
@@ -231,16 +197,9 @@ class BarisCatatan extends ConsumerWidget {
   final bool tampilkanTanggal;
 
   Widget? _subjudul(TransaksiData t) {
-    final bagian = [
-      if (tampilkanTanggal) tanggalPendek(t.tanggal),
-      if (t.catatan.isNotEmpty) t.catatan,
-    ];
+    final bagian = [if (tampilkanTanggal) tanggalPendek(t.tanggal), if (t.catatan.isNotEmpty) t.catatan];
     if (bagian.isEmpty) return null;
-    return Text(
-      bagian.join(' · '),
-      maxLines: 1,
-      overflow: TextOverflow.ellipsis,
-    );
+    return Text(bagian.join(' · '), maxLines: 1, overflow: TextOverflow.ellipsis);
   }
 
   @override
@@ -255,10 +214,7 @@ class BarisCatatan extends ConsumerWidget {
         alignment: Alignment.centerRight,
         padding: const EdgeInsets.only(right: 24),
         color: Theme.of(context).colorScheme.errorContainer,
-        child: Icon(
-          Icons.delete,
-          color: Theme.of(context).colorScheme.onErrorContainer,
-        ),
+        child: Icon(Icons.delete, color: Theme.of(context).colorScheme.onErrorContainer),
       ),
       onDismissed: (_) async {
         final repo = ref.read(transaksiRepositoryProvider);
@@ -269,25 +225,18 @@ class BarisCatatan extends ConsumerWidget {
           ..showSnackBar(
             SnackBar(
               content: const Text('Catatan dihapus'),
-              action: SnackBarAction(
-                label: 'Batalkan',
-                onPressed: () => repo.kembalikan(t),
-              ),
+              action: SnackBarAction(label: 'Batalkan', onPressed: () => repo.kembalikan(t)),
             ),
           );
       },
       child: ListTile(
-        leading: k == null
-            ? const CircleAvatar(child: Icon(Icons.category))
-            : IkonKategori(kategori: k),
+        leading: k == null ? const CircleAvatar(child: Icon(Icons.category)) : IkonKategori(kategori: k),
         title: Text(k?.nama ?? 'Tanpa kategori'),
         subtitle: _subjudul(t),
         trailing: Text(
           '${masuk ? '+' : '-'}${rupiah(t.nominal)}',
-          style: Theme.of(context).textTheme.titleSmall?.copyWith(
-            color: masuk ? context.warnaMasuk : context.warnaKeluar,
-            fontWeight: FontWeight.w600,
-          ),
+          style: Theme.of(context).textTheme.titleSmall
+              ?.copyWith(color: masuk ? context.warnaMasuk : context.warnaKeluar, fontWeight: FontWeight.w600),
         ),
         onTap: () => bukaFormTransaksi(context, awal: t),
       ),

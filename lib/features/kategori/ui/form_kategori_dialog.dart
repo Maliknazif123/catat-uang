@@ -6,11 +6,7 @@ import '../../../core/widgets/ikon_kategori.dart';
 import '../data/kategori_repository.dart';
 
 /// Membuka dialog tambah/ubah kategori. Mengembalikan id kategori.
-Future<int?> bukaFormKategori(
-  BuildContext context, {
-  required JenisTransaksi jenis,
-  KategoriData? awal,
-}) {
+Future<int?> bukaFormKategori(BuildContext context, {required JenisTransaksi jenis, KategoriData? awal}) {
   return showDialog<int>(
     context: context,
     builder: (_) => _FormKategoriDialog(jenis: jenis, awal: awal),
@@ -85,9 +81,7 @@ class _FormKategoriDialogState extends ConsumerState<_FormKategoriDialog> {
                     tooltip: e.key,
                     isSelected: _ikon == e.key,
                     style: IconButton.styleFrom(
-                      backgroundColor: _ikon == e.key
-                          ? Color(_warna).withValues(alpha: 0.2)
-                          : null,
+                      backgroundColor: _ikon == e.key ? Color(_warna).withValues(alpha: 0.2) : null,
                     ),
                     icon: Icon(e.value, color: _ikon == e.key ? Color(_warna) : null),
                     onPressed: () => setState(() => _ikon = e.key),
@@ -108,9 +102,7 @@ class _FormKategoriDialogState extends ConsumerState<_FormKategoriDialog> {
                     child: CircleAvatar(
                       radius: 16,
                       backgroundColor: Color(w),
-                      child: _warna == w
-                          ? const Icon(Icons.check, color: Colors.white, size: 18)
-                          : null,
+                      child: _warna == w ? const Icon(Icons.check, color: Colors.white, size: 18) : null,
                     ),
                   ),
               ],

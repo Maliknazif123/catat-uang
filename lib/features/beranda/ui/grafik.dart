@@ -49,20 +49,17 @@ class GrafikKategori extends ConsumerWidget {
               child: Stack(
                 alignment: Alignment.center,
                 children: [
-                  PieChart(PieChartData(
-                    sectionsSpace: 3,
-                    centerSpaceRadius: 42,
-                    startDegreeOffset: -90,
-                    sections: [
-                      for (final b in bagian)
-                        PieChartSectionData(
-                          value: b.total.toDouble(),
-                          color: b.warna,
-                          radius: 20,
-                          showTitle: false,
-                        ),
-                    ],
-                  )),
+                  PieChart(
+                    PieChartData(
+                      sectionsSpace: 3,
+                      centerSpaceRadius: 42,
+                      startDegreeOffset: -90,
+                      sections: [
+                        for (final b in bagian)
+                          PieChartSectionData(value: b.total.toDouble(), color: b.warna, radius: 20, showTitle: false),
+                      ],
+                    ),
+                  ),
                   Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -89,11 +86,14 @@ class GrafikKategori extends ConsumerWidget {
                           ),
                           const SizedBox(width: 8),
                           Expanded(
-                            child: Text(b.nama, maxLines: 1, overflow: TextOverflow.ellipsis,
-                                style: tema.textTheme.bodyMedium),
+                            child: Text(
+                              b.nama,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: tema.textTheme.bodyMedium,
+                            ),
                           ),
-                          Text('${(b.total * 100 / total).round()}%',
-                              style: tema.textTheme.labelLarge),
+                          Text('${(b.total * 100 / total).round()}%', style: tema.textTheme.labelLarge),
                         ],
                       ),
                     ),
@@ -131,57 +131,62 @@ class GrafikMingguan extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(12, 20, 12, 8),
         child: SizedBox(
           height: 180,
-          child: BarChart(BarChartData(
-            maxY: maks * 1.2,
-            alignment: BarChartAlignment.spaceAround,
-            borderData: FlBorderData(show: false),
-            gridData: FlGridData(
-              drawVerticalLine: false,
-              horizontalInterval: maks / 2,
-              getDrawingHorizontalLine: (_) => FlLine(
-                color: tema.colorScheme.outlineVariant.withValues(alpha: 0.5),
-                strokeWidth: 1,
-                dashArray: [4, 4],
+          child: BarChart(
+            BarChartData(
+              maxY: maks * 1.2,
+              alignment: BarChartAlignment.spaceAround,
+              borderData: FlBorderData(show: false),
+              gridData: FlGridData(
+                drawVerticalLine: false,
+                horizontalInterval: maks / 2,
+                getDrawingHorizontalLine: (_) => FlLine(
+                  color: tema.colorScheme.outlineVariant.withValues(alpha: 0.5),
+                  strokeWidth: 1,
+                  dashArray: [4, 4],
+                ),
               ),
-            ),
-            titlesData: FlTitlesData(
-              topTitles: const AxisTitles(),
-              rightTitles: const AxisTitles(),
-              leftTitles: const AxisTitles(),
-              bottomTitles: AxisTitles(
-                sideTitles: SideTitles(
-                  showTitles: true,
-                  reservedSize: 28,
-                  getTitlesWidget: (nilai, meta) => SideTitleWidget(
-                    meta: meta,
-                    child: Text(data[nilai.toInt()].label, style: tema.textTheme.labelSmall),
+              titlesData: FlTitlesData(
+                topTitles: const AxisTitles(),
+                rightTitles: const AxisTitles(),
+                leftTitles: const AxisTitles(),
+                bottomTitles: AxisTitles(
+                  sideTitles: SideTitles(
+                    showTitles: true,
+                    reservedSize: 28,
+                    getTitlesWidget: (nilai, meta) => SideTitleWidget(
+                      meta: meta,
+                      child: Text(data[nilai.toInt()].label, style: tema.textTheme.labelSmall),
+                    ),
                   ),
                 ),
               ),
-            ),
-            barTouchData: BarTouchData(
-              touchTooltipData: BarTouchTooltipData(
-                getTooltipColor: (_) => tema.colorScheme.inverseSurface,
-                getTooltipItem: (grup, _, rod, _) => BarTooltipItem(
-                  rupiah(rod.toY.round()),
-                  TextStyle(color: tema.colorScheme.onInverseSurface, fontWeight: FontWeight.w600),
+              barTouchData: BarTouchData(
+                touchTooltipData: BarTouchTooltipData(
+                  getTooltipColor: (_) => tema.colorScheme.inverseSurface,
+                  getTooltipItem: (grup, _, rod, _) => BarTooltipItem(
+                    rupiah(rod.toY.round()),
+                    TextStyle(color: tema.colorScheme.onInverseSurface, fontWeight: FontWeight.w600),
+                  ),
                 ),
               ),
-            ),
-            barGroups: [
-              for (var i = 0; i < data.length; i++)
-                BarChartGroupData(x: i, barRods: [
-                  BarChartRodData(
-                    toY: data[i].total.toDouble(),
-                    width: 26,
-                    color: i == mingguIni
-                        ? tema.colorScheme.primary
-                        : tema.colorScheme.primary.withValues(alpha: 0.35),
-                    borderRadius: BorderRadius.circular(8),
+              barGroups: [
+                for (var i = 0; i < data.length; i++)
+                  BarChartGroupData(
+                    x: i,
+                    barRods: [
+                      BarChartRodData(
+                        toY: data[i].total.toDouble(),
+                        width: 26,
+                        color: i == mingguIni
+                            ? tema.colorScheme.primary
+                            : tema.colorScheme.primary.withValues(alpha: 0.35),
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                    ],
                   ),
-                ]),
-            ],
-          )),
+              ],
+            ),
+          ),
         ),
       ),
     );

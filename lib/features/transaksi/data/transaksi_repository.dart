@@ -18,25 +18,24 @@ class TransaksiRepository {
   final AppDatabase _db;
 
   /// Awal bulan dan awal bulan berikutnya.
-  static (DateTime, DateTime) rentangBulan(DateTime bulan) => (
-    DateTime(bulan.year, bulan.month),
-    DateTime(bulan.year, bulan.month + 1),
-  );
+  static (DateTime, DateTime) rentangBulan(DateTime bulan) =>
+      (DateTime(bulan.year, bulan.month), DateTime(bulan.year, bulan.month + 1));
 
   /// Catatan dalam satu bulan, terbaru di atas.
   Stream<List<TransaksiData>> pantauBulan(DateTime bulan) {
     final (awal, akhir) = rentangBulan(bulan);
     return (_db.select(_db.transaksi)
-          ..where(
-            (t) =>
-                t.tanggal.isBiggerOrEqualValue(awal) &
-                t.tanggal.isSmallerThanValue(akhir),
-          )
-          ..orderBy([
-            (t) => OrderingTerm.desc(t.tanggal),
-            (t) => OrderingTerm.desc(t.id),
-          ]))
+          ..where((t) => t.tanggal.isBiggerOrEqualValue(awal) & t.tanggal.isSmallerThanValue(akhir))
+          ..orderBy([(t) => OrderingTerm.desc(t.tanggal), (t) => OrderingTerm.desc(t.id)]))
         .watch();
+  }
+
+  /// Tanggal-tanggal yang punya catatan sejak [sejak] (untuk hitung hari beruntun).
+  Stream<List<DateTime>> pantauTanggal({required DateTime sejak}) {
+    final q = _db.selectOnly(_db.transaksi, distinct: true)
+      ..addColumns([_db.transaksi.tanggal])
+      ..where(_db.transaksi.tanggal.isBiggerOrEqualValue(sejak));
+    return q.watch().map((baris) => [for (final b in baris) b.read(_db.transaksi.tanggal)!]);
   }
 
   /// Mencari catatan berdasarkan isi catatan atau nama kategori.
@@ -49,15 +48,8 @@ class TransaksiRepository {
       ..addColumns([_db.kategori.id])
       ..where(_db.kategori.nama.like(pola, escapeChar: r'\'));
     return (_db.select(_db.transaksi)
-          ..where(
-            (t) =>
-                t.catatan.like(pola, escapeChar: r'\') |
-                t.kategoriId.isInQuery(kategoriCocok),
-          )
-          ..orderBy([
-            (t) => OrderingTerm.desc(t.tanggal),
-            (t) => OrderingTerm.desc(t.id),
-          ])
+          ..where((t) => t.catatan.like(pola, escapeChar: r'\') | t.kategoriId.isInQuery(kategoriCocok))
+          ..orderBy([(t) => OrderingTerm.desc(t.tanggal), (t) => OrderingTerm.desc(t.id)])
           ..limit(300))
         .watch();
   }
@@ -86,12 +78,10 @@ class TransaksiRepository {
 
   Future<void> ubah(TransaksiData t) => _db.update(_db.transaksi).replace(t);
 
-  Future<void> hapus(int id) =>
-      (_db.delete(_db.transaksi)..where((t) => t.id.equals(id))).go();
+  Future<void> hapus(int id) => (_db.delete(_db.transaksi)..where((t) => t.id.equals(id))).go();
 
   /// Mengembalikan catatan yang baru dihapus (untuk tombol "Batalkan").
-  Future<void> kembalikan(TransaksiData t) =>
-      _db.into(_db.transaksi).insert(t, mode: InsertMode.insertOrReplace);
+  Future<void> kembalikan(TransaksiData t) => _db.into(_db.transaksi).insert(t, mode: InsertMode.insertOrReplace);
 }
 
 /// Menghitung ringkasan dari daftar catatan.
@@ -107,12 +97,15 @@ Ringkasan hitungRingkasan(Iterable<TransaksiData> daftar) {
   return Ringkasan(pemasukan: masuk, pengeluaran: keluar);
 }
 
-final transaksiRepositoryProvider = Provider(
-  (ref) => TransaksiRepository(ref.watch(databaseProvider)),
-);
+final transaksiRepositoryProvider = Provider((ref) => TransaksiRepository(ref.watch(databaseProvider)));
 
 /// Catatan per bulan. Contoh: ref.watch(transaksiBulanProvider(DateTime(2026, 12)))
-final transaksiBulanProvider =
-    StreamProvider.family<List<TransaksiData>, DateTime>(
-      (ref, bulan) => ref.watch(transaksiRepositoryProvider).pantauBulan(bulan),
-    );
+final transaksiBulanProvider = StreamProvider.family<List<TransaksiData>, DateTime>(
+  (ref, bulan) => ref.watch(transaksiRepositoryProvider).pantauBulan(bulan),
+);
+
+/// Jumlah hari berturut-turut pengguna mencatat (lihat hariBeruntun).
+final tanggalTercatatProvider = StreamProvider<List<DateTime>>((ref) {
+  final s = DateTime.now();
+  return ref.watch(transaksiRepositoryProvider).pantauTanggal(sejak: DateTime(s.year - 1, s.month, s.day));
+});

@@ -5,15 +5,14 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/database/app_database.dart';
 import '../../../core/format/rupiah.dart';
+import '../../../core/widgets/koko.dart';
 import '../../../core/widgets/kosong.dart';
 import '../../kategori/data/kategori_repository.dart';
 import '../data/transaksi_repository.dart';
 import 'catatan_page.dart';
 
 /// Kata yang sedang dicari.
-final kataCariProvider = NotifierProvider.autoDispose<KataCari, String>(
-  KataCari.new,
-);
+final kataCariProvider = NotifierProvider.autoDispose<KataCari, String>(KataCari.new);
 
 class KataCari extends Notifier<String> {
   @override
@@ -21,9 +20,7 @@ class KataCari extends Notifier<String> {
   void ubah(String kata) => state = kata;
 }
 
-final hasilCariProvider = StreamProvider.autoDispose<List<TransaksiData>>((
-  ref,
-) {
+final hasilCariProvider = StreamProvider.autoDispose<List<TransaksiData>>((ref) {
   final kata = ref.watch(kataCariProvider);
   return ref.watch(transaksiRepositoryProvider).cari(kata);
 });
@@ -57,14 +54,14 @@ class CariCatatanPage extends ConsumerWidget {
       ),
       body: kata.trim().isEmpty
           ? const Kosong(
-              ikon: Icons.search,
-              judul: 'Cari catatan',
-              keterangan: 'Contoh: "bensin", "kopi", atau nama kategori seperti "Makan".',
+              judul: 'Mau cari apa?',
+              keterangan: 'Coba ketik "bensin", "kopi", atau nama kategori seperti "Makan".',
             )
           : hasil.isEmpty
           ? Kosong(
-              ikon: Icons.search_off,
-              judul: 'Tidak ada hasil untuk "$kata"',
+              ekspresi: EkspresiKoko.khawatir,
+              judul: 'Hmm, "$kata" tidak ketemu',
+              keterangan: 'Coba kata lain, ya.',
             )
           : ListView(
               padding: const EdgeInsets.only(bottom: 32),
@@ -74,17 +71,10 @@ class CariCatatanPage extends ConsumerWidget {
                   child: Text(
                     '${hasil.length} catatan · keluar ${rupiah(ringkasan.pengeluaran)}'
                     '${ringkasan.pemasukan > 0 ? ' · masuk ${rupiah(ringkasan.pemasukan)}' : ''}',
-                    style: tema.textTheme.bodyMedium?.copyWith(
-                      color: tema.colorScheme.onSurfaceVariant,
-                    ),
+                    style: tema.textTheme.bodyMedium?.copyWith(color: tema.colorScheme.onSurfaceVariant),
                   ),
                 ),
-                for (final t in hasil)
-                  BarisCatatan(
-                    transaksi: t,
-                    kategori: peta[t.kategoriId],
-                    tampilkanTanggal: true,
-                  ),
+                for (final t in hasil) BarisCatatan(transaksi: t, kategori: peta[t.kategoriId], tampilkanTanggal: true),
               ],
             ),
     );

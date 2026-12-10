@@ -52,9 +52,7 @@ class KartuRingkasanBulan extends ConsumerWidget {
               Row(
                 children: [
                   const Text('📊 ', style: TextStyle(fontSize: 20)),
-                  Expanded(
-                    child: Text('Ringkasan ${bulanTahun(bulanLalu)}', style: tema.textTheme.titleMedium),
-                  ),
+                  Expanded(child: Text('Ringkasan ${bulanTahun(bulanLalu)}', style: tema.textTheme.titleMedium)),
                   IconButton(
                     tooltip: 'Tutup',
                     icon: const Icon(Icons.close),
@@ -69,18 +67,22 @@ class KartuRingkasanBulan extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text.rich(TextSpan(children: [
-                      const TextSpan(text: 'Keluar '),
+                    Text.rich(
                       TextSpan(
-                        text: rupiah(r.pengeluaran),
-                        style: TextStyle(color: context.warnaKeluar, fontWeight: FontWeight.w700),
+                        children: [
+                          const TextSpan(text: 'Keluar '),
+                          TextSpan(
+                            text: rupiah(r.pengeluaran),
+                            style: TextStyle(color: context.warnaKeluar, fontWeight: FontWeight.w700),
+                          ),
+                          const TextSpan(text: ' · Masuk '),
+                          TextSpan(
+                            text: rupiah(r.pemasukan),
+                            style: TextStyle(color: context.warnaMasuk, fontWeight: FontWeight.w700),
+                          ),
+                        ],
                       ),
-                      const TextSpan(text: ' · Masuk '),
-                      TextSpan(
-                        text: rupiah(r.pemasukan),
-                        style: TextStyle(color: context.warnaMasuk, fontWeight: FontWeight.w700),
-                      ),
-                    ])),
+                    ),
                     if (kategori != null) ...[
                       const SizedBox(height: 6),
                       Text('Paling banyak untuk ${kategori.nama} (${rupiah(r.kategoriTerbesarTotal)})'),
