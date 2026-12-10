@@ -116,6 +116,21 @@ class _FormTransaksiSheetState extends ConsumerState<FormTransaksiSheet> {
     if (id != null && mounted) setState(() => _kategoriId = id);
   }
 
+  /// Menghapus catatan yang sedang diubah, dengan tombol "Batalkan".
+  Future<void> _hapus() async {
+    final t = widget.awal!;
+    final repo = ref.read(transaksiRepositoryProvider);
+    final messenger = ScaffoldMessenger.of(context);
+    await repo.hapus(t.id);
+    if (mounted) Navigator.of(context).pop();
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(
+        content: const Text('Catatan dihapus'),
+        action: SnackBarAction(label: 'Batalkan', onPressed: () => repo.kembalikan(t)),
+      ));
+  }
+
   Future<void> _simpan() async {
     final nominal = bacaNominal(_nominal.text);
     if (nominal == null || nominal <= 0) {
@@ -185,9 +200,22 @@ class _FormTransaksiSheetState extends ConsumerState<FormTransaksiSheet> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(
-              _modeUbah ? 'Ubah catatan' : 'Catatan baru',
-              style: tema.textTheme.titleLarge,
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    _modeUbah ? 'Ubah catatan' : 'Catatan baru',
+                    style: tema.textTheme.titleLarge,
+                  ),
+                ),
+                if (_modeUbah)
+                  TextButton.icon(
+                    onPressed: _hapus,
+                    style: TextButton.styleFrom(foregroundColor: tema.colorScheme.error),
+                    icon: const Icon(Icons.delete_outline),
+                    label: const Text('Hapus'),
+                  ),
+              ],
             ),
             const SizedBox(height: 16),
             SegmentedButton<JenisTransaksi>(

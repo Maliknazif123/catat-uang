@@ -50,12 +50,29 @@ File inilah yang diunggah ke Play Console.
 
 ## 5. Sebelum rilis pertama
 
-- **ID aplikasi** (`applicationId` di `android/app/build.gradle.kts`) saat ini
-  `com.catatuang.catat_uang`. ID ini **tidak bisa diganti** setelah rilis, jadi
-  pastikan sudah sesuai (misal pakai nama Anda: `com.namaanda.catatuang`).
+- **ID aplikasi** (`applicationId` di `android/app/build.gradle.kts`) adalah
+  `id.catatuang.app`. ID ini **tidak bisa diganti** setelah rilis. Kalau saat
+  unggah Play Console bilang ID sudah dipakai orang lain, ganti sedikit
+  (misal `id.catatuang.harian`) sebelum rilis pertama.
 - Target SDK sudah **36 (Android 16)**, sesuai syarat Play Store sejak 31 Agustus 2026.
 - Aplikasi **tidak** meminta izin *exact alarm*, jadi tidak perlu mengisi formulir
   izin khusus. Izin yang dipakai: notifikasi dan "jalan setelah HP dinyalakan ulang"
   (untuk menjadwalkan ulang pengingat).
 - Formulir **Keamanan Data** di Play Console: aplikasi **tidak mengumpulkan dan
   tidak membagikan data** (semua tersimpan di HP).
+
+## Kebijakan privasi
+
+Play Console meminta **link kebijakan privasi** (menu *Konten aplikasi → Kebijakan privasi*).
+Isi halamannya ada di [docs/kebijakan-privasi.html](kebijakan-privasi.html). Halaman ini harus
+bisa dibuka publik, misalnya lewat Google Sites, GitHub Pages (repo publik), atau
+artefak Claude yang dibagikan secara publik.
+
+## Ikon dan layar pembuka
+
+Gambar sumber ada di `assets/ikon/`. Setelah menggantinya, jalankan:
+
+```
+dart run flutter_launcher_icons
+dart run flutter_native_splash:create
+```

@@ -59,6 +59,41 @@ void main() {
 
     await tester.pumpWidget(const SizedBox());
   });
+
+  testWidgets('menghapus catatan dari layar ubah', (tester) async {
+    final db = AppDatabase.untukTes(
+        DatabaseConnection(NativeDatabase.memory(), closeStreamsSynchronously: true));
+    addTearDown(db.close);
+    await tester.runAsync(() async {
+      await db.into(db.transaksi).insert(TransaksiCompanion.insert(
+          jenis: JenisTransaksi.pengeluaran, nominal: 15000, kategoriId: 1, tanggal: DateTime.now()));
+      await tester.pumpWidget(ProviderScope(
+        overrides: [
+          databaseProvider.overrideWithValue(db),
+          pengingatServiceProvider.overrideWithValue(PengingatPalsu()),
+        ],
+        child: const CatatUangApp(),
+      ));
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+    });
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Catatan').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ListTile, '-Rp15.000'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ubah catatan'), findsOneWidget);
+
+    await tester.runAsync(() async {
+      await tester.tap(find.text('Hapus'));
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+    });
+    await tester.pumpAndSettle();
+    final semua = await tester.runAsync(() => db.select(db.transaksi).get());
+    expect(semua, isEmpty);
+    expect(find.text('Catatan dihapus'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
 }
 
 /// Pengganti layanan notifikasi selama tes (tes tidak berjalan di HP sungguhan).

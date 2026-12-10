@@ -18,7 +18,7 @@ if (adaKunciRilis) {
 }
 
 android {
-    namespace = "com.catatuang.catat_uang"
+    namespace = "id.catatuang.app"
     // compileSdk = versi SDK untuk menyusun kode. Plugin notifikasi butuh 37.
     // (Aman: tidak mengubah HP mana yang didukung.)
     compileSdk = 37
@@ -33,7 +33,7 @@ android {
 
     defaultConfig {
         // ID unik aplikasi di Play Store. TIDAK BISA diganti setelah rilis pertama.
-        applicationId = "com.catatuang.catat_uang"
+        applicationId = "id.catatuang.app"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

@@ -1,4 +1,4 @@
-package com.catatuang.catat_uang
+package id.catatuang.app
 
 import io.flutter.embedding.android.FlutterActivity
 

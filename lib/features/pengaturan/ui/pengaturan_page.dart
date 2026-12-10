@@ -5,6 +5,7 @@ import '../../cadangan/ui/menu_cadangan.dart';
 import '../../kategori/ui/kelola_kategori_page.dart';
 import '../../pengingat/data/pengingat_service.dart';
 import '../data/pengaturan_repository.dart';
+import 'kebijakan_privasi_page.dart';
 
 class PengaturanPage extends ConsumerWidget {
   const PengaturanPage({super.key});
@@ -61,10 +62,14 @@ class PengaturanPage extends ConsumerWidget {
             child: Text('Data'),
           ),
           const MenuCadangan(),
-          const ListTile(
-            leading: Icon(Icons.lock_outline),
-            title: Text('Data tersimpan di HP ini'),
-            subtitle: Text('Tanpa login dan tanpa server. Rajin-rajin buat backup, ya.'),
+          const Divider(),
+          ListTile(
+            leading: const Icon(Icons.privacy_tip_outlined),
+            title: const Text('Kebijakan privasi'),
+            subtitle: const Text('Tanpa login dan tanpa server. Data tersimpan di HP ini.'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.of(context)
+                .push(MaterialPageRoute(builder: (_) => const KebijakanPrivasiPage())),
           ),
         ],
       ),
