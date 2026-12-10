@@ -40,3 +40,8 @@ class PemisahRibuanFormatter extends TextInputFormatter {
     );
   }
 }
+
+final _formatRingkas = NumberFormat.compactCurrency(locale: 'id_ID', symbol: 'Rp', decimalDigits: 1);
+
+/// 1250000 -> "Rp1,3 jt" (untuk tempat sempit seperti tengah grafik).
+String ringkas(int nominal) => nominal < 1000 ? rupiah(nominal) : _formatRingkas.format(nominal);

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'core/theme/app_theme.dart';
+import 'features/anggaran/ui/anggaran_page.dart';
 import 'features/beranda/ui/beranda_page.dart';
 import 'features/pengaturan/data/pengaturan_repository.dart';
 import 'features/pengingat/data/pengingat_service.dart';
@@ -31,7 +32,7 @@ class CatatUangApp extends ConsumerWidget {
   }
 }
 
-/// Layar utama dengan menu bawah (Beranda, Catatan, Tagihan, Lainnya).
+/// Layar utama dengan menu bawah (Beranda, Catatan, Tagihan, Anggaran, Lainnya).
 class Kerangka extends ConsumerStatefulWidget {
   const Kerangka({super.key});
 
@@ -47,9 +48,13 @@ class _KerangkaState extends ConsumerState<Kerangka> {
     // Menjaga jadwal notifikasi pengingat tetap sesuai daftar tagihan.
     ref.watch(sinkronPengingatProvider);
     final halaman = [
-      BerandaPage(keTagihan: () => setState(() => _halaman = 2)),
+      BerandaPage(
+        keTagihan: () => setState(() => _halaman = 2),
+        keAnggaran: () => setState(() => _halaman = 3),
+      ),
       const CatatanPage(),
       const TagihanPage(),
+      const AnggaranPage(),
       const PengaturanPage(),
     ];
     return Scaffold(
@@ -61,6 +66,7 @@ class _KerangkaState extends ConsumerState<Kerangka> {
           NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: 'Beranda'),
           NavigationDestination(icon: Icon(Icons.list_alt_outlined), selectedIcon: Icon(Icons.list_alt), label: 'Catatan'),
           NavigationDestination(icon: Icon(Icons.receipt_long_outlined), selectedIcon: Icon(Icons.receipt_long), label: 'Tagihan'),
+          NavigationDestination(icon: Icon(Icons.savings_outlined), selectedIcon: Icon(Icons.savings), label: 'Anggaran'),
           NavigationDestination(icon: Icon(Icons.more_horiz), label: 'Lainnya'),
         ],
       ),

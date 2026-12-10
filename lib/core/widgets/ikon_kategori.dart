@@ -40,7 +40,7 @@ const List<int> warnaKategori = [
   0xFF546E7A, 0xFF757575,
 ];
 
-/// Lingkaran berwarna berisi ikon kategori.
+/// Kotak bersudut bulat berwarna berisi ikon kategori.
 class IkonKategori extends StatelessWidget {
   const IkonKategori({super.key, required this.kategori, this.ukuran = 40});
 
@@ -49,10 +49,18 @@ class IkonKategori extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final warna = Color(kategori.warna);
-    return CircleAvatar(
-      radius: ukuran / 2,
-      backgroundColor: warna.withValues(alpha: 0.18),
+    var warna = Color(kategori.warna);
+    // Di mode gelap, warna dibuat lebih terang supaya ikon tetap jelas.
+    if (Theme.of(context).brightness == Brightness.dark) {
+      warna = Color.lerp(warna, Colors.white, 0.35)!;
+    }
+    return Container(
+      width: ukuran,
+      height: ukuran,
+      decoration: BoxDecoration(
+        color: warna.withValues(alpha: 0.16),
+        borderRadius: BorderRadius.circular(ukuran * 0.32),
+      ),
       child: Icon(
         ikonKategori[kategori.ikon] ?? Icons.category,
         color: warna,

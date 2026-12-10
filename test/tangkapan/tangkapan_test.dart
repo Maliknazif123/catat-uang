@@ -1,0 +1,110 @@
+// Membuat gambar tangkapan layar untuk pratinjau desain:
+//   flutter test --run-skipped test/tangkapan --update-goldens
+@Tags(['tangkapan'])
+library;
+
+import 'dart:io';
+
+import 'package:catat_uang/app.dart';
+import 'package:catat_uang/core/database/app_database.dart';
+import 'package:catat_uang/core/providers.dart';
+import 'package:catat_uang/features/pengingat/data/pengingat_service.dart';
+import 'package:drift/drift.dart' show DatabaseConnection, Value;
+import 'package:drift/native.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:material_ui/material_ui.dart';
+
+class _PengingatPalsu extends PengingatService {
+  @override
+  Future<void> jadwalkanUlang(List<TagihanData> tagihan, {required bool aktif}) async {}
+}
+
+Future<void> _muatFont() async {
+  final loader = FontLoader('PlusJakartaSans');
+  for (final w in ['Regular', 'Medium', 'SemiBold', 'Bold']) {
+    loader.addFont(Future.value(ByteData.sublistView(
+        File('assets/fonts/PlusJakartaSans-$w.ttf').readAsBytesSync())));
+  }
+  await loader.load();
+  // Ikon material
+  final root = Platform.environment['FLUTTER_ROOT'] ?? '/home/user/flutter';
+  final ikon = FontLoader('MaterialIcons')
+    ..addFont(Future.value(ByteData.sublistView(File(
+            '$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf')
+        .readAsBytesSync())));
+  await ikon.load();
+}
+
+Future<void> _isiContoh(AppDatabase db) async {
+  final s = DateTime.now();
+  final k = {for (final x in await db.select(db.kategori).get()) '${x.nama}-${x.jenis.name}': x.id};
+  Future<void> t(String kat, int n, int hari, {bool masuk = false, String c = ''}) =>
+      db.into(db.transaksi).insert(TransaksiCompanion.insert(
+          jenis: masuk ? JenisTransaksi.pemasukan : JenisTransaksi.pengeluaran,
+          nominal: n,
+          kategoriId: k['$kat-${masuk ? 'pemasukan' : 'pengeluaran'}']!,
+          catatan: Value(c),
+          tanggal: DateTime(s.year, s.month, hari, 12)));
+  await t('Gaji', 8500000, 1, masuk: true, c: 'Gaji bulanan');
+  await t('Makan', 45000, 2);
+  await t('Transport', 120000, 3);
+  await t('Belanja', 650000, 6, c: 'Belanja bulanan');
+  await t('Makan', 380000, 9);
+  await t('Tagihan', 420000, 10, c: 'Listrik');
+  await t('Makan', 260000, s.day.clamp(1, 28));
+  await t('Transport', 90000, s.day.clamp(1, 28));
+  await db.into(db.anggaran).insert(AnggaranCompanion.insert(kategoriId: Value(k['Makan-pengeluaran']!), nominal: 800000));
+  await db.into(db.anggaran).insert(AnggaranCompanion.insert(kategoriId: Value(k['Belanja-pengeluaran']!), nominal: 1500000));
+  await db.into(db.tagihan).insert(TagihanCompanion.insert(
+      nama: 'Cicilan motor', nominal: 750000, kategoriId: k['Cicilan-pengeluaran']!,
+      jatuhTempo: DateTime(s.year, s.month, s.day + 2), hariAcuan: (s.day + 2).clamp(1, 28),
+      perulangan: Perulangan.bulanan, tenorTotal: const Value(12), tenorDibayar: const Value(3)));
+  await db.into(db.tagihan).insert(TagihanCompanion.insert(
+      nama: 'Internet', nominal: 330000, kategoriId: k['Tagihan-pengeluaran']!,
+      jatuhTempo: DateTime(s.year, s.month, s.day + 9), hariAcuan: 20, perulangan: Perulangan.bulanan));
+}
+
+void main() {
+  setUpAll(() async {
+    await initializeDateFormatting('id_ID');
+  });
+
+  for (final gelap in [false, true]) {
+    for (final (nama, tab) in [('beranda', 0), ('catatan', 1), ('tagihan', 2), ('anggaran', 3)]) {
+      testWidgets('$nama ${gelap ? 'gelap' : 'terang'}', (tester) async {
+        await tester.runAsync(_muatFont);
+        tester.view.physicalSize = const Size(1080, 2340);
+        tester.view.devicePixelRatio = 2.75;
+        addTearDown(tester.view.reset);
+        final db = AppDatabase.untukTes(DatabaseConnection(NativeDatabase.memory(), closeStreamsSynchronously: true));
+        addTearDown(db.close);
+        await tester.runAsync(() async {
+          await _isiContoh(db);
+          if (gelap) {
+            await db.into(db.pengaturan).insert(PengaturanCompanion.insert(kunci: 'tema', nilai: 'dark'));
+          }
+          await tester.pumpWidget(ProviderScope(
+            overrides: [
+              databaseProvider.overrideWithValue(db),
+              pengingatServiceProvider.overrideWithValue(_PengingatPalsu()),
+            ],
+            child: const CatatUangApp(),
+          ));
+          await Future<void>.delayed(const Duration(milliseconds: 300));
+        });
+        await tester.pumpAndSettle();
+        if (tab > 0) {
+          await tester.tap(find.byType(NavigationDestination).at(tab));
+          await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
+          await tester.pumpAndSettle();
+        }
+        await expectLater(find.byType(CatatUangApp),
+            matchesGoldenFile('gambar/$nama-${gelap ? 'gelap' : 'terang'}.png'));
+        await tester.pumpWidget(const SizedBox());
+      });
+    }
+  }
+}

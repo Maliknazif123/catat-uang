@@ -13,7 +13,7 @@ export 'tables.dart';
 
 part 'app_database.g.dart';
 
-@DriftDatabase(tables: [Kategori, Transaksi, Tagihan, Pengaturan])
+@DriftDatabase(tables: [Kategori, Transaksi, Tagihan, Pengaturan, Anggaran])
 class AppDatabase extends _$AppDatabase {
   /// Database sungguhan, disimpan di memori HP sebagai file catat_uang.sqlite.
   AppDatabase() : super(driftDatabase(name: namaFile));
@@ -26,13 +26,20 @@ class AppDatabase extends _$AppDatabase {
   /// Naikkan angka ini setiap kali struktur tabel berubah, lalu tambahkan
   /// langkah perpindahan di [migration].
   @override
-  int get schemaVersion => 1;
+  ///
+  /// Riwayat versi:
+  /// 1 = awal (kategori, transaksi, tagihan, pengaturan)
+  /// 2 = tambah tabel anggaran
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
         onCreate: (m) async {
           await m.createAll();
           await _isiKategoriBawaan();
+        },
+        onUpgrade: (m, dari, ke) async {
+          if (dari < 2) await m.createTable(anggaran);
         },
         beforeOpen: (details) async {
           await customStatement('PRAGMA foreign_keys = ON');

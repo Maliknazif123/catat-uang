@@ -11,6 +11,7 @@ import '../../../core/database/app_database.dart';
 import '../../../core/format/rupiah.dart';
 import '../../../core/format/tanggal.dart';
 import '../../../core/widgets/ikon_kategori.dart';
+import '../../anggaran/data/anggaran_repository.dart';
 import '../../kategori/data/kategori_repository.dart';
 import '../../kategori/ui/form_kategori_dialog.dart';
 import '../../pengaturan/data/pengaturan_repository.dart';
@@ -98,7 +99,15 @@ class _FormTransaksiSheetState extends ConsumerState<FormTransaksiSheet> {
     if (hasil != null) {
       // Simpan jam sekarang supaya urutan catatan di hari yang sama tetap rapi.
       final j = _modeUbah ? _tanggal : DateTime.now();
-      setState(() => _tanggal = DateTime(hasil.year, hasil.month, hasil.day, j.hour, j.minute));
+      setState(
+        () => _tanggal = DateTime(
+          hasil.year,
+          hasil.month,
+          hasil.day,
+          j.hour,
+          j.minute,
+        ),
+      );
     }
   }
 
@@ -129,25 +138,42 @@ class _FormTransaksiSheetState extends ConsumerState<FormTransaksiSheet> {
         tanggal: _tanggal,
       );
     } else {
-      await repo.ubah(a.copyWith(
-        jenis: _jenis,
-        nominal: nominal,
-        kategoriId: _kategoriId,
-        catatan: _catatan.text.trim(),
-        tanggal: _tanggal,
-      ));
+      await repo.ubah(
+        a.copyWith(
+          jenis: _jenis,
+          nominal: nominal,
+          kategoriId: _kategoriId,
+          catatan: _catatan.text.trim(),
+          tanggal: _tanggal,
+        ),
+      );
     }
-    await ref.read(pengaturanRepositoryProvider).simpan(
+    await ref
+        .read(pengaturanRepositoryProvider)
+        .simpan(
           PengaturanRepository.kunciKategoriTerakhir(_jenis),
           '$_kategoriId',
         );
-    if (mounted) Navigator.of(context).pop();
+    if (!mounted) return;
+    // Ambil yang dibutuhkan sebelum lembar ditutup.
+    final messenger = ScaffoldMessenger.of(context);
+    final anggaranRepo = ref.read(anggaranRepositoryProvider);
+    Navigator.of(context).pop();
+    if (_jenis == JenisTransaksi.pengeluaran) {
+      await peringatkanAnggaran(
+        messenger,
+        anggaranRepo,
+        kategoriId: _kategoriId!,
+        bulan: DateTime(_tanggal.year, _tanggal.month),
+      );
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final tema = Theme.of(context);
-    final semua = ref.watch(semuaKategoriProvider).value ?? const <KategoriData>[];
+    final semua =
+        ref.watch(semuaKategoriProvider).value ?? const <KategoriData>[];
     final daftar = semua.where((k) => k.jenis == _jenis).toList();
 
     return Padding(
@@ -159,8 +185,10 @@ class _FormTransaksiSheetState extends ConsumerState<FormTransaksiSheet> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(_modeUbah ? 'Ubah catatan' : 'Catatan baru',
-                style: tema.textTheme.titleLarge),
+            Text(
+              _modeUbah ? 'Ubah catatan' : 'Catatan baru',
+              style: tema.textTheme.titleLarge,
+            ),
             const SizedBox(height: 16),
             SegmentedButton<JenisTransaksi>(
               segments: const [
@@ -205,8 +233,10 @@ class _FormTransaksiSheetState extends ConsumerState<FormTransaksiSheet> {
               children: [
                 for (final k in daftar)
                   ChoiceChip(
-                    avatar: Icon(ikonKategori[k.ikon] ?? Icons.category,
-                        color: Color(k.warna)),
+                    avatar: Icon(
+                      ikonKategori[k.ikon] ?? Icons.category,
+                      color: Color(k.warna),
+                    ),
                     label: Text(k.nama),
                     selected: _kategoriId == k.id,
                     showCheckmark: false,
@@ -246,12 +276,17 @@ class _FormTransaksiSheetState extends ConsumerState<FormTransaksiSheet> {
             ),
             if (_pesanError != null) ...[
               const SizedBox(height: 8),
-              Text(_pesanError!, style: TextStyle(color: tema.colorScheme.error)),
+              Text(
+                _pesanError!,
+                style: TextStyle(color: tema.colorScheme.error),
+              ),
             ],
             const SizedBox(height: 16),
             FilledButton(
               onPressed: _menyimpan ? null : _simpan,
-              style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
+              style: FilledButton.styleFrom(
+                minimumSize: const Size.fromHeight(52),
+              ),
               child: const Text('Simpan'),
             ),
           ],
@@ -261,3 +296,31 @@ class _FormTransaksiSheetState extends ConsumerState<FormTransaksiSheet> {
   }
 }
 
+/// Memberi peringatan kalau anggaran kategori ini hampir habis atau terlampaui.
+Future<void> peringatkanAnggaran(
+  ScaffoldMessengerState messenger,
+  AnggaranRepository repo, {
+  required int kategoriId,
+  required DateTime bulan,
+}) async {
+  final status = await repo.statusKategori(kategoriId, bulan);
+  if (status == null || status.level == LevelAnggaran.aman) return;
+  final persen = (status.persen * 100).round();
+  final pesan = status.level == LevelAnggaran.terlampaui
+      ? 'Anggaran ${status.kategori.nama} terlampaui ($persen%)'
+      : 'Anggaran ${status.kategori.nama} hampir habis ($persen%). Sisa ${rupiah(status.sisa)}';
+  messenger
+    ..hideCurrentSnackBar()
+    ..showSnackBar(
+      SnackBar(
+        content: Row(
+          children: [
+            const Icon(Icons.warning_amber_rounded, color: Colors.orange),
+            const SizedBox(width: 12),
+            Expanded(child: Text(pesan)),
+          ],
+        ),
+        duration: const Duration(seconds: 5),
+      ),
+    );
+}

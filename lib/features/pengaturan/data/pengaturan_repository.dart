@@ -46,3 +46,9 @@ final pengingatAktifProvider = StreamProvider<bool>((ref) => ref
     .watch(pengaturanRepositoryProvider)
     .pantau(PengaturanRepository.kunciPengingat)
     .map((nilai) => nilai != 'false'));
+
+/// Apakah nominal di kartu saldo disembunyikan (ikon mata).
+final sembunyikanSaldoProvider = StreamProvider<bool>((ref) => ref
+    .watch(pengaturanRepositoryProvider)
+    .pantau(PengaturanRepository.kunciSembunyikanSaldo)
+    .map((nilai) => nilai == 'true'));

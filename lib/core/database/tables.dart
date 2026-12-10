@@ -82,3 +82,15 @@ class Pengaturan extends Table {
   @override
   Set<Column> get primaryKey => {kunci};
 }
+
+/// Batas belanja bulanan per kategori pengeluaran.
+/// Berlaku sama setiap bulan sampai diubah.
+class Anggaran extends Table {
+  IntColumn get kategoriId => integer().references(Kategori, #id, onDelete: KeyAction.cascade)();
+
+  /// Batas per bulan dalam Rupiah.
+  IntColumn get nominal => integer()();
+
+  @override
+  Set<Column> get primaryKey => {kategoriId};
+}

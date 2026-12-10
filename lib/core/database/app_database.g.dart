@@ -1849,6 +1849,213 @@ class PengaturanCompanion extends UpdateCompanion<PengaturanData> {
   }
 }
 
+class $AnggaranTable extends Anggaran
+    with TableInfo<$AnggaranTable, AnggaranData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AnggaranTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _kategoriIdMeta = const VerificationMeta(
+    'kategoriId',
+  );
+  @override
+  late final GeneratedColumn<int> kategoriId = GeneratedColumn<int>(
+    'kategori_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES kategori (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _nominalMeta = const VerificationMeta(
+    'nominal',
+  );
+  @override
+  late final GeneratedColumn<int> nominal = GeneratedColumn<int>(
+    'nominal',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [kategoriId, nominal];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'anggaran';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<AnggaranData> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('kategori_id')) {
+      context.handle(
+        _kategoriIdMeta,
+        kategoriId.isAcceptableOrUnknown(data['kategori_id']!, _kategoriIdMeta),
+      );
+    }
+    if (data.containsKey('nominal')) {
+      context.handle(
+        _nominalMeta,
+        nominal.isAcceptableOrUnknown(data['nominal']!, _nominalMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nominalMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {kategoriId};
+  @override
+  AnggaranData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AnggaranData(
+      kategoriId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}kategori_id'],
+      )!,
+      nominal: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}nominal'],
+      )!,
+    );
+  }
+
+  @override
+  $AnggaranTable createAlias(String alias) {
+    return $AnggaranTable(attachedDatabase, alias);
+  }
+}
+
+class AnggaranData extends DataClass implements Insertable<AnggaranData> {
+  final int kategoriId;
+
+  /// Batas per bulan dalam Rupiah.
+  final int nominal;
+  const AnggaranData({required this.kategoriId, required this.nominal});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['kategori_id'] = Variable<int>(kategoriId);
+    map['nominal'] = Variable<int>(nominal);
+    return map;
+  }
+
+  AnggaranCompanion toCompanion(bool nullToAbsent) {
+    return AnggaranCompanion(
+      kategoriId: Value(kategoriId),
+      nominal: Value(nominal),
+    );
+  }
+
+  factory AnggaranData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AnggaranData(
+      kategoriId: serializer.fromJson<int>(json['kategoriId']),
+      nominal: serializer.fromJson<int>(json['nominal']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'kategoriId': serializer.toJson<int>(kategoriId),
+      'nominal': serializer.toJson<int>(nominal),
+    };
+  }
+
+  AnggaranData copyWith({int? kategoriId, int? nominal}) => AnggaranData(
+    kategoriId: kategoriId ?? this.kategoriId,
+    nominal: nominal ?? this.nominal,
+  );
+  AnggaranData copyWithCompanion(AnggaranCompanion data) {
+    return AnggaranData(
+      kategoriId: data.kategoriId.present
+          ? data.kategoriId.value
+          : this.kategoriId,
+      nominal: data.nominal.present ? data.nominal.value : this.nominal,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AnggaranData(')
+          ..write('kategoriId: $kategoriId, ')
+          ..write('nominal: $nominal')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(kategoriId, nominal);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AnggaranData &&
+          other.kategoriId == this.kategoriId &&
+          other.nominal == this.nominal);
+}
+
+class AnggaranCompanion extends UpdateCompanion<AnggaranData> {
+  final Value<int> kategoriId;
+  final Value<int> nominal;
+  const AnggaranCompanion({
+    this.kategoriId = const Value.absent(),
+    this.nominal = const Value.absent(),
+  });
+  AnggaranCompanion.insert({
+    this.kategoriId = const Value.absent(),
+    required int nominal,
+  }) : nominal = Value(nominal);
+  static Insertable<AnggaranData> custom({
+    Expression<int>? kategoriId,
+    Expression<int>? nominal,
+  }) {
+    return RawValuesInsertable({
+      if (kategoriId != null) 'kategori_id': kategoriId,
+      if (nominal != null) 'nominal': nominal,
+    });
+  }
+
+  AnggaranCompanion copyWith({Value<int>? kategoriId, Value<int>? nominal}) {
+    return AnggaranCompanion(
+      kategoriId: kategoriId ?? this.kategoriId,
+      nominal: nominal ?? this.nominal,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (kategoriId.present) {
+      map['kategori_id'] = Variable<int>(kategoriId.value);
+    }
+    if (nominal.present) {
+      map['nominal'] = Variable<int>(nominal.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AnggaranCompanion(')
+          ..write('kategoriId: $kategoriId, ')
+          ..write('nominal: $nominal')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -1856,6 +2063,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $TransaksiTable transaksi = $TransaksiTable(this);
   late final $TagihanTable tagihan = $TagihanTable(this);
   late final $PengaturanTable pengaturan = $PengaturanTable(this);
+  late final $AnggaranTable anggaran = $AnggaranTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -1865,7 +2073,18 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     transaksi,
     tagihan,
     pengaturan,
+    anggaran,
   ];
+  @override
+  StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'kategori',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('anggaran', kind: UpdateKind.delete)],
+    ),
+  ]);
 }
 
 typedef $$KategoriTableCreateCompanionBuilder = KategoriCompanion Function({
@@ -1922,6 +2141,24 @@ final class $$KategoriTableReferences
     ).filter((f) => f.kategoriId.id.sqlEquals($_itemColumn<int>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_tagihanRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$AnggaranTable, List<AnggaranData>>
+  _anggaranRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.anggaran,
+    aliasName: 'kategori__id__anggaran__kategori_id',
+  );
+
+  $$AnggaranTableProcessedTableManager get anggaranRefs {
+    final manager = $$AnggaranTableTableManager(
+      $_db,
+      $_db.anggaran,
+    ).filter((f) => f.kategoriId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_anggaranRefsTable($_db));
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
     );
@@ -2014,6 +2251,31 @@ class $$KategoriTableFilterComposer
           }) => $$TagihanTableFilterComposer(
             $db: $db,
             $table: $db.tagihan,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> anggaranRefs(
+    Expression<bool> Function($$AnggaranTableFilterComposer f) f,
+  ) {
+    final $$AnggaranTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.anggaran,
+      getReferencedColumn: (t) => t.kategoriId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AnggaranTableFilterComposer(
+            $db: $db,
+            $table: $db.anggaran,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -2148,6 +2410,31 @@ class $$KategoriTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> anggaranRefs<T extends Object>(
+    Expression<T> Function($$AnggaranTableAnnotationComposer a) f,
+  ) {
+    final $$AnggaranTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.anggaran,
+      getReferencedColumn: (t) => t.kategoriId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AnggaranTableAnnotationComposer(
+            $db: $db,
+            $table: $db.anggaran,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$KategoriTableTableManager
@@ -2163,7 +2450,11 @@ class $$KategoriTableTableManager
           $$KategoriTableUpdateCompanionBuilder,
           (KategoriData, $$KategoriTableReferences),
           KategoriData,
-          PrefetchHooks Function({bool transaksiRefs, bool tagihanRefs})
+          PrefetchHooks Function({
+            bool transaksiRefs,
+            bool tagihanRefs,
+            bool anggaranRefs,
+          })
         > {
   $$KategoriTableTableManager(_$AppDatabase db, $KategoriTable table)
     : super(
@@ -2221,12 +2512,17 @@ class $$KategoriTableTableManager
               )
               .toList(),
           prefetchHooksCallback:
-              ({transaksiRefs = false, tagihanRefs = false}) {
+              ({
+                transaksiRefs = false,
+                tagihanRefs = false,
+                anggaranRefs = false,
+              }) {
                 return PrefetchHooks(
                   db: db,
                   explicitlyWatchedTables: [
                     if (transaksiRefs) db.transaksi,
                     if (tagihanRefs) db.tagihan,
+                    if (anggaranRefs) db.anggaran,
                   ],
                   addJoins: null,
                   getPrefetchedDataCallback: (items) async {
@@ -2271,6 +2567,26 @@ class $$KategoriTableTableManager
                           referencedColumn: 'kategori_id',
                           typedResults: items,
                         ),
+                      if (anggaranRefs)
+                        await $_getPrefetchedDataByColumns<
+                          KategoriData,
+                          $KategoriTable,
+                          AnggaranData,
+                          $AnggaranTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$KategoriTableReferences
+                              ._anggaranRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$KategoriTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).anggaranRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'kategori_id',
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -2291,7 +2607,11 @@ typedef $$KategoriTableProcessedTableManager =
       $$KategoriTableUpdateCompanionBuilder,
       (KategoriData, $$KategoriTableReferences),
       KategoriData,
-      PrefetchHooks Function({bool transaksiRefs, bool tagihanRefs})
+      PrefetchHooks Function({
+        bool transaksiRefs,
+        bool tagihanRefs,
+        bool anggaranRefs,
+      })
     >;
 typedef $$TransaksiTableCreateCompanionBuilder = TransaksiCompanion Function({
   Value<int> id,
@@ -3236,6 +3556,252 @@ typedef $$PengaturanTableProcessedTableManager =
       PengaturanData,
       PrefetchHooks Function()
     >;
+typedef $$AnggaranTableCreateCompanionBuilder = AnggaranCompanion Function({
+  Value<int> kategoriId,
+  required int nominal,
+});
+typedef $$AnggaranTableUpdateCompanionBuilder = AnggaranCompanion Function({
+  Value<int> kategoriId,
+  Value<int> nominal,
+});
+
+final class $$AnggaranTableReferences
+    extends BaseReferences<_$AppDatabase, $AnggaranTable, AnggaranData> {
+  $$AnggaranTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $KategoriTable _kategoriIdTable(_$AppDatabase db) =>
+      db.kategori.createAlias('anggaran__kategori_id__kategori__id');
+
+  $$KategoriTableProcessedTableManager get kategoriId {
+    final $_column = $_itemColumn<int>('kategori_id')!;
+
+    final manager = $$KategoriTableTableManager(
+      $_db,
+      $_db.kategori,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_kategoriIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$AnggaranTableFilterComposer
+    extends Composer<_$AppDatabase, $AnggaranTable> {
+  $$AnggaranTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get nominal => $composableBuilder(
+    column: $table.nominal,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$KategoriTableFilterComposer get kategoriId {
+    final $$KategoriTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.kategoriId,
+      referencedTable: $db.kategori,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$KategoriTableFilterComposer(
+            $db: $db,
+            $table: $db.kategori,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$AnggaranTableOrderingComposer
+    extends Composer<_$AppDatabase, $AnggaranTable> {
+  $$AnggaranTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get nominal => $composableBuilder(
+    column: $table.nominal,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$KategoriTableOrderingComposer get kategoriId {
+    final $$KategoriTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.kategoriId,
+      referencedTable: $db.kategori,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$KategoriTableOrderingComposer(
+            $db: $db,
+            $table: $db.kategori,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$AnggaranTableAnnotationComposer
+    extends Composer<_$AppDatabase, $AnggaranTable> {
+  $$AnggaranTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get nominal =>
+      $composableBuilder(column: $table.nominal, builder: (column) => column);
+
+  $$KategoriTableAnnotationComposer get kategoriId {
+    final $$KategoriTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.kategoriId,
+      referencedTable: $db.kategori,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$KategoriTableAnnotationComposer(
+            $db: $db,
+            $table: $db.kategori,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$AnggaranTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $AnggaranTable,
+          AnggaranData,
+          $$AnggaranTableFilterComposer,
+          $$AnggaranTableOrderingComposer,
+          $$AnggaranTableAnnotationComposer,
+          $$AnggaranTableCreateCompanionBuilder,
+          $$AnggaranTableUpdateCompanionBuilder,
+          (AnggaranData, $$AnggaranTableReferences),
+          AnggaranData,
+          PrefetchHooks Function({bool kategoriId})
+        > {
+  $$AnggaranTableTableManager(_$AppDatabase db, $AnggaranTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$AnggaranTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$AnggaranTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$AnggaranTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<int> kategoriId = const Value.absent(),
+            Value<int> nominal = const Value.absent(),
+          }) => AnggaranCompanion(kategoriId: kategoriId, nominal: nominal),
+          createCompanionCallback:
+              ({
+                Value<int> kategoriId = const Value.absent(),
+                required int nominal,
+              }) => AnggaranCompanion.insert(
+                kategoriId: kategoriId,
+                nominal: nominal,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$AnggaranTable, AnggaranData>(table),
+                  $$AnggaranTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({kategoriId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (kategoriId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.kategoriId,
+                        referencedTable: $$AnggaranTableReferences
+                            ._kategoriIdTable(db),
+                        referencedColumn: $$AnggaranTableReferences
+                            ._kategoriIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$AnggaranTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $AnggaranTable,
+      AnggaranData,
+      $$AnggaranTableFilterComposer,
+      $$AnggaranTableOrderingComposer,
+      $$AnggaranTableAnnotationComposer,
+      $$AnggaranTableCreateCompanionBuilder,
+      $$AnggaranTableUpdateCompanionBuilder,
+      (AnggaranData, $$AnggaranTableReferences),
+      AnggaranData,
+      PrefetchHooks Function({bool kategoriId})
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -3248,4 +3814,6 @@ class $AppDatabaseManager {
       $$TagihanTableTableManager(_db, _db.tagihan);
   $$PengaturanTableTableManager get pengaturan =>
       $$PengaturanTableTableManager(_db, _db.pengaturan);
+  $$AnggaranTableTableManager get anggaran =>
+      $$AnggaranTableTableManager(_db, _db.anggaran);
 }
