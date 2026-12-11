@@ -137,13 +137,18 @@ class GridKategori extends StatelessWidget {
       );
     }
 
-    return GridView.count(
-      crossAxisCount: 4,
+    // Tinggi kotak ikut ukuran huruf HP, supaya nama kategori tidak terpotong.
+    final tinggiLabel = MediaQuery.textScalerOf(context).scale(tema.textTheme.labelMedium?.fontSize ?? 12) * 1.45;
+    return GridView(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
-      mainAxisSpacing: 4,
-      crossAxisSpacing: 4,
-      childAspectRatio: 0.95,
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 4,
+        mainAxisSpacing: 4,
+        crossAxisSpacing: 4,
+        // padding 16 + garis tepi 4 + ikon 44 + jarak 6 + label
+        mainAxisExtent: 70 + tinggiLabel,
+      ),
       children: [
         for (final k in daftar)
           kotak(

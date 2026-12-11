@@ -38,6 +38,9 @@ class BerandaPage extends ConsumerWidget {
     final transaksi = ref.watch(transaksiBulanProvider(bulan)).value ?? const [];
     final tagihan = ref.watch(tagihanAktifProvider).value ?? const [];
     final peringatan = ref.watch(statusAnggaranProvider).where((s) => s.level != LevelAnggaran.aman).toList();
+    // Pengguna baru: belum ada catatan sama sekali (bukan sekadar bulan ini).
+    final tercatat = ref.watch(tanggalTercatatProvider);
+    final penggunaBaru = tercatat.hasValue && tercatat.value!.isEmpty && transaksi.isEmpty;
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
       // Ikon status bar putih di atas header berwarna.
@@ -61,16 +64,20 @@ class BerandaPage extends ConsumerWidget {
                       const SizedBox(height: 10),
                     ],
                   ],
-                  const SizedBox(height: 20),
-                  _Judul(
-                    'Ke mana uangmu pergi?',
-                    aksi: 'Rekap',
-                    onAksi: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const RekapPage())),
-                  ),
-                  GrafikKategori(transaksi: transaksi),
-                  const SizedBox(height: 20),
-                  const _Judul('Pengeluaran per minggu'),
-                  GrafikMingguan(transaksi: transaksi, bulan: bulan),
+                  if (penggunaBaru) ...[const SizedBox(height: 20), const KartuMulai()],
+                  // Grafik baru ditampilkan setelah ada catatan pertama.
+                  if (!penggunaBaru) ...[
+                    const SizedBox(height: 20),
+                    _Judul(
+                      'Ke mana uangmu pergi?',
+                      aksi: 'Rekap',
+                      onAksi: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const RekapPage())),
+                    ),
+                    GrafikKategori(transaksi: transaksi),
+                    const SizedBox(height: 20),
+                    const _Judul('Pengeluaran per minggu'),
+                    GrafikMingguan(transaksi: transaksi, bulan: bulan),
+                  ],
                   const SizedBox(height: 20),
                   _Judul('Tagihan terdekat', aksi: tagihan.isEmpty ? null : 'Lihat semua', onAksi: keTagihan),
                   if (tagihan.isEmpty)
@@ -109,8 +116,8 @@ class _Judul extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
-      child: SizedBox(
-        height: 36,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 36),
         child: Row(
           children: [
             Expanded(child: Text(teks, style: Theme.of(context).textTheme.titleMedium)),
@@ -153,6 +160,7 @@ class HeaderBeranda extends ConsumerWidget {
       sudahMencatatHariIni: tanggal.any((t) => hariSaja(t) == hariSaja(sekarang)),
       sekarang: sekarang,
       cuaca: cuacaDiketahui,
+      penggunaBaru: ref.watch(tanggalTercatatProvider).value?.isEmpty ?? false,
     );
     final perubahan = bulanLalu == null
         ? null
@@ -336,6 +344,44 @@ class _Pil extends StatelessWidget {
                   ),
                 ],
               ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Ajakan untuk pengguna yang belum pernah mencatat.
+class KartuMulai extends StatelessWidget {
+  const KartuMulai({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final tema = Theme.of(context);
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 24, 20, 20),
+        child: Column(
+          children: [
+            const Koko(ukuran: 88),
+            const SizedBox(height: 14),
+            Text(
+              'Yuk catat pengeluaran pertamamu!',
+              textAlign: TextAlign.center,
+              style: tema.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              'Cukup 3 ketukan: isi nominal, pilih kategori, simpan. Grafik dan rekap akan muncul di sini.',
+              textAlign: TextAlign.center,
+              style: tema.textTheme.bodyMedium?.copyWith(color: tema.colorScheme.onSurfaceVariant),
+            ),
+            const SizedBox(height: 16),
+            FilledButton.icon(
+              onPressed: () => bukaFormTransaksi(context),
+              icon: const Icon(Icons.add_rounded),
+              label: const Text('Catat sekarang'),
             ),
           ],
         ),

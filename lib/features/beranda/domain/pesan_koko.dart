@@ -33,8 +33,15 @@ PesanKoko tentukanPesanKoko({
   required bool sudahMencatatHariIni,
   required DateTime sekarang,
   Cuaca? cuaca,
+  bool penggunaBaru = false,
 }) {
   final waktu = waktuHari(sekarang);
+  if (penggunaBaru && anggaran.isEmpty && tagihanAktif.isEmpty) {
+    return const PesanKoko(
+      EkspresiKoko.senang,
+      'Halo, aku Koko! Yuk mulai catat bareng 👋',
+    ).pakai(aksesoriKoko(waktu, cuaca));
+  }
   return _pesanUtama(
     anggaran,
     tagihanAktif,

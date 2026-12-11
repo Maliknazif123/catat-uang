@@ -11,6 +11,7 @@ import '../../../core/database/app_database.dart';
 import '../../../core/format/rupiah.dart';
 import '../../../core/format/tanggal.dart';
 import '../../../core/widgets/ikon_kategori.dart';
+import '../../../core/widgets/rayakan.dart';
 import '../../anggaran/data/anggaran_repository.dart';
 import '../../kategori/data/kategori_repository.dart';
 import '../../kategori/ui/form_kategori_dialog.dart';
@@ -175,12 +176,15 @@ class _FormTransaksiSheetState extends ConsumerState<FormTransaksiSheet> {
     final messenger = ScaffoldMessenger.of(context);
     final anggaranRepo = ref.read(anggaranRepositoryProvider);
     final baru = widget.awal == null;
-    Navigator.of(context).pop();
-    messenger
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(content: Text(baru ? 'Tercatat! ✨' : 'Perubahan disimpan'), duration: const Duration(seconds: 2)),
-      );
+    final navigator = Navigator.of(context);
+    navigator.pop();
+    if (baru) {
+      rayakan(navigator.context, teks: 'Tercatat! ✨');
+    } else {
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(const SnackBar(content: Text('Perubahan disimpan'), duration: Duration(seconds: 2)));
+    }
     if (_jenis == JenisTransaksi.pengeluaran) {
       await peringatkanAnggaran(
         messenger,

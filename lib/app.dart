@@ -11,6 +11,7 @@ import 'features/beranda/ui/beranda_page.dart';
 import 'features/pengaturan/data/pengaturan_repository.dart';
 import 'features/pengingat/data/pengingat_service.dart';
 import 'features/pengaturan/ui/pengaturan_page.dart';
+import 'features/perkenalan/ui/perkenalan_page.dart';
 import 'features/tagihan/ui/tagihan_page.dart';
 import 'features/transaksi/ui/catatan_page.dart';
 import 'features/transaksi/ui/form_transaksi_sheet.dart';
@@ -31,7 +32,15 @@ class CatatUangApp extends ConsumerWidget {
       locale: const Locale('id', 'ID'),
       supportedLocales: const [Locale('id', 'ID')],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
-      home: const Kerangka(),
+      // Huruf HP boleh diperbesar sampai 1,5x. Lebih dari itu angka Rupiah
+      // dan nama kategori mulai terpotong di tengah kata.
+      builder: (context, child) => MediaQuery.withClampedTextScaling(maxScaleFactor: 1.5, child: child!),
+      home: switch (ref.watch(sudahKenalanProvider)) {
+        AsyncData(value: true) => const Kerangka(),
+        AsyncData(value: false) => const PerkenalanPage(),
+        AsyncError() => const Kerangka(),
+        _ => const Scaffold(), // masih memuat (sekejap)
+      },
     );
   }
 }

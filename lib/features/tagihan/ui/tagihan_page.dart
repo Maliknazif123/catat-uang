@@ -9,6 +9,7 @@ import '../../../core/format/tanggal.dart';
 import '../../../core/widgets/ikon_kategori.dart';
 import '../../../core/widgets/koko.dart';
 import '../../../core/widgets/kosong.dart';
+import '../../../core/widgets/rayakan.dart';
 import '../../kategori/data/kategori_repository.dart';
 import '../data/tagihan_repository.dart';
 import '../domain/jadwal.dart';
@@ -93,6 +94,13 @@ class KartuTagihan extends ConsumerWidget {
     final repo = ref.read(tagihanRepositoryProvider);
     final messenger = ScaffoldMessenger.of(context);
     final hasil = await repo.bayar(t);
+    if (context.mounted) {
+      rayakan(
+        context,
+        teks: hasil.lunas && t.tenorTotal != null ? 'Lunas! 🎉' : 'Sudah dibayar ✅',
+        meriah: hasil.lunas && t.tenorTotal != null,
+      );
+    }
     final pesan = hasil.lunas
         ? (t.tenorTotal != null ? 'Yeay, ${t.nama} lunas! 🎉' : '${t.nama} beres ✅')
         : 'Beres! Berikutnya ${tanggalPendek(hasil.sesudah.jatuhTempo)} ✅';
@@ -161,12 +169,20 @@ class KartuTagihan extends ConsumerWidget {
                 ),
               ],
               const SizedBox(height: 8),
-              Row(
+              Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 8,
+                runSpacing: 4,
                 children: [
-                  Icon(sisa < 0 ? Icons.warning_amber : Icons.schedule, size: 18, color: warnaStatus),
-                  const SizedBox(width: 4),
-                  Text(labelSisaHari(sisa), style: tema.textTheme.labelLarge?.copyWith(color: warnaStatus)),
-                  const Spacer(),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(sisa < 0 ? Icons.warning_amber : Icons.schedule, size: 18, color: warnaStatus),
+                      const SizedBox(width: 4),
+                      Text(labelSisaHari(sisa), style: tema.textTheme.labelLarge?.copyWith(color: warnaStatus)),
+                    ],
+                  ),
                   FilledButton.tonalIcon(
                     onPressed: () => _bayar(context, ref),
                     icon: const Icon(Icons.check),

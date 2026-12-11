@@ -61,9 +61,13 @@ class PengaturanPage extends ConsumerWidget {
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: SegmentedButton<ThemeMode>(
               segments: const [
-                ButtonSegment(value: ThemeMode.system, label: Text('Otomatis'), icon: Icon(Icons.brightness_auto)),
-                ButtonSegment(value: ThemeMode.light, label: Text('Terang'), icon: Icon(Icons.light_mode)),
-                ButtonSegment(value: ThemeMode.dark, label: Text('Gelap'), icon: Icon(Icons.dark_mode)),
+                ButtonSegment(
+                  value: ThemeMode.system,
+                  label: _LabelMuat('Otomatis'),
+                  icon: Icon(Icons.brightness_auto),
+                ),
+                ButtonSegment(value: ThemeMode.light, label: _LabelMuat('Terang'), icon: Icon(Icons.light_mode)),
+                ButtonSegment(value: ThemeMode.dark, label: _LabelMuat('Gelap'), icon: Icon(Icons.dark_mode)),
               ],
               selected: {mode},
               onSelectionChanged: (s) =>
@@ -140,4 +144,14 @@ class _PilihWarna extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// Label tombol yang mengecil sendiri kalau tidak muat (huruf HP besar),
+/// supaya kata tidak terpotong di tengah.
+class _LabelMuat extends StatelessWidget {
+  const _LabelMuat(this.teks);
+  final String teks;
+
+  @override
+  Widget build(BuildContext context) => FittedBox(fit: BoxFit.scaleDown, child: Text(teks, maxLines: 1));
 }

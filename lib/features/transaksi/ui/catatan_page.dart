@@ -135,16 +135,20 @@ class _Angka extends StatelessWidget {
   Widget build(BuildContext context) {
     final tema = Theme.of(context);
     return Expanded(
-      child: Column(
-        children: [
-          Text(label, style: tema.textTheme.labelMedium),
-          FittedBox(
-            child: Text(
-              rupiah(nilai),
-              style: tema.textTheme.titleSmall?.copyWith(color: warna, fontWeight: FontWeight.w600),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 4),
+        child: Column(
+          children: [
+            Text(label, style: tema.textTheme.labelMedium),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                rupiah(nilai),
+                style: tema.textTheme.titleSmall?.copyWith(color: warna, fontWeight: FontWeight.w600),
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

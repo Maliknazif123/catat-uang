@@ -12,6 +12,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// Lewati layar perkenalan.
+Future<void> sudahKenalan(AppDatabase db) =>
+    db.into(db.pengaturan).insert(PengaturanCompanion.insert(kunci: 'sudah_kenalan', nilai: 'true'));
+
 void main() {
   setUpAll(() => initializeDateFormatting('id_ID'));
 
@@ -20,6 +24,7 @@ void main() {
     addTearDown(db.close);
 
     await tester.runAsync(() async {
+      await sudahKenalan(db);
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
@@ -67,6 +72,8 @@ void main() {
     expect(find.text('Rp25.000'), findsWidgets);
 
     await tester.pumpWidget(const SizedBox());
+    // Beri waktu query database yang masih berjalan untuk selesai sebelum ditutup.
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
   });
 
   testWidgets('menghapus catatan dari layar ubah', (tester) async {
@@ -83,6 +90,7 @@ void main() {
               tanggal: DateTime.now(),
             ),
           );
+      await sudahKenalan(db);
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
@@ -123,6 +131,7 @@ void main() {
     final db = AppDatabase.untukTes(DatabaseConnection(NativeDatabase.memory(), closeStreamsSynchronously: true));
     addTearDown(db.close);
     await tester.runAsync(() async {
+      await sudahKenalan(db);
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
@@ -139,13 +148,49 @@ void main() {
     expect(find.text('Catatan baru'), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
   });
+
+  testWidgets('layar perkenalan muncul sekali, lalu masuk beranda', (tester) async {
+    final db = AppDatabase.untukTes(DatabaseConnection(NativeDatabase.memory(), closeStreamsSynchronously: true));
+    addTearDown(db.close);
+    final pengingat = PengingatPalsu();
+    await tester.runAsync(() async {
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            databaseProvider.overrideWithValue(db),
+            pengingatServiceProvider.overrideWithValue(pengingat),
+            animasiLatarProvider.overrideWithValue(false),
+          ],
+          child: const CatatUangApp(),
+        ),
+      );
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+    });
+    await tester.pumpAndSettle();
+    expect(find.text('Halo, aku Koko!'), findsOneWidget);
+    await tester.tap(find.text('Lanjut'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Lanjut'));
+    await tester.pumpAndSettle();
+    await tester.runAsync(() async {
+      await tester.tap(find.text('Nyalakan pengingat & mulai'));
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+    });
+    await tester.pumpAndSettle();
+    expect(pengingat.izinDiminta, isTrue);
+    // Pengguna baru: kartu ajakan catat pertama muncul di beranda.
+    expect(find.text('Yuk catat pengeluaran pertamamu!'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
 }
 
 /// Pengganti layanan notifikasi selama tes (tes tidak berjalan di HP sungguhan).
 class PengingatPalsu extends PengingatService {
+  bool izinDiminta = false;
+
   @override
   Future<void> jadwalkanUlang(List<TagihanData> tagihan, {required bool aktif}) async {}
 
   @override
-  Future<bool> mintaIzin() async => true;
+  Future<bool> mintaIzin() async => izinDiminta = true;
 }

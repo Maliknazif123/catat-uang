@@ -17,6 +17,7 @@ class PengaturanRepository {
   static const kunciSembunyikanSaldo = 'sembunyikan_saldo';
   static const kunciRingkasanDitutup = 'ringkasan_ditutup';
   static const kunciLatarCuaca = 'latar_cuaca';
+  static const kunciSudahKenalan = 'sudah_kenalan';
   static const kunciCuacaTerakhir = 'cuaca_terakhir';
   static String kunciKategoriTerakhir(JenisTransaksi j) => 'kategori_terakhir_${j.name}';
 
@@ -69,4 +70,10 @@ final temaWarnaProvider = StreamProvider<TemaWarna>(
 /// Latar beranda ikut cuaca (bawaan: mati, karena butuh izin lokasi).
 final latarCuacaAktifProvider = StreamProvider<bool>(
   (ref) => ref.watch(pengaturanRepositoryProvider).pantau(PengaturanRepository.kunciLatarCuaca).map((v) => v == 'true'),
+);
+
+/// Sudah melewati layar perkenalan? (null = masih memuat)
+final sudahKenalanProvider = StreamProvider<bool>(
+  (ref) =>
+      ref.watch(pengaturanRepositoryProvider).pantau(PengaturanRepository.kunciSudahKenalan).map((v) => v == 'true'),
 );

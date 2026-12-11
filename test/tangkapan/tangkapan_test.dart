@@ -112,6 +112,9 @@ void main() {
     String? warna,
     int? jam,
     Cuaca? cuaca,
+    double skalaHuruf = 1,
+    bool kenalan = true,
+    bool kosong = false,
     Future<void> Function(WidgetTester)? aksi,
   }) async {
     await tester.runAsync(_muatFont);
@@ -120,10 +123,15 @@ void main() {
     tester.view.physicalSize = const Size(1080, 2340);
     tester.view.devicePixelRatio = 2.75;
     addTearDown(tester.view.reset);
+    tester.platformDispatcher.textScaleFactorTestValue = skalaHuruf;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     final db = AppDatabase.untukTes(DatabaseConnection(NativeDatabase.memory(), closeStreamsSynchronously: true));
     addTearDown(db.close);
     await tester.runAsync(() async {
-      await _isiContoh(db);
+      if (!kosong) await _isiContoh(db);
+      if (kenalan) {
+        await db.into(db.pengaturan).insert(PengaturanCompanion.insert(kunci: 'sudah_kenalan', nilai: 'true'));
+      }
       if (gelap) {
         await db.into(db.pengaturan).insert(PengaturanCompanion.insert(kunci: 'tema', nilai: 'dark'));
       }
@@ -161,6 +169,7 @@ void main() {
     }
     await expectLater(find.byType(CatatUangApp), matchesGoldenFile('gambar/$berkas.png'));
     await tester.pumpWidget(const SizedBox());
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
   }
 
   for (final gelap in [false, true]) {
@@ -207,6 +216,61 @@ void main() {
     );
     await expectLater(find.byType(Row), matchesGoldenFile('gambar/koko-aksesori.png'));
   });
+
+  testWidgets('beranda pengguna baru', (tester) async {
+    await potret(tester, 'beranda-baru', kosong: true, jam: 9);
+  });
+  testWidgets('perkenalan', (tester) async {
+    await potret(tester, 'perkenalan-1', kenalan: false);
+  });
+  testWidgets('perkenalan halaman terakhir', (tester) async {
+    await potret(
+      tester,
+      'perkenalan-3',
+      kenalan: false,
+      aksi: (t) async {
+        await t.tap(find.text('Lanjut'));
+        await t.pumpAndSettle();
+        await t.tap(find.text('Lanjut'));
+      },
+    );
+  });
+
+  for (final skala in [1.5, 2.0]) {
+    for (final (nama, tab) in [('beranda', 0), ('catatan', 1), ('tagihan', 2), ('anggaran', 3), ('lainnya', 4)]) {
+      testWidgets('huruf besar $skala $nama', (tester) async {
+        await potret(
+          tester,
+          'huruf-$skala-$nama',
+          skalaHuruf: skala,
+          aksi: tab == 0 ? null : (t) => t.tap(find.byType(NavigationDestination).at(tab)),
+        );
+      });
+    }
+    testWidgets('huruf besar $skala form', (tester) async {
+      await potret(
+        tester,
+        'huruf-$skala-form',
+        skalaHuruf: skala,
+        aksi: (t) => t.tap(find.byType(FloatingActionButton)),
+      );
+    });
+    testWidgets('huruf besar $skala rekap', (tester) async {
+      await potret(
+        tester,
+        'huruf-$skala-rekap',
+        skalaHuruf: skala,
+        aksi: (t) async {
+          await t.scrollUntilVisible(find.text('Rekap'), 200);
+          await t.pumpAndSettle();
+          await t.tap(find.text('Rekap'));
+        },
+      );
+    });
+    testWidgets('huruf besar $skala perkenalan', (tester) async {
+      await potret(tester, 'huruf-$skala-perkenalan', skalaHuruf: skala, kenalan: false);
+    });
+  }
 
   testWidgets('beranda tema pink', (tester) async {
     await potret(tester, 'beranda-pink', warna: 'pink');
