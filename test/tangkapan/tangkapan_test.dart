@@ -115,13 +115,25 @@ void main() {
     double skalaHuruf = 1,
     bool kenalan = true,
     bool kosong = false,
+    bool pulau = false,
+    bool mendatar = false,
     Future<void> Function(WidgetTester)? aksi,
   }) async {
     await tester.runAsync(_muatFont);
     debugDisableShadows = false;
     addTearDown(() => debugDisableShadows = true);
-    tester.view.physicalSize = const Size(1080, 2340);
+    tester.view.physicalSize = mendatar ? const Size(2340, 1080) : const Size(1080, 2340);
     tester.view.devicePixelRatio = 2.75;
+    if (pulau || mendatar) {
+      // Meniru HP dengan dynamic island / poni kamera: 59 dp di sisi kamera.
+      final sisi = FakeViewPadding(
+        top: mendatar ? 24 * 2.75 : 59 * 2.75,
+        left: mendatar ? 59 * 2.75 : 0,
+        bottom: 24 * 2.75,
+      );
+      tester.view.padding = sisi;
+      tester.view.viewPadding = sisi;
+    }
     addTearDown(tester.view.reset);
     tester.platformDispatcher.textScaleFactorTestValue = skalaHuruf;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
@@ -294,5 +306,21 @@ void main() {
   });
   testWidgets('lainnya (pilih tema)', (tester) async {
     await potret(tester, 'lainnya', aksi: (t) => t.tap(find.byType(NavigationDestination).at(4)));
+  });
+  for (final (i, nama) in ['beranda', 'catatan', 'tagihan', 'anggaran', 'lainnya'].indexed) {
+    testWidgets('ruang aman dynamic island: $nama', (tester) async {
+      await potret(tester, 'pulau-$nama', pulau: true,
+          aksi: (t) => t.tap(find.byType(NavigationDestination).at(i)));
+    });
+    testWidgets('ruang aman mendatar: $nama', (tester) async {
+      await potret(tester, 'mendatar-$nama', mendatar: true,
+          aksi: (t) => t.tap(find.byType(NavigationDestination).at(i)));
+    });
+  }
+  testWidgets('ruang aman: perkenalan & form', (tester) async {
+    await potret(tester, 'pulau-perkenalan', pulau: true, kenalan: false);
+  });
+  testWidgets('ruang aman: form', (tester) async {
+    await potret(tester, 'pulau-form', pulau: true, aksi: (t) => t.tap(find.byType(FloatingActionButton)));
   });
 }

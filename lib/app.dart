@@ -37,7 +37,14 @@ class CatatUangApp extends ConsumerWidget {
       // dan nama kategori mulai terpotong di tengah kata.
       builder: (context, child) {
         final isi = MediaQuery.withClampedTextScaling(maxScaleFactor: 1.5, child: child!);
-        if (!kIsWeb) return isi;
+        if (!kIsWeb) {
+          // Saat HP dimiringkan, kamera / dynamic island ada di sisi kiri atau kanan.
+          // Geser isi supaya tidak tertutup. Atas & bawah sudah diurus AppBar dan menu bawah.
+          return ColoredBox(
+            color: Theme.of(context).scaffoldBackgroundColor,
+            child: SafeArea(top: false, bottom: false, child: isi),
+          );
+        }
         // Versi demo di browser: tampil seukuran HP di tengah layar.
         return ColoredBox(
           color: const Color(0xFF0E1413),
