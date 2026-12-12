@@ -110,6 +110,9 @@ class KartuTagihan extends ConsumerWidget {
         SnackBar(
           content: Text(pesan),
           action: SnackBarAction(label: 'Batalkan', onPressed: () => repo.batalkanBayar(hasil)),
+          // Tetap hilang sendiri walau ada tombol Batalkan.
+          duration: const Duration(seconds: 4),
+          persist: false,
         ),
       );
   }
@@ -169,26 +172,29 @@ class KartuTagihan extends ConsumerWidget {
                 ),
               ],
               const SizedBox(height: 8),
-              Wrap(
-                alignment: WrapAlignment.spaceBetween,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                spacing: 8,
-                runSpacing: 4,
-                children: [
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(sisa < 0 ? Icons.warning_amber : Icons.schedule, size: 18, color: warnaStatus),
-                      const SizedBox(width: 4),
-                      Text(labelSisaHari(sisa), style: tema.textTheme.labelLarge?.copyWith(color: warnaStatus)),
-                    ],
-                  ),
-                  FilledButton.tonalIcon(
-                    onPressed: () => _bayar(context, ref),
-                    icon: const Icon(Icons.check),
-                    label: const Text('Sudah bayar'),
-                  ),
-                ],
+              SizedBox(
+                width: double.infinity,
+                child: Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: 8,
+                  runSpacing: 4,
+                  children: [
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(sisa < 0 ? Icons.warning_amber : Icons.schedule, size: 18, color: warnaStatus),
+                        const SizedBox(width: 4),
+                        Text(labelSisaHari(sisa), style: tema.textTheme.labelLarge?.copyWith(color: warnaStatus)),
+                      ],
+                    ),
+                    FilledButton.tonalIcon(
+                      onPressed: () => _bayar(context, ref),
+                      icon: const Icon(Icons.check),
+                      label: const Text('Sudah bayar'),
+                    ),
+                  ],
+                ),
               ),
             ],
           ),

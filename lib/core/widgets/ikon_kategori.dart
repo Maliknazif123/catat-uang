@@ -6,6 +6,8 @@
 
 import 'package:material_ui/material_ui.dart';
 
+export '../theme/warna_kategori.dart';
+
 import '../database/app_database.dart';
 
 const Map<String, IconData> ikonKategori = {
@@ -40,22 +42,6 @@ const Map<String, IconData> ikonKategori = {
   'pakaian': Icons.checkroom_rounded,
   'liburan': Icons.beach_access_rounded,
 };
-
-/// Pilihan warna untuk kategori buatan sendiri.
-const List<int> warnaKategori = [
-  0xFFEF6C00,
-  0xFF1E88E5,
-  0xFF8E24AA,
-  0xFFE53935,
-  0xFF6D4C41,
-  0xFF2E7D32,
-  0xFF00897B,
-  0xFFF9A825,
-  0xFFD81B60,
-  0xFF3949AB,
-  0xFF546E7A,
-  0xFF757575,
-];
 
 /// Kotak bersudut bulat berwarna berisi ikon kategori.
 class IkonKategori extends StatelessWidget {

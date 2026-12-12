@@ -166,13 +166,16 @@ class KartuAnggaran extends StatelessWidget {
               LinearProgressIndicator(value: s.persen.clamp(0, 1), color: warna),
               const SizedBox(height: 6),
               // Wrap: kalau huruf HP besar, teks kanan turun ke baris berikutnya.
-              Wrap(
-                alignment: WrapAlignment.spaceBetween,
-                spacing: 8,
-                children: [
-                  Text(rupiah(s.terpakai), style: tema.textTheme.bodySmall),
-                  Text('dari ${rupiah(s.batas)}', style: tema.textTheme.bodySmall),
-                ],
+              SizedBox(
+                width: double.infinity,
+                child: Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  spacing: 8,
+                  children: [
+                    Text(rupiah(s.terpakai), style: tema.textTheme.bodySmall),
+                    Text('dari ${rupiah(s.batas)}', style: tema.textTheme.bodySmall),
+                  ],
+                ),
               ),
             ],
           ),

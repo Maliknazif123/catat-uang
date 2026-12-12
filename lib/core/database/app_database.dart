@@ -7,6 +7,7 @@
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 
+import '../theme/warna_kategori.dart';
 import 'tables.dart';
 
 export 'tables.dart';
@@ -43,8 +44,31 @@ class AppDatabase extends _$AppDatabase {
     },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
+      await perbaikiWarnaKembar();
     },
   );
+
+  /// Kategori buatan sendiri yang warnanya sama dengan kategori lain (jenis
+  /// yang sama) diberi warna lain yang belum dipakai. Versi lama selalu
+  /// memberi warna oranye, sama dengan "Makan".
+  Future<void> perbaikiWarnaKembar() async {
+    final semua = await (select(kategori)..orderBy([(k) => OrderingTerm.asc(k.id)])).get();
+    for (final jenis in JenisTransaksi.values) {
+      final daftar = semua.where((k) => k.jenis == jenis).toList();
+      // Kategori bawaan dulu supaya warnanya tidak berubah.
+      daftar.sort((a, b) => (a.bawaan == b.bawaan) ? a.id.compareTo(b.id) : (a.bawaan ? -1 : 1));
+      final terpakai = <int>{};
+      for (final k in daftar) {
+        if (!k.bawaan && terpakai.contains(k.warna)) {
+          final baru = warnaBelumDipakai(terpakai);
+          await (update(kategori)..where((x) => x.id.equals(k.id))).write(KategoriCompanion(warna: Value(baru)));
+          terpakai.add(baru);
+        } else {
+          terpakai.add(k.warna);
+        }
+      }
+    }
+  }
 
   Future<void> _isiKategoriBawaan() async {
     const keluar = JenisTransaksi.pengeluaran;

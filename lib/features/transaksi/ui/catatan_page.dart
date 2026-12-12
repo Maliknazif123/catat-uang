@@ -230,6 +230,9 @@ class BarisCatatan extends ConsumerWidget {
             SnackBar(
               content: const Text('Catatan dihapus'),
               action: SnackBarAction(label: 'Batalkan', onPressed: () => repo.kembalikan(t)),
+              // Tetap hilang sendiri walau ada tombol Batalkan.
+              duration: const Duration(seconds: 4),
+              persist: false,
             ),
           );
       },

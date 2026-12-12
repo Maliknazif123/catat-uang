@@ -25,7 +25,12 @@ class _FormKategoriDialog extends ConsumerStatefulWidget {
 class _FormKategoriDialogState extends ConsumerState<_FormKategoriDialog> {
   late final _nama = TextEditingController(text: widget.awal?.nama ?? '');
   late String _ikon = widget.awal?.ikon ?? 'lainnya';
-  late int _warna = widget.awal?.warna ?? warnaKategori.first;
+  // Kategori baru: pilih otomatis warna yang belum dipakai kategori lain.
+  late int _warna =
+      widget.awal?.warna ??
+      warnaBelumDipakai(
+        (ref.read(semuaKategoriProvider).value ?? const []).where((k) => k.jenis == widget.jenis).map((k) => k.warna),
+      );
   String? _error;
 
   @override
