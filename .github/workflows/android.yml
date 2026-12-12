@@ -1,0 +1,55 @@
+# Membuat file APK Android setiap ada perubahan di main, lalu menaruhnya di
+# halaman Releases (tag "apk-terbaru") supaya bisa diunduh langsung ke HP:
+# https://github.com/Maliknazif123/catat-uang/releases/tag/apk-terbaru
+#
+# Catatan: APK ini untuk uji coba. Kalau key.properties tidak ada (seperti di
+# GitHub), APK ditandatangani dengan kunci debug. Rilis Play Store tetap pakai
+# AAB yang ditandatangani keystore sendiri (lihat docs/RILIS.md).
+name: APK Android
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apk
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.2
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter build apk --release
+      - name: Terbitkan ke Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp build/app/outputs/flutter-apk/app-release.apk CatatUang.apk
+          gh release delete apk-terbaru --yes --cleanup-tag || true
+          gh release create apk-terbaru CatatUang.apk \
+            --target "${{ github.sha }}" \
+            --prerelease \
+            --title "Catat Uang - versi uji (APK Android)" \
+            --notes "Versi uji terbaru, dibuat otomatis dari commit ${GITHUB_SHA::7}.
+
+          Cara pasang di HP Android:
+          1. Buka halaman ini di HP, ketuk **CatatUang.apk** untuk mengunduh.
+          2. Buka file yang sudah terunduh. Kalau diminta, izinkan 'Pasang aplikasi tidak dikenal' untuk browser/File Manager.
+          3. Ketuk **Pasang**.
+
+          Pengguna iPhone: coba versi demo di browser https://maliknazif123.github.io/catat-uang/"
