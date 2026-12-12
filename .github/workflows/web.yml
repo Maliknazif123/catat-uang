@@ -1,7 +1,9 @@
 # Setiap ada perubahan di branch main:
 # 1. Jalankan semua tes.
-# 2. Build versi web (demo) dan terbitkan ke GitHub Pages:
-#    https://maliknazif123.github.io/catat-uang/
+# 2. Terbitkan ke GitHub Pages:
+#    https://maliknazif123.github.io/catat-uang/          halaman perkenalan (folder situs/)
+#    https://maliknazif123.github.io/catat-uang/demo/     aplikasi versi web
+#    https://maliknazif123.github.io/catat-uang/privasi/  kebijakan privasi
 name: Tes & demo web
 
 on:
@@ -31,11 +33,20 @@ jobs:
       - run: flutter pub get
       - run: flutter analyze
       - run: flutter test
-      - run: flutter build web --release --no-wasm-dry-run --base-href /catat-uang/
+      - run: flutter build web --release --no-wasm-dry-run --base-href /catat-uang/demo/
+      - name: Susun situs
+        run: |
+          mkdir -p _site/demo _site/privasi _site/media _site/huruf
+          cp -r situs/. _site/
+          cp -r build/web/. _site/demo/
+          cp docs/kebijakan-privasi.html _site/privasi/index.html
+          cp docs/media/*.jpg docs/media/tutorial.mp4 _site/media/
+          cp assets/fonts/PlusJakartaSans-*.ttf _site/huruf/
+          cp assets/ikon/ikon.png _site/ikon.png
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: build/web
+          path: _site
 
   deploy:
     needs: build

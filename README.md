@@ -4,7 +4,7 @@ Aplikasi Android untuk mencatat keuangan pribadi dalam Rupiah: pemasukan, pengel
 tagihan, cicilan, dan anggaran. Semua data tersimpan di HP, tanpa daftar akun dan
 tanpa server. Ditemani **Koko si Koin** 🪙
 
-**[▶ Coba demo langsung di browser](https://maliknazif123.github.io/catat-uang/)**
+**[🌐 Halaman web Catat Uang](https://maliknazif123.github.io/catat-uang/)** · **[▶ Coba demo langsung di browser](https://maliknazif123.github.io/catat-uang/demo/)**
 (tidak perlu memasang apa pun; buka di HP atau laptop)
 
 <p align="center">
@@ -18,7 +18,7 @@ Video versi lebih tajam: [docs/media/demo.mp4](docs/media/demo.mp4)
 | HP | Caranya |
 |---|---|
 | **Android** | **[⬇ Download CatatUang.apk](https://github.com/Maliknazif123/catat-uang/releases/download/apk-terbaru/CatatUang.apk)** (versi uji, sekitar 65 MB) |
-| **iPhone** | Buka [demo web](https://maliknazif123.github.io/catat-uang/) di Safari, ketuk **Bagikan → Tambahkan ke Layar Utama**. Muncul seperti aplikasi biasa. |
+| **iPhone** | Buka [demo web](https://maliknazif123.github.io/catat-uang/demo/) di Safari, ketuk **Bagikan → Tambahkan ke Layar Utama**. Muncul seperti aplikasi biasa. |
 
 Cara pasang APK di Android:
 1. Buka link download di atas lewat Chrome di HP, lalu ketuk **Download**.
@@ -153,7 +153,7 @@ Lihat [docs/RILIS.md](docs/RILIS.md) untuk membuat keystore dan build AAB.
 ## Demo web otomatis
 
 Setiap perubahan yang di-*push* ke branch `main` otomatis dites dan diterbitkan ke
-[halaman demo](https://maliknazif123.github.io/catat-uang/) lewat GitHub Actions
+[halaman web](https://maliknazif123.github.io/catat-uang/) (sumbernya folder `situs/`), [demo](https://maliknazif123.github.io/catat-uang/demo/), dan [kebijakan privasi](https://maliknazif123.github.io/catat-uang/privasi/) lewat GitHub Actions
 (`.github/workflows/web.yml`). Statusnya bisa dilihat di tab **Actions** di GitHub.
 
 Mencoba versi web di komputer sendiri: `flutter run -d chrome`
