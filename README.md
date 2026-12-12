@@ -13,6 +13,33 @@ tanpa server. Ditemani **Koko si Koin** 🪙
 
 Video versi lebih tajam: [docs/media/demo.mp4](docs/media/demo.mp4)
 
+## Download & coba di HP
+
+| HP | Caranya |
+|---|---|
+| **Android** | **[⬇ Download CatatUang.apk](https://github.com/Maliknazif123/catat-uang/releases/download/apk-terbaru/CatatUang.apk)** (versi uji, sekitar 65 MB) |
+| **iPhone** | Buka [demo web](https://maliknazif123.github.io/catat-uang/) di Safari, ketuk **Bagikan → Tambahkan ke Layar Utama**. Muncul seperti aplikasi biasa. |
+
+Cara pasang APK di Android:
+1. Buka link download di atas lewat Chrome di HP, lalu ketuk **Download**.
+2. Setelah selesai, ketuk berkasnya. Kalau muncul peringatan, pilih **Setelan → Izinkan dari sumber ini**.
+3. Ketuk **Instal**. Kalau Play Protect bertanya, pilih **Tetap instal** (wajar untuk aplikasi
+   yang belum ada di Play Store).
+
+APK ini dibuat otomatis oleh GitHub Actions setiap ada perubahan di `main`
+([halaman rilis](https://github.com/Maliknazif123/catat-uang/releases/tag/apk-terbaru)).
+Ini versi uji: kalau nanti memasang versi Play Store, hapus dulu versi uji ini (cadangkan data
+lewat menu Lainnya kalau perlu). Versi App Store belum ada karena butuh Mac dan akun Apple Developer.
+
+## Video tutorial (1 menit)
+
+<p align="center">
+  <a href="docs/media/tutorial.mp4"><img src="docs/media/tutorial-sampul.jpg" width="260" alt="Video tutorial Catat Uang"></a>
+</p>
+
+Ketuk gambar di atas untuk memutar [video tutorial](docs/media/tutorial.mp4).
+Suara narator dibuat dengan ElevenLabs.
+
 ## Tampilan
 
 | Beranda | Mode gelap | Catat cepat | Tagihan |
