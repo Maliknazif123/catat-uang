@@ -1,9 +1,63 @@
 # Catat Uang
 
-Aplikasi Android sederhana untuk mencatat keuangan pribadi: pemasukan, pengeluaran,
-tagihan, dan cicilan. Semua data tersimpan di HP (tanpa login, tanpa server).
+Aplikasi Android untuk mencatat keuangan pribadi dalam Rupiah: pemasukan, pengeluaran,
+tagihan, cicilan, dan anggaran. Semua data tersimpan di HP, tanpa daftar akun dan
+tanpa server. Ditemani **Koko si Koin** 🪙
 
-## Cara menjalankan
+**[▶ Coba demo langsung di browser](https://maliknazif123.github.io/catat-uang/)**
+(tidak perlu memasang apa pun; buka di HP atau laptop)
+
+<p align="center">
+  <img src="docs/media/demo.gif" width="300" alt="Video demo Catat Uang">
+</p>
+
+Video versi lebih tajam: [docs/media/demo.mp4](docs/media/demo.mp4)
+
+## Tampilan
+
+| Beranda | Mode gelap | Catat cepat | Tagihan |
+|---|---|---|---|
+| <img src="docs/media/beranda-terang.jpg" width="180"> | <img src="docs/media/beranda-gelap.jpg" width="180"> | <img src="docs/media/form-catat.jpg" width="180"> | <img src="docs/media/tagihan-terang.jpg" width="180"> |
+
+| Anggaran | Rekap | Tema pink | Perkenalan |
+|---|---|---|---|
+| <img src="docs/media/anggaran-terang.jpg" width="180"> | <img src="docs/media/rekap.jpg" width="180"> | <img src="docs/media/beranda-pink.jpg" width="180"> | <img src="docs/media/perkenalan-1.jpg" width="180"> |
+
+## Fitur
+
+- **Catatan harian** dalam 3 ketukan: nominal → kategori → Simpan. Ada tombol nominal cepat (+5rb, +10rb, …).
+- **Kategori** bawaan (Makan, Transport, Belanja, Tagihan, Cicilan, Lainnya) dan bisa tambah sendiri.
+- **Tagihan & cicilan** bulanan/mingguan/sekali, lengkap dengan sisa tenor (misal 4 dari 6).
+  Tombol **Sudah bayar** otomatis mencatat pengeluaran dan memajukan jatuh tempo.
+- **Pengingat** H-3, H-1, dan hari H sekitar jam 08.00.
+- **Beranda**: sisa uang bulan ini, grafik per kategori dan per minggu, tagihan terdekat,
+  hari beruntun 🔥, dan perbandingan dengan bulan lalu.
+- **Anggaran** per kategori dengan peringatan kalau hampir habis.
+- **Rekap** bulanan per kategori.
+- **Ekspor CSV** (Excel/Google Sheets) serta **backup & pulihkan**.
+- Mode gelap, 4 pilihan warna tema, latar langit ikut jam/cuaca (opsional), widget layar utama.
+
+## Tutorial singkat
+
+1. **Pertama buka**: geser 3 layar perkenalan, lalu pilih *Nyalakan pengingat & mulai*
+   supaya pengingat tagihan bisa muncul.
+2. **Mencatat pengeluaran**: tekan tombol **+ Catat** → ketik nominal (atau tekan +10rb, +20rb)
+   → pilih kategori → **Simpan**. Koko akan muncul bilang *Tercatat!* ✨
+3. **Mencatat pemasukan**: di lembar yang sama, pilih tab **Pemasukan** di atas.
+4. **Mengubah/menghapus catatan**: buka tab **Catatan**, ketuk catatannya untuk mengubah,
+   atau geser ke kiri untuk menghapus (bisa dibatalkan).
+5. **Menambah tagihan/cicilan**: tab **Tagihan** → **+ Tagihan** → isi nama, nominal, tanggal
+   jatuh tempo, dan (untuk cicilan) jumlah tenor. Saat sudah dibayar, tekan **Sudah bayar**.
+6. **Membuat anggaran**: tab **Anggaran** → pilih kategori di *Tambah anggaran* → isi batas per bulan.
+7. **Melihat ke mana uang pergi**: di Beranda, tekan **Rekap**.
+8. **Menyimpan data dengan aman**: tab **Lainnya** → **Buat backup**, lalu simpan file-nya
+   ke Google Drive. Kalau ganti HP, pakai **Pulihkan dari backup**.
+9. **Mengganti tampilan**: tab **Lainnya** → pilih Otomatis/Terang/Gelap dan warna tema.
+
+> Versi demo di browser menyimpan data di browser itu saja. Notifikasi, widget, dan
+> backup ke file hanya ada di aplikasi Android.
+
+## Cara menjalankan (untuk pengembang)
 
 1. Pastikan `flutter doctor` sudah hijau untuk Flutter dan Android.
 2. Buka emulator dari Android Studio (Device Manager → tombol ▶), atau colok HP
@@ -43,6 +97,9 @@ lib/
     pengingat/           Notifikasi H-3, H-1, hari H
     anggaran/            Anggaran bulanan per kategori
     cadangan/            Ekspor CSV, backup & restore
+    cuaca/               Latar ikut cuaca (opsional)
+    perkenalan/          Layar perkenalan pertama kali
+    demo/                Data contoh untuk versi web
     pengaturan/          Tema dan pengaturan lain
 test/                    Tes otomatis
 ```
@@ -66,6 +123,14 @@ Lalu naikkan `schemaVersion` di `app_database.dart` dan tambahkan langkah migras
 
 Lihat [docs/RILIS.md](docs/RILIS.md) untuk membuat keystore dan build AAB.
 
+## Demo web otomatis
+
+Setiap perubahan yang di-*push* ke branch `main` otomatis dites dan diterbitkan ke
+[halaman demo](https://maliknazif123.github.io/catat-uang/) lewat GitHub Actions
+(`.github/workflows/web.yml`). Statusnya bisa dilihat di tab **Actions** di GitHub.
+
+Mencoba versi web di komputer sendiri: `flutter run -d chrome`
+
 ## Gambar pratinjau desain
 
 ```
@@ -73,3 +138,8 @@ flutter test --run-skipped test/tangkapan --update-goldens
 ```
 
 Gambar tersimpan di `test/tangkapan/gambar/`.
+
+## Hak cipta
+
+© 2026 Maliknazif123. Kode ini boleh dilihat dan dipelajari, tetapi tidak boleh disalin
+untuk diterbitkan ulang sebagai aplikasi lain tanpa izin.

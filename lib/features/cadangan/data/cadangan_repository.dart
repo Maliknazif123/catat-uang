@@ -5,20 +5,21 @@
 //   kirim ke diri sendiri supaya data aman kalau HP rusak/ganti.
 
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:drift/drift.dart';
-import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:path_provider/path_provider.dart';
 
 import '../../../core/database/app_database.dart';
 import '../../../core/providers.dart';
+import 'cadangan_berkas_web.dart' if (dart.library.io) 'cadangan_berkas_io.dart' as berkas;
 
 class CadanganRepository {
   CadanganRepository(this._db);
   final AppDatabase _db;
+
+  /// Database aplikasi (dipakai bagian backup di file lain).
+  AppDatabase get db => _db;
 
   static String _stempel(DateTime t) => DateFormat('yyyyMMdd-HHmm').format(t);
   static String namaFileCsv(DateTime t) => 'catat-uang-${_stempel(t)}.csv';
@@ -33,61 +34,12 @@ class CadanganRepository {
   }
 
   /// Membuat salinan database yang utuh dan konsisten.
-  Future<Uint8List> buatBackup() async {
-    final dir = await getTemporaryDirectory();
-    final file = File('${dir.path}/backup-sementara.sqlite');
-    await buatBackupKe(file);
-    final isi = await file.readAsBytes();
-    file.deleteSync();
-    return isi;
-  }
-
-  /// Menulis salinan database ke [file].
-  Future<void> buatBackupKe(File file) async {
-    if (file.existsSync()) file.deleteSync();
-    final jalur = file.path.replaceAll("'", "''");
-    await _db.customStatement("VACUUM INTO '$jalur'");
-  }
+  /// (Tidak tersedia di versi web/demo.)
+  Future<Uint8List> buatBackup() => berkas.buatBackup(_db);
 
   /// Memulihkan dari isi file backup. Data sekarang akan DIGANTI.
   /// Melempar [FormatException] kalau file bukan backup Catat Uang.
-  Future<void> pulihkan(Uint8List isi) async {
-    final dir = await getTemporaryDirectory();
-    final file = File('${dir.path}/pulihkan-sementara.sqlite');
-    await file.writeAsBytes(isi, flush: true);
-    await pulihkanDariFile(file);
-  }
-
-  /// Memulihkan dari file backup di [file]. File dihapus setelah selesai.
-  Future<void> pulihkanDariFile(File file) async {
-    final sumber = AppDatabase.untukTes(
-      NativeDatabase(
-        file,
-        // Diperiksa sebelum database dibuka: file harus database Catat Uang
-        // (punya nomor versi). Tanpa ini, file SQLite lain akan dianggap
-        // database baru yang kosong.
-        setup: (mentah) {
-          final versi = mentah.select('PRAGMA user_version').first.values.first as int;
-          final adaKategori = mentah
-              .select("SELECT name FROM sqlite_master WHERE type='table' AND name='kategori'")
-              .isNotEmpty;
-          if (versi == 0 || !adaKategori) {
-            throw const FormatException('File ini bukan backup Catat Uang');
-          }
-        },
-      ),
-    );
-    try {
-      await salinDari(sumber);
-    } on FormatException {
-      rethrow;
-    } catch (_) {
-      throw const FormatException('File ini bukan backup Catat Uang');
-    } finally {
-      await sumber.close();
-      if (file.existsSync()) file.deleteSync();
-    }
-  }
+  Future<void> pulihkan(Uint8List isi) => berkas.pulihkan(this, isi);
 
   /// Mengganti seluruh isi database dengan isi database [sumber].
   Future<void> salinDari(AppDatabase sumber) async {

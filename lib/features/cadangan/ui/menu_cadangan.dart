@@ -1,6 +1,7 @@
 // Menu ekspor & backup di halaman "Lainnya".
 
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -90,18 +91,21 @@ class MenuCadangan extends ConsumerWidget {
           subtitle: const Text('Buka di Excel atau Google Sheets'),
           onTap: () => _eksporCsv(context, ref),
         ),
-        ListTile(
-          leading: const Icon(Icons.backup_outlined),
-          title: const Text('Buat backup'),
-          subtitle: const Text('Simpan salinan semua data ke file'),
-          onTap: () => _backup(context, ref),
-        ),
-        ListTile(
-          leading: const Icon(Icons.settings_backup_restore),
-          title: const Text('Pulihkan dari backup'),
-          subtitle: const Text('Ganti data dengan isi file backup'),
-          onTap: () => _pulihkan(context, ref),
-        ),
+        // Versi demo di browser belum bisa backup ke file.
+        if (!kIsWeb) ...[
+          ListTile(
+            leading: const Icon(Icons.backup_outlined),
+            title: const Text('Buat backup'),
+            subtitle: const Text('Simpan salinan semua data ke file'),
+            onTap: () => _backup(context, ref),
+          ),
+          ListTile(
+            leading: const Icon(Icons.settings_backup_restore),
+            title: const Text('Pulihkan dari backup'),
+            subtitle: const Text('Ganti data dengan isi file backup'),
+            onTap: () => _pulihkan(context, ref),
+          ),
+        ],
       ],
     );
   }

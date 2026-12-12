@@ -5,6 +5,8 @@ analyzer:
     - "**/*.g.dart"
     - build/**
     - android/**
+    - web/**
+    - tool/**
 
 linter:
   rules:

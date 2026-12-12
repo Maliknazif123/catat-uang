@@ -1,5 +1,6 @@
 // Kerangka aplikasi: tema, bahasa, dan menu bawah.
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -34,7 +35,20 @@ class CatatUangApp extends ConsumerWidget {
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       // Huruf HP boleh diperbesar sampai 1,5x. Lebih dari itu angka Rupiah
       // dan nama kategori mulai terpotong di tengah kata.
-      builder: (context, child) => MediaQuery.withClampedTextScaling(maxScaleFactor: 1.5, child: child!),
+      builder: (context, child) {
+        final isi = MediaQuery.withClampedTextScaling(maxScaleFactor: 1.5, child: child!);
+        if (!kIsWeb) return isi;
+        // Versi demo di browser: tampil seukuran HP di tengah layar.
+        return ColoredBox(
+          color: const Color(0xFF0E1413),
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 430),
+              child: ClipRect(child: isi),
+            ),
+          ),
+        );
+      },
       home: switch (ref.watch(sudahKenalanProvider)) {
         AsyncData(value: true) => const Kerangka(),
         AsyncData(value: false) => const PerkenalanPage(),

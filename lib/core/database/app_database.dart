@@ -17,7 +17,14 @@ part 'app_database.g.dart';
 @DriftDatabase(tables: [Kategori, Transaksi, Tagihan, Pengaturan, Anggaran])
 class AppDatabase extends _$AppDatabase {
   /// Database sungguhan, disimpan di memori HP sebagai file catat_uang.sqlite.
-  AppDatabase() : super(driftDatabase(name: namaFile));
+  AppDatabase()
+    : super(
+        driftDatabase(
+          name: namaFile,
+          // Untuk versi demo di browser (GitHub Pages). File ini diunduh saat build web.
+          web: DriftWebOptions(sqlite3Wasm: Uri.parse('sqlite3.wasm'), driftWorker: Uri.parse('drift_worker.js')),
+        ),
+      );
 
   /// Untuk tes: database sementara di memori.
   AppDatabase.untukTes(super.executor);

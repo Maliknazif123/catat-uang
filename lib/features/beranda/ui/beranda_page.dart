@@ -1,6 +1,7 @@
 // Halaman "Beranda": header berwarna dengan Koko & saldo, lalu ringkasan,
 // peringatan anggaran, grafik, dan tagihan terdekat.
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -13,6 +14,7 @@ import '../../../core/widgets/koko.dart';
 import '../../anggaran/data/anggaran_repository.dart';
 import '../../anggaran/ui/anggaran_page.dart';
 import '../../cuaca/data/cuaca_repository.dart';
+import '../../demo/data_contoh.dart';
 import '../../pengaturan/data/pengaturan_repository.dart';
 import '../../tagihan/data/tagihan_repository.dart';
 import '../../tagihan/ui/tagihan_page.dart';
@@ -383,6 +385,14 @@ class KartuMulai extends StatelessWidget {
               icon: const Icon(Icons.add_rounded),
               label: const Text('Catat sekarang'),
             ),
+            // Versi demo di browser: isi data contoh supaya langsung terlihat ramai.
+            if (kIsWeb)
+              Consumer(
+                builder: (context, ref, _) => TextButton(
+                  onPressed: () => isiDataContoh(ref.read(databaseProvider)),
+                  child: const Text('Coba dengan data contoh'),
+                ),
+              ),
           ],
         ),
       ),
